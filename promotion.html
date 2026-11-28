@@ -5,13 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sabii Tasks — Admin Panel</title>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#687386;--brand:#635bdb;--green:#159768;--line:#e8ebf2;--red:#d64545;--amber:#b4690e}
+:root{
+  --bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#687386;
+  --brand:#635bdb;--green:#159768;--line:#e8ebf2;--red:#d64545;--amber:#b4690e;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}
-header{background:#171a2b;color:#fff;padding:18px max(18px,calc((100% - 1140px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header b{font-size:21px}
+header{
+  background:#171a2b;color:#fff;padding:16px max(18px,calc((100% - 1140px)/2));
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:20;
+}
+header b{font-size:20px}
 main{max-width:1140px;margin:24px auto;padding:0 16px}
-.panel,.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 20px #1c28500a}
+.panel,.card,.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:17px;
+  padding:18px;box-shadow:0 5px 20px #1c28500a;
+}
 .hidden{display:none!important}
 .muted{color:var(--muted);font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
@@ -19,34 +29,52 @@ main{max-width:1140px;margin:24px auto;padding:0 16px}
 .stat strong{display:block;font-size:24px;margin-top:5px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .tabs button.active{background:#252943;color:#fff}
-.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font-size:13px}
+.btn{
+  border:0;border-radius:10px;padding:10px 14px;background:var(--brand);
+  color:#fff;font-weight:700;cursor:pointer;text-decoration:none;
+  display:inline-block;font-size:13px;
+}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.secondary{background:#eef0f6;color:#283149}
 .btn.green{background:var(--green)}
 .btn.red{background:var(--red)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff}
 .btn.sm{padding:7px 11px;font-size:12px}
-input,textarea,select{width:100%;padding:11px;border:1px solid #dce1eb;border-radius:10px;margin:6px 0 12px;font:inherit;background:#fff}
+input,textarea,select{
+  width:100%;padding:11px;border:1px solid #dce1eb;border-radius:10px;
+  margin:6px 0 12px;font:inherit;background:#fff;
+}
 label{font-size:13px;font-weight:650}
 textarea{min-height:80px;resize:vertical}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
-.pill{display:inline-block;border-radius:30px;background:#efefff;color:var(--brand);padding:4px 10px;font-size:12px;font-weight:700}
+.pill{
+  display:inline-block;border-radius:30px;background:#efefff;color:var(--brand);
+  padding:4px 10px;font-size:12px;font-weight:700;margin-right:4px;
+}
 .pill.ok{background:#e7f7f0;color:var(--green)}
 .pill.wait{background:#fff5e5;color:var(--amber)}
 .pill.no{background:#fdecec;color:var(--red)}
 .reward{color:var(--green);font-weight:800}
-.proof{max-width:100%;max-height:200px;border-radius:10px;display:block;margin:10px 0;border:1px solid var(--line)}
+.proof{
+  max-width:100%;max-height:220px;border-radius:10px;
+  display:block;margin:10px 0;border:1px solid var(--line);
+}
 .submission{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;background:#fff}
 .empty{text-align:center;padding:35px;color:var(--muted)}
 .msg{margin:8px 0;font-size:13px;font-weight:600}
-@media(max-width:600px){header{padding:15px}main{margin:15px auto}.panel,.card{padding:14px}.row>*{min-width:100%}}
+@media(max-width:600px){
+  header{padding:14px}main{margin:14px auto}.panel,.card{padding:14px}.row>*{min-width:100%}
+}
 </style>
 </head>
 <body>
 <header>
   <b>✦ SABII ADMIN PANEL</b>
   <div class="row" style="flex:0 1 auto">
+    <a href="dashboard.html" class="btn ghost">Dashboard</a>
+    <a href="tasks.html" class="btn ghost">User Task Page</a>
     <span id="adminLabel" class="muted" style="color:#d9d9e8">Not signed in</span>
     <button id="logoutBtn" class="btn secondary hidden">Logout</button>
   </div>
@@ -56,7 +84,7 @@ textarea{min-height:80px;resize:vertical}
   <!-- Admin Login -->
   <section id="loginPanel" class="panel" style="max-width:480px;margin:30px auto">
     <h2>Admin Login</h2>
-    <p class="muted">Sirf authorized admin account (<code>admins/{uid} = true</code>) se login karein.</p>
+    <p class="muted">Authorized admin account (<code>admins/{uid} = true</code>) se login karein.</p>
     <label>Admin Email</label>
     <input id="email" type="email" placeholder="admin@example.com">
     <label>Password</label>
@@ -68,59 +96,59 @@ textarea{min-height:80px;resize:vertical}
   <!-- Main Admin Dashboard -->
   <section id="adminApp" class="hidden">
     <div class="stats">
-      <div class="stat"><small>Pending Approvals</small><strong id="statPending">0</strong></div>
-      <div class="stat"><small>Approved Submissions</small><strong id="statApproved">0</strong></div>
+      <div class="stat"><small>Pending Proofs</small><strong id="statPending">0</strong></div>
+      <div class="stat"><small>Approved Tasks</small><strong id="statApproved">0</strong></div>
       <div class="stat"><small>Total Reward Paid</small><strong id="statPaid">Rs. 0.00</strong></div>
       <div class="stat"><small>Active Tasks</small><strong id="statTasks">0</strong></div>
     </div>
 
     <div class="tabs">
       <button class="btn active" data-tab="pendingTab">Pending Submissions</button>
-      <button class="btn secondary" data-tab="createTab">Upload / Create Task</button>
+      <button class="btn secondary" data-tab="createTab">Upload Task</button>
       <button class="btn secondary" data-tab="manageTasksTab">All Tasks</button>
       <button class="btn secondary" data-tab="historyTab">Approved & Rejected</button>
     </div>
 
     <!-- Tab 1: Pending Submissions -->
     <section id="pendingTab">
-      <h2>Pending Submissions (Verify & Approve)</h2>
-      <p class="muted">User ka screenshot aur note check karein. Approve karne par user ke wallet mein reward add ho jayega.</p>
+      <h2>Pending Submissions (Screenshot Verify & Approve)</h2>
+      <p class="muted">User ka screenshot check karein. Approve karne par task ke mutabik reward user ke wallet mein add ho jayega.</p>
       <div id="pendingList"><div class="empty">Loading pending submissions...</div></div>
     </section>
 
-    <!-- Tab 2: Create / Upload Task -->
+    <!-- Tab 2: Upload New Task -->
     <section id="createTab" class="hidden">
       <div class="panel">
         <h2>Upload New Task</h2>
-        <p class="muted">Yahan se jo task publish karenge, wo foran user ke Available Tasks mein show hoga.</p>
+        <p class="muted">YouTube, Instagram, Facebook ya WhatsApp ka task yahan publish karein. Price aap khud set kar sakte hain (default 0.50).</p>
 
         <label>Task title</label>
-        <input id="newTitle" placeholder="e.g. Check public video captions">
+        <input id="newTitle" placeholder="e.g. Watch full YouTube video & comment">
 
         <div class="row">
           <div>
             <label>Platform</label>
             <select id="newPlatform">
-              <option>WhatsApp</option>
-              <option>Facebook</option>
-              <option>Instagram</option>
-              <option>YouTube</option>
-              <option>Other</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Other">Other</option>
             </select>
           </div>
           <div>
             <label>Task type</label>
             <select id="newType">
-              <option>Feedback</option>
-              <option>Content checking</option>
-              <option>Data collection</option>
+              <option>Watch & Like</option>
+              <option>Follow / Subscribe</option>
+              <option>Comment / Feedback</option>
+              <option>Share / Status</option>
               <option>Link verification</option>
-              <option>Transcription</option>
             </select>
           </div>
           <div>
-            <label>Reward (Rs.)</label>
-            <input id="newReward" type="number" step="0.01" min="0.10" value="0.50">
+            <label>Reward Price (Rs.)</label>
+            <input id="newReward" type="number" step="0.01" min="0.01" value="0.50">
           </div>
         </div>
 
@@ -128,22 +156,22 @@ textarea{min-height:80px;resize:vertical}
         <input id="newUrl" type="url" placeholder="https://...">
 
         <label>Instructions</label>
-        <textarea id="newInstructions" placeholder="Explain clearly what the user must do and what screenshot to upload"></textarea>
+        <textarea id="newInstructions" placeholder="User ko kya karna hai aur kaisa screenshot dena hai, clear likhein"></textarea>
 
         <button class="btn green" id="createTaskBtn">Publish Task</button>
         <p id="createMsg" class="msg"></p>
       </div>
     </section>
 
-    <!-- Tab 3: Manage All Tasks -->
+    <!-- Tab 3: All Tasks -->
     <section id="manageTasksTab" class="hidden">
       <h2>All Uploaded Tasks</h2>
       <div id="allTasksList" class="grid"><div class="empty">Loading tasks...</div></div>
     </section>
 
-    <!-- Tab 4: Processed Submissions -->
+    <!-- Tab 4: History -->
     <section id="historyTab" class="hidden">
-      <h2>Approved & Rejected History</h2>
+      <h2>Approved & Rejected Submissions</h2>
       <div id="processedList"><div class="empty">Loading history...</div></div>
     </section>
   </section>
@@ -225,13 +253,13 @@ auth.onAuthStateChanged(async user => {
   }
 
   try {
-    const snap = await db.ref('admins/' + user.uid).once('value');
+    const snap = await db.ref(`admins/${user.uid}`).once('value');
     if (snap.val() !== true) {
       $('loginPanel').classList.remove('hidden');
       $('adminApp').classList.add('hidden');
       $('logoutBtn').classList.remove('hidden');
-      $('adminLabel').textContent = user.email + ' (Not Admin)';
-      $('loginMsg').textContent = 'Is account ko admin access nahi mila. Firebase RTDB mein admins/' + user.uid + ' ko true set karein.';
+      $('adminLabel').textContent = `${user.email} (Not Admin)`;
+      $('loginMsg').textContent = `Is user ke liye RTDB mein admins/${user.uid} = true set karein.`;
       return;
     }
 
@@ -239,7 +267,7 @@ auth.onAuthStateChanged(async user => {
     $('loginPanel').classList.add('hidden');
     $('adminApp').classList.remove('hidden');
     $('logoutBtn').classList.remove('hidden');
-    $('adminLabel').textContent = user.email + ' (Admin)';
+    $('adminLabel').textContent = `${user.email} (Admin)`;
     startAdminListeners();
   } catch (e) {
     $('loginMsg').textContent = 'Admin check error: ' + e.message;
@@ -274,21 +302,21 @@ function renderSubmissionsAndStats() {
   const pending = all.filter(x => x.status === 'pending');
   const approved = all.filter(x => x.status === 'approved');
   const processed = all.filter(x => x.status !== 'pending');
-
-  const totalPaid = approved.reduce((sum, x) => sum + Number(x.reward || 0.50), 0);
+  const totalPaid = approved.reduce((sum, x) => sum + Number(x.reward ?? 0.50), 0);
 
   $('statPending').textContent = pending.length;
   $('statApproved').textContent = approved.length;
   $('statPaid').textContent = money(totalPaid);
 
-  // Pending list
   if (!pending.length) {
     $('pendingList').innerHTML = '<div class="empty">Abhi koi pending submission nahi hai.</div>';
   } else {
     $('pendingList').innerHTML = pending.map(item => {
-      const rewardAmt = Number(item.reward || 0.50);
+      const taskReward = allTasksData[item.taskId]?.reward;
+      const rewardAmt = Number(taskReward ?? item.reward ?? 0.50);
+
       return `
-        <div class="submission" id="sub_${esc(item.uid)}_${esc(item.taskId)}">
+        <div class="submission">
           <div class="row" style="justify-content:space-between">
             <div>
               <span class="pill wait">PENDING</span>
@@ -303,9 +331,9 @@ function renderSubmissionsAndStats() {
 
           ${item.proofUrl ? `
             <a href="${esc(item.proofUrl)}" target="_blank" rel="noopener">
-              <img class="proof" src="${esc(item.proofUrl)}" alt="Proof screenshot">
+              <img class="proof" src="${esc(item.proofUrl)}" alt="User screenshot proof">
             </a>
-          ` : '<p class="muted">No screenshot attached.</p>'}
+          ` : '<p class="muted">No screenshot uploaded.</p>'}
 
           <div class="row" style="margin-top:10px">
             <button class="btn green" onclick="approveSub('${esc(item.uid)}', '${esc(item.taskId)}', ${rewardAmt})">
@@ -320,17 +348,17 @@ function renderSubmissionsAndStats() {
     }).join('');
   }
 
-  // Processed history
   if (!processed.length) {
     $('processedList').innerHTML = '<div class="empty">Abhi tak koi submission approve ya reject nahi hui.</div>';
   } else {
     $('processedList').innerHTML = processed.map(item => {
       const isOk = item.status === 'approved';
+      const rewardVal = Number(item.reward ?? 0.50);
       return `
         <div class="submission">
-          <span class="pill ${isOk ? 'ok' : 'no'}">${esc(item.status.toUpperCase())}</span>
+          <span class="pill ${isOk ? 'ok' : 'no'}">${esc((item.status || '').toUpperCase())}</span>
           <b>${esc(item.taskTitle || item.taskId)}</b>
-          <span class="reward" style="float:right">${isOk ? '+ ' + money(item.reward || 0.50) : money(0)}</span>
+          <span class="reward" style="float:right">${isOk ? '+ ' + money(rewardVal) : money(0)}</span>
           <p class="muted" style="margin:6px 0 0">
             User: ${esc(item.userEmail || item.uid)} · Platform: ${esc(item.platform || 'Other')}
             ${item.reviewedAt ? ' · Reviewed: ' + new Date(item.reviewedAt).toLocaleString() : ''}
@@ -359,9 +387,9 @@ window.approveSub = async (uid, taskId, fallbackReward) => {
       return;
     }
 
-    const rewardAmount = Number(subData.reward ?? fallbackReward ?? 0.50);
+    const liveTaskReward = allTasksData[taskId]?.reward;
+    const rewardAmount = Number(liveTaskReward ?? subData.reward ?? fallbackReward ?? 0.50);
 
-    // Safe balance increment via transaction
     await walletBalRef.transaction(currentBal => {
       return Number((Number(currentBal || 0) + rewardAmount).toFixed(2));
     });
@@ -382,7 +410,7 @@ window.approveSub = async (uid, taskId, fallbackReward) => {
 
 window.rejectSub = async (uid, taskId) => {
   if (!currentAdmin) return;
-  const reason = prompt('Rejection reason likhein (user ko dikhegi):');
+  const reason = prompt('Rejection reason likhein:');
   if (reason === null) return;
   if (!reason.trim()) {
     alert('Reason likhna zaroori hai.');
@@ -409,7 +437,7 @@ $('createTaskBtn').onclick = async () => {
   const instructions = $('newInstructions').value.trim();
   const platform = $('newPlatform').value;
   const type = $('newType').value;
-  const reward = Number($('newReward').value || 0.50);
+  const reward = Number($('newReward').value);
 
   if (!title || !instructions || !/^https:\/\//i.test(url)) {
     $('createMsg').style.color = 'var(--red)';
@@ -418,13 +446,13 @@ $('createTaskBtn').onclick = async () => {
   }
   if (isNaN(reward) || reward <= 0) {
     $('createMsg').style.color = 'var(--red)';
-    $('createMsg').textContent = 'Valid reward amount enter karein.';
+    $('createMsg').textContent = 'Reward price 0 se zyada hona chahiye (e.g. 0.50).';
     return;
   }
 
   $('createTaskBtn').disabled = true;
   $('createMsg').style.color = 'var(--muted)';
-  $('createMsg').textContent = 'Publishing task...';
+  $('createMsg').textContent = 'Task publish ho raha hai...';
 
   try {
     await db.ref('tasks').push({
@@ -440,13 +468,14 @@ $('createTaskBtn').onclick = async () => {
     });
 
     $('createMsg').style.color = 'var(--green)';
-    $('createMsg').textContent = 'Task publish ho gaya! User panel mein foran show hoga.';
+    $('createMsg').textContent = `Task publish ho gaya! Reward: ${money(reward)}.`;
     $('newTitle').value = '';
     $('newUrl').value = '';
     $('newInstructions').value = '';
+    $('newReward').value = '0.50';
   } catch (e) {
     $('createMsg').style.color = 'var(--red)';
-    $('createMsg').textContent = 'Error: ' + e.message;
+    $('createMsg').textContent = 'Publish error: ' + e.message;
   } finally {
     $('createTaskBtn').disabled = false;
   }
@@ -470,7 +499,7 @@ function renderTasksList() {
         <span class="pill ${isActive ? 'ok' : 'no'}">${isActive ? 'ACTIVE' : 'HIDDEN'}</span>
         <h3 style="margin:8px 0 4px">${esc(t.title)}</h3>
         <p class="muted">${esc(t.instructions || '')}</p>
-        <p class="reward">+ ${money(t.reward || 0.50)} · <span class="muted">${esc(t.type || 'Task')}</span></p>
+        <p class="reward">+ ${money(t.reward ?? 0.50)} · <span class="muted">${esc(t.type || 'Task')}</span></p>
         <div class="row" style="margin-top:10px">
           <button class="btn sm secondary" onclick="toggleTask('${esc(id)}', ${!isActive})">
             ${isActive ? 'Hide Task' : 'Activate Task'}
