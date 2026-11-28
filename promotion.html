@@ -3,82 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sabii Tasks</title>
+<title>Sabii Tasks — Admin Panel</title>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#687386;--brand:#635bdb;--green:#159768;--line:#e8ebf2}
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#687386;--brand:#635bdb;--green:#159768;--line:#e8ebf2;--red:#d64545;--amber:#b4690e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
-header{background:#171a2b;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-main{max-width:1000px;margin:22px auto;padding:0 14px}
-.panel,.task,.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px}
-.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
-.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:5px}
-.pill{display:inline-block;border-radius:30px;background:#efefff;color:var(--brand);padding:5px 10px;font-size:12px;font-weight:bold}
-.reward{color:var(--green);font-weight:bold}
-button{border:0;border-radius:9px;padding:11px 15px;background:var(--brand);color:#fff;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.55}
-.secondary{background:#edf0f6;color:#283149}.green{background:var(--green)}
-input,textarea{width:100%;padding:11px;border:1px solid #dce1eb;border-radius:9px;margin:6px 0 12px;font:inherit}
-label{font-size:13px;font-weight:bold}textarea{min-height:75px;resize:vertical}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-.tabs{display:flex;gap:8px;margin:17px 0;flex-wrap:wrap}
-.tabs button.active{background:#252943}
-.notice{background:#fff8e6;border:1px solid #f4dfaa;padding:12px;border-radius:11px;font-size:13px;margin:12px 0}
-.empty{text-align:center;padding:28px;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:12px}
-.proof{max-width:100%;max-height:180px;border-radius:10px;margin:8px 0}
-.submission{background:white;border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}
-.msg{font-size:13px;color:var(--muted)}
-@media(max-width:600px){main{margin:14px auto}.stats{grid-template-columns:1fr}.row>*{min-width:100%}}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}
+header{background:#171a2b;color:#fff;padding:18px max(18px,calc((100% - 1140px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:21px}
+main{max-width:1140px;margin:24px auto;padding:0 16px}
+.panel,.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 20px #1c28500a}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:24px;margin-top:5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button.active{background:#252943;color:#fff}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font-size:13px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.secondary{background:#eef0f6;color:#283149}
+.btn.green{background:var(--green)}
+.btn.red{background:var(--red)}
+.btn.sm{padding:7px 11px;font-size:12px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #dce1eb;border-radius:10px;margin:6px 0 12px;font:inherit;background:#fff}
+label{font-size:13px;font-weight:650}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.pill{display:inline-block;border-radius:30px;background:#efefff;color:var(--brand);padding:4px 10px;font-size:12px;font-weight:700}
+.pill.ok{background:#e7f7f0;color:var(--green)}
+.pill.wait{background:#fff5e5;color:var(--amber)}
+.pill.no{background:#fdecec;color:var(--red)}
+.reward{color:var(--green);font-weight:800}
+.proof{max-width:100%;max-height:200px;border-radius:10px;display:block;margin:10px 0;border:1px solid var(--line)}
+.submission{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;background:#fff}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.msg{margin:8px 0;font-size:13px;font-weight:600}
+@media(max-width:600px){header{padding:15px}main{margin:15px auto}.panel,.card{padding:14px}.row>*{min-width:100%}}
 </style>
 </head>
 <body>
 <header>
-  <b>✦ SABII TASKS</b>
+  <b>✦ SABII ADMIN PANEL</b>
   <div class="row" style="flex:0 1 auto">
-    <span id="userLabel" class="muted" style="color:#ddd">Not signed in</span>
-    <button id="logoutBtn" class="secondary hidden">Logout</button>
+    <span id="adminLabel" class="muted" style="color:#d9d9e8">Not signed in</span>
+    <button id="logoutBtn" class="btn secondary hidden">Logout</button>
   </div>
 </header>
 
 <main>
-  <section id="authPanel" class="panel">
-    <h2>Welcome to Sabii</h2>
-    <p class="muted">Login ya account create karein aur available tasks dekhein.</p>
-    <div class="row">
-      <div><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div>
-      <div><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div>
-    </div>
-    <div class="row">
-      <button id="loginBtn">Login</button>
-      <button id="registerBtn" class="secondary">Create account</button>
-    </div>
-    <p id="authMsg" class="msg"></p>
+  <!-- Admin Login -->
+  <section id="loginPanel" class="panel" style="max-width:480px;margin:30px auto">
+    <h2>Admin Login</h2>
+    <p class="muted">Sirf authorized admin account (<code>admins/{uid} = true</code>) se login karein.</p>
+    <label>Admin Email</label>
+    <input id="email" type="email" placeholder="admin@example.com">
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Password">
+    <button class="btn" id="loginBtn" style="width:100%">Login to Admin</button>
+    <p id="loginMsg" class="msg" style="color:var(--red)"></p>
   </section>
 
-  <section id="appPanel" class="hidden">
+  <!-- Main Admin Dashboard -->
+  <section id="adminApp" class="hidden">
     <div class="stats">
-      <div class="stat"><small>Available balance</small><strong id="balance">Rs. 0.00</strong></div>
-      <div class="stat"><small>Approved tasks</small><strong id="approvedCount">0</strong></div>
-      <div class="stat"><small>Pending tasks</small><strong id="pendingCount">0</strong></div>
+      <div class="stat"><small>Pending Approvals</small><strong id="statPending">0</strong></div>
+      <div class="stat"><small>Approved Submissions</small><strong id="statApproved">0</strong></div>
+      <div class="stat"><small>Total Reward Paid</small><strong id="statPaid">Rs. 0.00</strong></div>
+      <div class="stat"><small>Active Tasks</small><strong id="statTasks">0</strong></div>
     </div>
-
-    <div class="notice">Har approved task ka reward <b>Rs. 0.50</b> hai. Screenshot submit karne ke baad admin verification karega. Approval se pehle reward wallet mein add nahi hota.</div>
 
     <div class="tabs">
-      <button class="active" data-tab="tasksTab">Available Tasks</button>
-      <button class="secondary" data-tab="myTab">My Submissions</button>
+      <button class="btn active" data-tab="pendingTab">Pending Submissions</button>
+      <button class="btn secondary" data-tab="createTab">Upload / Create Task</button>
+      <button class="btn secondary" data-tab="manageTasksTab">All Tasks</button>
+      <button class="btn secondary" data-tab="historyTab">Approved & Rejected</button>
     </div>
 
-    <section id="tasksTab">
-      <h2>Available Tasks</h2>
-      <div id="taskList" class="grid"><div class="empty">Loading tasks...</div></div>
+    <!-- Tab 1: Pending Submissions -->
+    <section id="pendingTab">
+      <h2>Pending Submissions (Verify & Approve)</h2>
+      <p class="muted">User ka screenshot aur note check karein. Approve karne par user ke wallet mein reward add ho jayega.</p>
+      <div id="pendingList"><div class="empty">Loading pending submissions...</div></div>
     </section>
 
-    <section id="myTab" class="hidden">
-      <h2>My Submissions</h2>
-      <div id="myList"></div>
+    <!-- Tab 2: Create / Upload Task -->
+    <section id="createTab" class="hidden">
+      <div class="panel">
+        <h2>Upload New Task</h2>
+        <p class="muted">Yahan se jo task publish karenge, wo foran user ke Available Tasks mein show hoga.</p>
+
+        <label>Task title</label>
+        <input id="newTitle" placeholder="e.g. Check public video captions">
+
+        <div class="row">
+          <div>
+            <label>Platform</label>
+            <select id="newPlatform">
+              <option>WhatsApp</option>
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>YouTube</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label>Task type</label>
+            <select id="newType">
+              <option>Feedback</option>
+              <option>Content checking</option>
+              <option>Data collection</option>
+              <option>Link verification</option>
+              <option>Transcription</option>
+            </select>
+          </div>
+          <div>
+            <label>Reward (Rs.)</label>
+            <input id="newReward" type="number" step="0.01" min="0.10" value="0.50">
+          </div>
+        </div>
+
+        <label>Task link (https://...)</label>
+        <input id="newUrl" type="url" placeholder="https://...">
+
+        <label>Instructions</label>
+        <textarea id="newInstructions" placeholder="Explain clearly what the user must do and what screenshot to upload"></textarea>
+
+        <button class="btn green" id="createTaskBtn">Publish Task</button>
+        <p id="createMsg" class="msg"></p>
+      </div>
+    </section>
+
+    <!-- Tab 3: Manage All Tasks -->
+    <section id="manageTasksTab" class="hidden">
+      <h2>All Uploaded Tasks</h2>
+      <div id="allTasksList" class="grid"><div class="empty">Loading tasks...</div></div>
+    </section>
+
+    <!-- Tab 4: Processed Submissions -->
+    <section id="historyTab" class="hidden">
+      <h2>Approved & Rejected History</h2>
+      <div id="processedList"><div class="empty">Loading history...</div></div>
     </section>
   </section>
 </main>
@@ -86,209 +152,352 @@ label{font-size:13px;font-weight:bold}textarea{min-height:75px;resize:vertical}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
 <script>
-const firebaseConfig={
-  apiKey:'AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4',
-  authDomain:'sabi-3ea84.firebaseapp.com',
-  databaseURL:'https://sabi-3ea84-default-rtdb.firebaseio.com',
-  projectId:'sabi-3ea84',
-  storageBucket:'sabi-3ea84.firebasestorage.app',
-  messagingSenderId:'124632688151',
-  appId:'1:124632688151:web:b4804b0cc7f301d30d9e52'
+const firebaseConfig = {
+  apiKey: 'AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4',
+  authDomain: 'sabi-3ea84.firebaseapp.com',
+  databaseURL: 'https://sabi-3ea84-default-rtdb.firebaseio.com',
+  projectId: 'sabi-3ea84',
+  storageBucket: 'sabi-3ea84.firebasestorage.app',
+  messagingSenderId: '124632688151',
+  appId: '1:124632688151:web:b4804b0cc7f301d30d9e52'
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.database();
-const storage=firebase.storage();
-const $=id=>document.getElementById(id);
+const auth = firebase.auth();
+const db = firebase.database();
 
-let currentUser=null;
-let tasksCache={};
-let subsCache={};
-let listeners=[];
+const $ = id => document.getElementById(id);
+const money = n => 'Rs. ' + Number(n || 0).toFixed(2);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
 
-const money=n=>'Rs. '+Number(n||0).toFixed(2);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let currentAdmin = null;
+let allSubsData = {};
+let allTasksData = {};
+let listeners = [];
 
-$('loginBtn').onclick=async()=>{
-  try{
-    await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value);
-  }catch(e){$('authMsg').textContent=e.message;}
+function listen(ref, event, cb) {
+  ref.on(event, cb);
+  listeners.push(() => ref.off(event, cb));
+}
+
+function stopListeners() {
+  listeners.forEach(fn => fn());
+  listeners = [];
+}
+
+$('loginBtn').onclick = async () => {
+  $('loginMsg').textContent = '';
+  try {
+    await auth.signInWithEmailAndPassword($('email').value.trim(), $('password').value);
+  } catch (e) {
+    $('loginMsg').textContent = e.message;
+  }
 };
 
-$('registerBtn').onclick=async()=>{
-  try{
-    await auth.createUserWithEmailAndPassword($('email').value.trim(),$('password').value);
-  }catch(e){$('authMsg').textContent=e.message;}
-};
+$('logoutBtn').onclick = () => auth.signOut();
 
-$('logoutBtn').onclick=()=>auth.signOut();
-
-document.querySelectorAll('[data-tab]').forEach(button=>{
-  button.addEventListener('click',()=>showTab(button.dataset.tab));
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    ['pendingTab', 'createTab', 'manageTasksTab', 'historyTab'].forEach(id => {
+      $(id).classList.toggle('hidden', id !== target);
+    });
+    document.querySelectorAll('[data-tab]').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === target);
+      b.classList.toggle('secondary', b.dataset.tab !== target);
+    });
+  });
 });
 
-function showTab(tab){
-  ['tasksTab','myTab'].forEach(id=>$(id).classList.toggle('hidden',id!==tab));
-  document.querySelectorAll('[data-tab]').forEach(button=>{
-    const selected=button.dataset.tab===tab;
-    button.classList.toggle('active',selected);
-    button.classList.toggle('secondary',!selected);
-  });
-}
-
-function listen(reference,callback){
-  reference.on('value',callback);
-  listeners.push(()=>reference.off('value',callback));
-}
-
-function stopListeners(){
-  listeners.forEach(remove=>remove());
-  listeners=[];
-}
-
-auth.onAuthStateChanged(user=>{
-  currentUser=user;
-  $('authPanel').classList.toggle('hidden',!!user);
-  $('appPanel').classList.toggle('hidden',!user);
-  $('logoutBtn').classList.toggle('hidden',!user);
-  $('userLabel').textContent=user?(user.email||'Member'):'Not signed in';
-
+auth.onAuthStateChanged(async user => {
   stopListeners();
-  if(!user)return;
+  currentAdmin = null;
 
-  listen(db.ref('tasks').orderByChild('active').equalTo(true),snapshot=>{
-    tasksCache=snapshot.val()||{};
-    renderTasks();
-  });
-
-  // Dashboard wallet path: users/USER_UID/balance
-  listen(db.ref('users/'+user.uid+'/balance'),snapshot=>{
-    $('balance').textContent=money(snapshot.val());
-  });
-
-  listen(db.ref('submissions/'+user.uid),snapshot=>{
-    subsCache=snapshot.val()||{};
-    renderMine();
-    renderTasks();
-    const submissions=Object.values(subsCache);
-    $('approvedCount').textContent=submissions.filter(x=>x.status==='approved').length;
-    $('pendingCount').textContent=submissions.filter(x=>x.status==='pending').length;
-  });
-});
-
-function renderTasks(){
-  const entries=Object.entries(tasksCache).filter(([id,task])=>task.active===true);
-  if(!entries.length){
-    $('taskList').innerHTML='<div class="empty">Abhi koi task available nahi.</div>';
+  if (!user) {
+    $('loginPanel').classList.remove('hidden');
+    $('adminApp').classList.add('hidden');
+    $('logoutBtn').classList.add('hidden');
+    $('adminLabel').textContent = 'Not signed in';
     return;
   }
 
-  $('taskList').innerHTML=entries.map(([id,task])=>{
-    const submitted=!!subsCache[id];
-    return `<article class="task">
-      <span class="pill">${esc(task.platform||'Other')}</span>
-      <h3>${esc(task.title||'Task')}</h3>
-      <p class="muted">${esc(task.instructions||'')}</p>
-      <div class="row">
-        <span class="reward">+ Rs. 0.50</span>
-        <span class="muted">${esc(task.type||'Task')}</span>
+  try {
+    const snap = await db.ref('admins/' + user.uid).once('value');
+    if (snap.val() !== true) {
+      $('loginPanel').classList.remove('hidden');
+      $('adminApp').classList.add('hidden');
+      $('logoutBtn').classList.remove('hidden');
+      $('adminLabel').textContent = user.email + ' (Not Admin)';
+      $('loginMsg').textContent = 'Is account ko admin access nahi mila. Firebase RTDB mein admins/' + user.uid + ' ko true set karein.';
+      return;
+    }
+
+    currentAdmin = user;
+    $('loginPanel').classList.add('hidden');
+    $('adminApp').classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+    $('adminLabel').textContent = user.email + ' (Admin)';
+    startAdminListeners();
+  } catch (e) {
+    $('loginMsg').textContent = 'Admin check error: ' + e.message;
+  }
+});
+
+function startAdminListeners() {
+  listen(db.ref('submissions'), 'value', snap => {
+    allSubsData = snap.val() || {};
+    renderSubmissionsAndStats();
+  });
+
+  listen(db.ref('tasks'), 'value', snap => {
+    allTasksData = snap.val() || {};
+    renderTasksList();
+  });
+}
+
+function getFlatSubmissions() {
+  const list = [];
+  Object.entries(allSubsData).forEach(([uid, items]) => {
+    Object.entries(items || {}).forEach(([taskId, sub]) => {
+      list.push({ uid, taskId, ...sub });
+    });
+  });
+  list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  return list;
+}
+
+function renderSubmissionsAndStats() {
+  const all = getFlatSubmissions();
+  const pending = all.filter(x => x.status === 'pending');
+  const approved = all.filter(x => x.status === 'approved');
+  const processed = all.filter(x => x.status !== 'pending');
+
+  const totalPaid = approved.reduce((sum, x) => sum + Number(x.reward || 0.50), 0);
+
+  $('statPending').textContent = pending.length;
+  $('statApproved').textContent = approved.length;
+  $('statPaid').textContent = money(totalPaid);
+
+  // Pending list
+  if (!pending.length) {
+    $('pendingList').innerHTML = '<div class="empty">Abhi koi pending submission nahi hai.</div>';
+  } else {
+    $('pendingList').innerHTML = pending.map(item => {
+      const rewardAmt = Number(item.reward || 0.50);
+      return `
+        <div class="submission" id="sub_${esc(item.uid)}_${esc(item.taskId)}">
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <span class="pill wait">PENDING</span>
+              <span class="pill">${esc(item.platform || 'Other')}</span>
+              <h3 style="margin:8px 0 4px">${esc(item.taskTitle || item.taskId)}</h3>
+              <p class="muted">User: <b>${esc(item.userEmail || item.uid)}</b> · ${new Date(item.createdAt || Date.now()).toLocaleString()}</p>
+            </div>
+            <div class="reward" style="font-size:16px">+ ${money(rewardAmt)}</div>
+          </div>
+
+          ${item.note ? `<p style="margin:8px 0"><b>User Note:</b> ${esc(item.note)}</p>` : ''}
+
+          ${item.proofUrl ? `
+            <a href="${esc(item.proofUrl)}" target="_blank" rel="noopener">
+              <img class="proof" src="${esc(item.proofUrl)}" alt="Proof screenshot">
+            </a>
+          ` : '<p class="muted">No screenshot attached.</p>'}
+
+          <div class="row" style="margin-top:10px">
+            <button class="btn green" onclick="approveSub('${esc(item.uid)}', '${esc(item.taskId)}', ${rewardAmt})">
+              Approve (+ ${money(rewardAmt)})
+            </button>
+            <button class="btn red" onclick="rejectSub('${esc(item.uid)}', '${esc(item.taskId)}')">
+              Reject
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Processed history
+  if (!processed.length) {
+    $('processedList').innerHTML = '<div class="empty">Abhi tak koi submission approve ya reject nahi hui.</div>';
+  } else {
+    $('processedList').innerHTML = processed.map(item => {
+      const isOk = item.status === 'approved';
+      return `
+        <div class="submission">
+          <span class="pill ${isOk ? 'ok' : 'no'}">${esc(item.status.toUpperCase())}</span>
+          <b>${esc(item.taskTitle || item.taskId)}</b>
+          <span class="reward" style="float:right">${isOk ? '+ ' + money(item.reward || 0.50) : money(0)}</span>
+          <p class="muted" style="margin:6px 0 0">
+            User: ${esc(item.userEmail || item.uid)} · Platform: ${esc(item.platform || 'Other')}
+            ${item.reviewedAt ? ' · Reviewed: ' + new Date(item.reviewedAt).toLocaleString() : ''}
+          </p>
+          ${!isOk && item.rejectReason ? `<p class="muted" style="color:var(--red);margin:4px 0 0">Reason: ${esc(item.rejectReason)}</p>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+window.approveSub = async (uid, taskId, fallbackReward) => {
+  if (!currentAdmin) return;
+  const subRef = db.ref(`submissions/${uid}/${taskId}`);
+  const walletBalRef = db.ref(`wallets/${uid}/balance`);
+
+  try {
+    const subSnap = await subRef.once('value');
+    const subData = subSnap.val();
+    if (!subData) {
+      alert('Submission nahi mili.');
+      return;
+    }
+    if (subData.status === 'approved') {
+      alert('Yeh submission pehle hi approve ho chuki hai.');
+      return;
+    }
+
+    const rewardAmount = Number(subData.reward ?? fallbackReward ?? 0.50);
+
+    // Safe balance increment via transaction
+    await walletBalRef.transaction(currentBal => {
+      return Number((Number(currentBal || 0) + rewardAmount).toFixed(2));
+    });
+
+    await subRef.update({
+      status: 'approved',
+      reward: rewardAmount,
+      reviewedAt: firebase.database.ServerValue.TIMESTAMP,
+      reviewedBy: currentAdmin.uid,
+      rejectReason: ''
+    });
+
+    alert(`Approved! ${money(rewardAmount)} user ke wallet mein add ho gaye.`);
+  } catch (e) {
+    alert('Approve error: ' + e.message);
+  }
+};
+
+window.rejectSub = async (uid, taskId) => {
+  if (!currentAdmin) return;
+  const reason = prompt('Rejection reason likhein (user ko dikhegi):');
+  if (reason === null) return;
+  if (!reason.trim()) {
+    alert('Reason likhna zaroori hai.');
+    return;
+  }
+
+  try {
+    await db.ref(`submissions/${uid}/${taskId}`).update({
+      status: 'rejected',
+      rejectReason: reason.trim(),
+      reviewedAt: firebase.database.ServerValue.TIMESTAMP,
+      reviewedBy: currentAdmin.uid
+    });
+    alert('Submission reject kar di gayi hai.');
+  } catch (e) {
+    alert('Reject error: ' + e.message);
+  }
+};
+
+$('createTaskBtn').onclick = async () => {
+  if (!currentAdmin) return;
+  const title = $('newTitle').value.trim();
+  const url = $('newUrl').value.trim();
+  const instructions = $('newInstructions').value.trim();
+  const platform = $('newPlatform').value;
+  const type = $('newType').value;
+  const reward = Number($('newReward').value || 0.50);
+
+  if (!title || !instructions || !/^https:\/\//i.test(url)) {
+    $('createMsg').style.color = 'var(--red)';
+    $('createMsg').textContent = 'Title, instructions aur valid https:// link zaroori hai.';
+    return;
+  }
+  if (isNaN(reward) || reward <= 0) {
+    $('createMsg').style.color = 'var(--red)';
+    $('createMsg').textContent = 'Valid reward amount enter karein.';
+    return;
+  }
+
+  $('createTaskBtn').disabled = true;
+  $('createMsg').style.color = 'var(--muted)';
+  $('createMsg').textContent = 'Publishing task...';
+
+  try {
+    await db.ref('tasks').push({
+      title,
+      url,
+      instructions,
+      platform,
+      type,
+      reward,
+      active: true,
+      createdAt: firebase.database.ServerValue.TIMESTAMP,
+      createdBy: currentAdmin.uid
+    });
+
+    $('createMsg').style.color = 'var(--green)';
+    $('createMsg').textContent = 'Task publish ho gaya! User panel mein foran show hoga.';
+    $('newTitle').value = '';
+    $('newUrl').value = '';
+    $('newInstructions').value = '';
+  } catch (e) {
+    $('createMsg').style.color = 'var(--red)';
+    $('createMsg').textContent = 'Error: ' + e.message;
+  } finally {
+    $('createTaskBtn').disabled = false;
+  }
+};
+
+function renderTasksList() {
+  const entries = Object.entries(allTasksData);
+  const activeCount = entries.filter(([, t]) => t.active !== false).length;
+  $('statTasks').textContent = activeCount;
+
+  if (!entries.length) {
+    $('allTasksList').innerHTML = '<div class="empty">Abhi koi task upload nahi kiya gaya.</div>';
+    return;
+  }
+
+  $('allTasksList').innerHTML = entries.reverse().map(([id, t]) => {
+    const isActive = t.active !== false;
+    return `
+      <div class="card">
+        <span class="pill">${esc(t.platform || 'Other')}</span>
+        <span class="pill ${isActive ? 'ok' : 'no'}">${isActive ? 'ACTIVE' : 'HIDDEN'}</span>
+        <h3 style="margin:8px 0 4px">${esc(t.title)}</h3>
+        <p class="muted">${esc(t.instructions || '')}</p>
+        <p class="reward">+ ${money(t.reward || 0.50)} · <span class="muted">${esc(t.type || 'Task')}</span></p>
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm secondary" onclick="toggleTask('${esc(id)}', ${!isActive})">
+            ${isActive ? 'Hide Task' : 'Activate Task'}
+          </button>
+          <button class="btn sm red" onclick="deleteTask('${esc(id)}')">Delete</button>
+        </div>
       </div>
-      <div style="margin-top:12px">
-        ${submitted
-          ? '<button class="secondary" disabled>Already submitted</button>'
-          : `<button onclick="openTask('${id}')">Open task</button>`}
-      </div>
-    </article>`;
+    `;
   }).join('');
 }
 
-window.openTask=id=>{
-  const task=tasksCache[id];
-  if(!task)return;
-
-  const opened=window.open(task.url,'_blank','noopener');
-  if(!opened)alert('Task link open karne ke liye popup allow karein.');
-
-  document.getElementById('submitBox')?.remove();
-
-  const box=document.createElement('div');
-  box.className='panel';
-  box.id='submitBox';
-  box.innerHTML=`
-    <h3>Submit: ${esc(task.title)}</h3>
-    <p class="muted">Task complete karne ke baad screenshot upload karein.</p>
-    <label>Screenshot proof</label>
-    <input id="proofFile" type="file" accept="image/png,image/jpeg,image/webp" capture="environment">
-    <label>Short note (optional)</label>
-    <textarea id="proofNote" placeholder="Aapne kya complete kiya?"></textarea>
-    <button class="green" id="sendProof">Submit for approval</button>
-    <p id="proofMsg" class="msg"></p>`;
-
-  $('tasksTab').prepend(box);
-  box.scrollIntoView({behavior:'smooth'});
-  $('sendProof').onclick=()=>submitProof(id);
+window.toggleTask = async (taskId, nextActive) => {
+  try {
+    await db.ref(`tasks/${taskId}`).update({ active: nextActive });
+  } catch (e) {
+    alert('Update error: ' + e.message);
+  }
 };
 
-async function submitProof(taskId){
-  const file=$('proofFile').files[0];
-  if(!file){$('proofMsg').textContent='Screenshot select karein.';return;}
-  if(file.size>5*1024*1024){$('proofMsg').textContent='Maximum screenshot size 5 MB hai.';return;}
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
-    $('proofMsg').textContent='Sirf JPG, PNG ya WEBP image allowed hai.';
-    return;
+window.deleteTask = async taskId => {
+  if (!confirm('Kya aap waqai yeh task delete karna chahte hain?')) return;
+  try {
+    await db.ref(`tasks/${taskId}`).remove();
+  } catch (e) {
+    alert('Delete error: ' + e.message);
   }
-
-  const button=$('sendProof');
-  button.disabled=true;
-  $('proofMsg').textContent='Uploading...';
-
-  try{
-    const path=`proofs/${currentUser.uid}/${taskId}.jpg`;
-    const uploaded=await storage.ref(path).put(file,{contentType:file.type});
-    const proofUrl=await uploaded.ref.getDownloadURL();
-    const task=tasksCache[taskId];
-
-    await db.ref(`submissions/${currentUser.uid}/${taskId}`).set({
-      taskId,
-      uid:currentUser.uid,
-      userEmail:currentUser.email||'',
-      taskTitle:task.title||'Task',
-      platform:task.platform||'Other',
-      proofPath:path,
-      proofUrl,
-      note:$('proofNote').value.trim(),
-      status:'pending',
-      reward:0.50,
-      createdAt:firebase.database.ServerValue.TIMESTAMP
-    });
-
-    $('proofMsg').textContent='Screenshot submit ho gaya. Admin approval ka intezar karein.';
-    setTimeout(()=>$('submitBox')?.remove(),1800);
-  }catch(error){
-    $('proofMsg').textContent='Upload error: '+error.message;
-    button.disabled=false;
-  }
-}
-
-function renderMine(){
-  const entries=Object.entries(subsCache);
-  if(!entries.length){
-    $('myList').innerHTML='<div class="empty">Aapne abhi koi task submit nahi kiya.</div>';
-    return;
-  }
-
-  $('myList').innerHTML=entries.map(([id,submission])=>`
-    <div class="submission">
-      <b>${esc(submission.taskTitle||'Task')}</b>
-      <p class="muted">${esc(submission.platform||'')} · ${submission.createdAt?new Date(submission.createdAt).toLocaleString():''}</p>
-      <span class="pill">${esc(submission.status||'pending')}</span>
-      <b class="reward">${submission.status==='approved'?'+ ':''}${money(submission.reward)}</b>
-      ${submission.status==='rejected'?`<p class="muted">Reason: ${esc(submission.rejectReason||'Not specified')}</p>`:''}
-    </div>`).join('');
-}
+};
 </script>
 </body>
 </html>
