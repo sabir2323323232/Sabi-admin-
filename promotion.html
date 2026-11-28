@@ -75,26 +75,11 @@ textarea{min-height:80px;resize:vertical}
   <div class="row" style="flex:0 1 auto">
     <a href="dashboard.html" class="btn ghost">Dashboard</a>
     <a href="tasks.html" class="btn ghost">User Task Page</a>
-    <span id="adminLabel" class="muted" style="color:#d9d9e8">Not signed in</span>
-    <button id="logoutBtn" class="btn secondary hidden">Logout</button>
   </div>
 </header>
 
 <main>
-  <!-- Admin Login -->
-  <section id="loginPanel" class="panel" style="max-width:480px;margin:30px auto">
-    <h2>Admin Login</h2>
-    <p class="muted">Authorized admin account (<code>admins/{uid} = true</code>) se login karein.</p>
-    <label>Admin Email</label>
-    <input id="email" type="email" placeholder="admin@example.com">
-    <label>Password</label>
-    <input id="password" type="password" placeholder="Password">
-    <button class="btn" id="loginBtn" style="width:100%">Login to Admin</button>
-    <p id="loginMsg" class="msg" style="color:var(--red)"></p>
-  </section>
-
-  <!-- Main Admin Dashboard -->
-  <section id="adminApp" class="hidden">
+  <section id="adminApp">
     <div class="stats">
       <div class="stat"><small>Pending Proofs</small><strong id="statPending">0</strong></div>
       <div class="stat"><small>Approved Tasks</small><strong id="statApproved">0</strong></div>
@@ -178,7 +163,6 @@ textarea{min-height:80px;resize:vertical}
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
 const firebaseConfig = {
@@ -192,7 +176,6 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
 const db = firebase.database();
 
 const $ = id => document.getElementById(id);
@@ -201,31 +184,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[c]));
 
-let currentAdmin = null;
 let allSubsData = {};
 let allTasksData = {};
-let listeners = [];
-
-function listen(ref, event, cb) {
-  ref.on(event, cb);
-  listeners.push(() => ref.off(event, cb));
-}
-
-function stopListeners() {
-  listeners.forEach(fn => fn());
-  listeners = [];
-}
-
-$('loginBtn').onclick = async () => {
-  $('loginMsg').textContent = '';
-  try {
-    await auth.signInWithEmailAndPassword($('email').value.trim(), $('password').value);
-  } catch (e) {
-    $('loginMsg').textContent = e.message;
-  }
-};
-
-$('logoutBtn').onclick = () => auth.signOut();
 
 document.querySelectorAll('[data-tab]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -240,51 +200,16 @@ document.querySelectorAll('[data-tab]').forEach(btn => {
   });
 });
 
-auth.onAuthStateChanged(async user => {
-  stopListeners();
-  currentAdmin = null;
-
-  if (!user) {
-    $('loginPanel').classList.remove('hidden');
-    $('adminApp').classList.add('hidden');
-    $('logoutBtn').classList.add('hidden');
-    $('adminLabel').textContent = 'Not signed in';
-    return;
-  }
-
-  try {
-    const snap = await db.ref(`admins/${user.uid}`).once('value');
-    if (snap.val() !== true) {
-      $('loginPanel').classList.remove('hidden');
-      $('adminApp').classList.add('hidden');
-      $('logoutBtn').classList.remove('hidden');
-      $('adminLabel').textContent = `${user.email} (Not Admin)`;
-      $('loginMsg').textContent = `Is user ke liye RTDB mein admins/${user.uid} = true set karein.`;
-      return;
-    }
-
-    currentAdmin = user;
-    $('loginPanel').classList.add('hidden');
-    $('adminApp').classList.remove('hidden');
-    $('logoutBtn').classList.remove('hidden');
-    $('adminLabel').textContent = `${user.email} (Admin)`;
-    startAdminListeners();
-  } catch (e) {
-    $('loginMsg').textContent = 'Admin check error: ' + e.message;
-  }
+db.ref('submissions').on('value', snap => {
+  allSubsData = snap.val() || {};
+  renderSubmissionsAndStats();
 });
 
-function startAdminListeners() {
-  listen(db.ref('submissions'), 'value', snap => {
-    allSubsData = snap.val() || {};
-    renderSubmissionsAndStats();
-  });
-
-  listen(db.ref('tasks'), 'value', snap => {
-    allTasksData = snap.val() || {};
-    renderTasksList();
-  });
-}
+db.ref('tasks').on('value', snap => {
+  allTasksData = snap.val() || {};
+  renderTasksList();
+  renderSubmissionsAndStats();
+});
 
 function getFlatSubmissions() {
   const list = [];
@@ -371,7 +296,6 @@ function renderSubmissionsAndStats() {
 }
 
 window.approveSub = async (uid, taskId, fallbackReward) => {
-  if (!currentAdmin) return;
   const subRef = db.ref(`submissions/${uid}/${taskId}`);
   const walletBalRef = db.ref(`wallets/${uid}/balance`);
 
@@ -398,7 +322,6 @@ window.approveSub = async (uid, taskId, fallbackReward) => {
       status: 'approved',
       reward: rewardAmount,
       reviewedAt: firebase.database.ServerValue.TIMESTAMP,
-      reviewedBy: currentAdmin.uid,
       rejectReason: ''
     });
 
@@ -409,7 +332,6 @@ window.approveSub = async (uid, taskId, fallbackReward) => {
 };
 
 window.rejectSub = async (uid, taskId) => {
-  if (!currentAdmin) return;
   const reason = prompt('Rejection reason likhein:');
   if (reason === null) return;
   if (!reason.trim()) {
@@ -421,8 +343,7 @@ window.rejectSub = async (uid, taskId) => {
     await db.ref(`submissions/${uid}/${taskId}`).update({
       status: 'rejected',
       rejectReason: reason.trim(),
-      reviewedAt: firebase.database.ServerValue.TIMESTAMP,
-      reviewedBy: currentAdmin.uid
+      reviewedAt: firebase.database.ServerValue.TIMESTAMP
     });
     alert('Submission reject kar di gayi hai.');
   } catch (e) {
@@ -431,7 +352,6 @@ window.rejectSub = async (uid, taskId) => {
 };
 
 $('createTaskBtn').onclick = async () => {
-  if (!currentAdmin) return;
   const title = $('newTitle').value.trim();
   const url = $('newUrl').value.trim();
   const instructions = $('newInstructions').value.trim();
@@ -463,8 +383,7 @@ $('createTaskBtn').onclick = async () => {
       type,
       reward,
       active: true,
-      createdAt: firebase.database.ServerValue.TIMESTAMP,
-      createdBy: currentAdmin.uid
+      createdAt: firebase.database.ServerValue.TIMESTAMP
     });
 
     $('createMsg').style.color = 'var(--green)';
