@@ -58,7 +58,7 @@ textarea{min-height:80px;resize:vertical}
 .pill.no{background:#fdecec;color:var(--red)}
 .reward{color:var(--green);font-weight:800}
 .proof{
-  max-width:100%;max-height:220px;border-radius:10px;
+  max-width:100%;max-height:240px;border-radius:10px;
   display:block;margin:10px 0;border:1px solid var(--line);
 }
 .submission{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;background:#fff}
@@ -74,7 +74,7 @@ textarea{min-height:80px;resize:vertical}
   <b>✦ SABII ADMIN PANEL</b>
   <div class="row" style="flex:0 1 auto">
     <a href="dashboard.html" class="btn ghost">Dashboard</a>
-    <a href="tasks.html" class="btn ghost">User Task Page</a>
+    <a href="task.html" class="btn ghost">User Task Page</a>
   </div>
 </header>
 
@@ -97,7 +97,7 @@ textarea{min-height:80px;resize:vertical}
     <!-- Tab 1: Pending Submissions -->
     <section id="pendingTab">
       <h2>Pending Submissions (Screenshot Verify & Approve)</h2>
-      <p class="muted">User ka screenshot check karein. Approve karne par task ke mutabik reward user ke wallet mein add ho jayega.</p>
+      <p class="muted">User ka screenshot check karein. Approve karne par task ke mutabik reward user ke dashboard wallet mein add ho jayega.</p>
       <div id="pendingList"><div class="empty">Loading pending submissions...</div></div>
     </section>
 
@@ -239,6 +239,7 @@ function renderSubmissionsAndStats() {
     $('pendingList').innerHTML = pending.map(item => {
       const taskReward = allTasksData[item.taskId]?.reward;
       const rewardAmt = Number(taskReward ?? item.reward ?? 0.50);
+      const imgSrc = item.proofImage || item.proofUrl || '';
 
       return `
         <div class="submission">
@@ -254,9 +255,9 @@ function renderSubmissionsAndStats() {
 
           ${item.note ? `<p style="margin:8px 0"><b>User Note:</b> ${esc(item.note)}</p>` : ''}
 
-          ${item.proofUrl ? `
-            <a href="${esc(item.proofUrl)}" target="_blank" rel="noopener">
-              <img class="proof" src="${esc(item.proofUrl)}" alt="User screenshot proof">
+          ${imgSrc ? `
+            <a href="${esc(imgSrc)}" target="_blank" rel="noopener">
+              <img class="proof" src="${esc(imgSrc)}" alt="User screenshot proof">
             </a>
           ` : '<p class="muted">No screenshot uploaded.</p>'}
 
@@ -297,7 +298,7 @@ function renderSubmissionsAndStats() {
 
 window.approveSub = async (uid, taskId, fallbackReward) => {
   const subRef = db.ref(`submissions/${uid}/${taskId}`);
-  const walletBalRef = db.ref(`wallets/${uid}/balance`);
+  const userBalRef = db.ref(`users/${uid}/balance`);
 
   try {
     const subSnap = await subRef.once('value');
@@ -314,7 +315,7 @@ window.approveSub = async (uid, taskId, fallbackReward) => {
     const liveTaskReward = allTasksData[taskId]?.reward;
     const rewardAmount = Number(liveTaskReward ?? subData.reward ?? fallbackReward ?? 0.50);
 
-    await walletBalRef.transaction(currentBal => {
+    await userBalRef.transaction(currentBal => {
       return Number((Number(currentBal || 0) + rewardAmount).toFixed(2));
     });
 
@@ -325,7 +326,7 @@ window.approveSub = async (uid, taskId, fallbackReward) => {
       rejectReason: ''
     });
 
-    alert(`Approved! ${money(rewardAmount)} user ke wallet mein add ho gaye.`);
+    alert(`Approved! ${money(rewardAmount)} user ke dashboard wallet mein add ho gaye.`);
   } catch (e) {
     alert('Approve error: ' + e.message);
   }
