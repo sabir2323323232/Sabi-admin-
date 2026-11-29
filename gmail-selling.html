@@ -52,6 +52,16 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .sabii-input {
+      background: #FFFFFF;
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      transition: all 0.25s ease;
+    }
+    .sabii-input:focus {
+      border-color: #C5A059;
+      box-shadow: 0 0 8px rgba(197, 160, 89, 0.2);
+      outline: none;
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen text-stone-800">
@@ -81,11 +91,39 @@
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
     
     <div class="sabii-card rounded-3xl p-6 bg-white space-y-4 shadow-sm">
-      <div class="flex items-center justify-between border-b border-sabii-gold/20 pb-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-sabii-gold/20 pb-3 gap-3">
         <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-          <i class="fa-solid fa-envelope text-sabii-gold"></i> User Gmail Accounts Submissions
+          <i class="fa-solid fa-envelope text-sabii-gold"></i> User Gmail Accounts Submissions (All Approved, Pending & Rejected)
         </h2>
-        <span id="sub-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">Loading...</span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="sub-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Total</span>
+          <span id="admin-approved-count" class="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">0 Approved</span>
+          <span id="admin-pending-count" class="text-[10px] text-amber-700 font-bold bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">0 Pending</span>
+          <span id="admin-rejected-count" class="text-[10px] text-red-700 font-bold bg-red-50 px-2.5 py-1 rounded-full border border-red-200">0 Rejected</span>
+        </div>
+      </div>
+
+      <!-- Search User Name & Filter Tabs -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="relative flex-grow">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
+          <input
+            type="text"
+            id="admin-gmail-search"
+            oninput="renderAdminGmailTable()"
+            placeholder="User ka name likhein (ya registered email / Gmail / UID)..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl text-xs sabii-input text-stone-800"
+          >
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-filter="all" onclick="setAdminFilter('all')" class="admin-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sabii-gold text-white transition">All</button>
+          <button type="button" data-filter="approved" onclick="setAdminFilter('approved')" class="admin-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">Approved</button>
+          <button type="button" data-filter="pending" onclick="setAdminFilter('pending')" class="admin-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition">Pending</button>
+          <button type="button" data-filter="rejected" onclick="setAdminFilter('rejected')" class="admin-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">Rejected</button>
+        </div>
       </div>
 
       <!-- Table Container -->
@@ -94,7 +132,7 @@
           <thead>
             <tr class="border-b border-stone-200 text-stone-400 uppercase text-[10px]">
               <th class="py-3 px-3">Gmail Address & Password</th>
-              <th class="py-3 px-3">User UID</th>
+              <th class="py-3 px-3">User Name, Email & UID</th>
               <th class="py-3 px-3">Reward & Date</th>
               <th class="py-3 px-3">Status</th>
               <th class="py-3 px-3 text-right">Actions</th>
@@ -136,71 +174,213 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
+    let adminSubsMap = {};
+    let userSubsMap = {};
+    let usersMap = {};
+    let activeFilter = "all";
+
+    const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
+    const escJs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
     window.showToast = function(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const bgColor = type === 'success' ? 'bg-stone-900 border-sabii-gold text-sabii-lightgold' : 'bg-red-900 border-red-500 text-white';
       toast.className = `p-3.5 rounded-xl border ${bgColor} shadow-xl text-xs font-semibold flex items-center justify-between gap-3`;
-      toast.innerHTML = `<span>${message}</span>`;
+      toast.innerHTML = `<span>${escHtml(message)}</span>`;
       container.appendChild(toast);
       setTimeout(() => toast.remove(), 4000);
     };
 
-    const submissionsRef = ref(db, 'admin/gmailSubmissions');
-    onValue(submissionsRef, (snapshot) => {
+    window.setAdminFilter = function(filterKey) {
+      activeFilter = filterKey;
+      document.querySelectorAll('.admin-filter-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-filter') === filterKey;
+        btn.className = isCurrent
+          ? "admin-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sabii-gold text-white transition"
+          : "admin-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition";
+      });
+      renderAdminGmailTable();
+    };
+
+    function getResolvedUserInfo(item) {
+      const uid = item.uid || "";
+      const profile = uid && usersMap[uid] ? usersMap[uid] : {};
+      const userName = (
+        item.submitterName ||
+        profile.name ||
+        profile.fullName ||
+        profile.username ||
+        profile.displayName ||
+        (item.submitterEmail ? String(item.submitterEmail).split("@")[0] : "") ||
+        (profile.email ? String(profile.email).split("@")[0] : "") ||
+        "Member"
+      ).trim();
+
+      const userEmail = (
+        item.submitterEmail ||
+        profile.email ||
+        "-"
+      ).trim();
+
+      return { uid, userName, userEmail };
+    }
+
+    function mergeAllSubmissions() {
+      const merged = new Map();
+
+      if (userSubsMap && typeof userSubsMap === 'object') {
+        Object.entries(userSubsMap).forEach(([uid, entries]) => {
+          if (!entries || typeof entries !== 'object') return;
+          Object.entries(entries).forEach(([subKey, val]) => {
+            if (!val || typeof val !== 'object') return;
+            const id = val.id || subKey;
+            merged.set(id, {
+              id,
+              uid: val.uid || uid,
+              ...val
+            });
+          });
+        });
+      }
+
+      if (adminSubsMap && typeof adminSubsMap === 'object') {
+        Object.entries(adminSubsMap).forEach(([subKey, val]) => {
+          if (!val || typeof val !== 'object') return;
+          const id = val.id || subKey;
+          const prev = merged.get(id) || {};
+          merged.set(id, {
+            id,
+            uid: val.uid || prev.uid || "",
+            ...prev,
+            ...val
+          });
+        });
+      }
+
+      return Array.from(merged.values()).sort((a, b) => {
+        const ta = new Date(a.timestamp || 0).getTime() || 0;
+        const tb = new Date(b.timestamp || 0).getTime() || 0;
+        return tb - ta;
+      });
+    }
+
+    window.renderAdminGmailTable = function() {
       const tbody = document.getElementById('gmail-table-body');
       const countEl = document.getElementById('sub-count');
+      const approvedEl = document.getElementById('admin-approved-count');
+      const pendingEl = document.getElementById('admin-pending-count');
+      const rejectedEl = document.getElementById('admin-rejected-count');
+      const searchQuery = (document.getElementById('admin-gmail-search')?.value || "").trim().toLowerCase();
+
+      const allItems = mergeAllSubmissions();
+
+      const totalCount = allItems.length;
+      const approvedCount = allItems.filter(i => String(i.status || 'pending').toLowerCase() === 'approved').length;
+      const pendingCount = allItems.filter(i => String(i.status || 'pending').toLowerCase() === 'pending').length;
+      const rejectedCount = allItems.filter(i => String(i.status || 'pending').toLowerCase() === 'rejected').length;
+
+      countEl.innerText = `${totalCount} Total`;
+      approvedEl.innerText = `${approvedCount} Approved`;
+      pendingEl.innerText = `${pendingCount} Pending`;
+      rejectedEl.innerText = `${rejectedCount} Rejected`;
+
+      const filteredItems = allItems.filter((item) => {
+        const st = String(item.status || 'pending').toLowerCase();
+        if (activeFilter !== 'all' && st !== activeFilter) return false;
+
+        if (searchQuery) {
+          const { uid, userName, userEmail } = getResolvedUserInfo(item);
+          const gmailAddr = String(item.email || "").toLowerCase();
+          return (
+            userName.toLowerCase().includes(searchQuery) ||
+            userEmail.toLowerCase().includes(searchQuery) ||
+            gmailAddr.includes(searchQuery) ||
+            String(uid).toLowerCase().includes(searchQuery)
+          );
+        }
+        return true;
+      });
+
       tbody.innerHTML = "";
 
-      if (!snapshot.exists()) {
-        countEl.innerText = "0 Submissions";
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-12 text-stone-400 text-xs">Koi Gmail submission mojood nahi hai.</td></tr>`;
+      if (filteredItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-12 text-stone-400 text-xs">Koi Gmail submission nahi mili.</td></tr>`;
         return;
       }
 
-      let count = 0;
-      snapshot.forEach((childSnap) => {
-        count++;
-        const item = childSnap.val();
-        const key = childSnap.key;
-        const uid = item.uid;
+      filteredItems.forEach((item) => {
+        const key = item.id;
+        const { uid, userName, userEmail } = getResolvedUserInfo(item);
+        const rawStatus = item.status || 'Pending';
+        const stLower = String(rawStatus).toLowerCase();
+        const rewardVal = Number(item.reward || 40);
+        const isRewarded = Boolean(item.rewarded);
 
         let statusClass = "bg-amber-100 text-amber-800";
-        if (item.status === 'Approved') statusClass = "bg-emerald-100 text-emerald-800";
-        else if (item.status === 'Rejected') statusClass = "bg-red-100 text-red-800";
+        if (stLower === 'approved') statusClass = "bg-emerald-100 text-emerald-800";
+        else if (stLower === 'rejected') statusClass = "bg-red-100 text-red-800";
 
         const tr = document.createElement('tr');
         tr.className = "border-b border-stone-100 hover:bg-stone-50 transition";
         tr.innerHTML = `
           <td class="py-3 px-3">
-            <span class="font-bold text-stone-800 block">${item.email || 'N/A'}</span>
-            <span class="text-[10px] text-stone-500">Pass: <strong class="text-stone-700">${item.password || 'aass1122'}</strong></span>
+            <span class="font-bold text-stone-800 block">${escHtml(item.email || 'N/A')}</span>
+            <span class="text-[10px] text-stone-500">Pass: <strong class="text-stone-700">${escHtml(item.password || 'sgsg1122')}</strong></span>
           </td>
           <td class="py-3 px-3 text-stone-600">
-            <span>UID: ${uid ? uid.substring(0, 10) + '...' : 'N/A'}</span>
+            <span class="font-bold text-stone-800 block"><i class="fa-solid fa-user text-sabii-gold mr-1"></i>${escHtml(userName)}</span>
+            <span class="text-[10px] text-stone-600 block">${escHtml(userEmail)}</span>
+            <span class="text-[10px] text-stone-400 block">UID: ${uid ? escHtml(uid.substring(0, 12)) + '...' : 'N/A'}</span>
           </td>
           <td class="py-3 px-3">
-            <span class="font-bold text-sabii-darkgold block">Rs ${item.reward || 40}</span>
+            <span class="font-bold text-sabii-darkgold block">Rs ${escHtml(rewardVal)}</span>
             <span class="text-[10px] text-stone-400">${new Date(item.timestamp || Date.now()).toLocaleDateString()}</span>
           </td>
           <td class="py-3 px-3">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${statusClass}">${item.status || 'Pending'}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${statusClass}">${escHtml(rawStatus)}</span>
           </td>
           <td class="py-3 px-3 text-right space-x-1">
-            <button onclick="handleGmailStatus('${key}', '${uid}', 'Approved', ${item.reward || 40}, ${item.rewarded || false}, '${item.email || ''}')" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold transition">
+            <button onclick="handleGmailStatus('${escJs(key)}', '${escJs(uid)}', 'Approved', ${rewardVal}, ${isRewarded}, '${escJs(item.email || '')}')" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold transition">
               Approve
             </button>
-            <button onclick="handleGmailStatus('${key}', '${uid}', 'Rejected', 40, true, '')" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold transition">
+            <button onclick="handleGmailStatus('${escJs(key)}', '${escJs(uid)}', 'Rejected', ${rewardVal}, true, '')" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold transition">
               Reject
             </button>
-            <button onclick="deleteGmailSubmission('${key}', '${uid}')" class="px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold transition">
+            <button onclick="deleteGmailSubmission('${escJs(key)}', '${escJs(uid)}')" class="px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold transition">
               <i class="fa-solid fa-trash"></i>
             </button>
           </td>
         `;
         tbody.appendChild(tr);
       });
-      countEl.innerText = `${count} Submissions`;
+    };
+
+    onValue(ref(db, 'users'), (snapshot) => {
+      usersMap = snapshot.exists() ? (snapshot.val() || {}) : {};
+      renderAdminGmailTable();
+    }, () => {
+      usersMap = {};
+      renderAdminGmailTable();
+    });
+
+    onValue(ref(db, 'user_gmail_submissions'), (snapshot) => {
+      userSubsMap = snapshot.exists() ? (snapshot.val() || {}) : {};
+      renderAdminGmailTable();
+    }, () => {
+      userSubsMap = {};
+      renderAdminGmailTable();
+    });
+
+    onValue(ref(db, 'admin/gmailSubmissions'), (snapshot) => {
+      adminSubsMap = snapshot.exists() ? (snapshot.val() || {}) : {};
+      renderAdminGmailTable();
+    }, () => {
+      adminSubsMap = {};
+      renderAdminGmailTable();
     });
 
     // Approve / Reject & Balance Crediting Logic
@@ -211,20 +391,20 @@
           await update(ref(db, `user_gmail_submissions/${uid}/${key}`), { status: status });
         }
 
-        // If Approved and not yet rewarded, add Rs 40 to user balance
+        // If Approved and not yet rewarded, add reward to user balance
         if (status === 'Approved' && !alreadyRewarded && uid) {
           const userRef = ref(db, `users/${uid}`);
           const userSnap = await get(userRef);
           if (userSnap.exists()) {
             const currentBal = parseFloat(userSnap.val().balance || 0);
-            const newBal = parseFloat((currentBal + rewardAmount).toFixed(2));
+            const newBal = parseFloat((currentBal + Number(rewardAmount || 40)).toFixed(2));
             await update(userRef, { balance: newBal });
 
             // Record earning history entry
             const earnRef = push(ref(db, `user_earnings/${uid}`));
             await set(earnRef, {
               source: `Gmail Selling (${email})`,
-              amount: rewardAmount,
+              amount: Number(rewardAmount || 40),
               timestamp: new Date().toISOString()
             });
           }
