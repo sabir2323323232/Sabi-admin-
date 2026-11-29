@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sabii - Withdraw Payment</title>
+  <title>Sabii - Admin Withdraw Requests</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,7 +24,7 @@
               lightgold: '#E5D3B3',
               darkgold: '#A37F38',
               accent: '#D4AF37',
-              bg: '#FFFFFF',
+              bg: '#FAF9F6',
             }
           },
           fontFamily: {
@@ -38,216 +38,128 @@
 
   <style>
     body {
-      background-color: #FFFFFF;
+      background-color: #FAF9F6;
       font-family: 'Montserrat', sans-serif;
       min-height: 100vh;
     }
-
     .sabii-card {
       background: #FFFFFF;
-      border: 1px solid rgba(197, 160, 89, 0.2);
-      box-shadow: 0 10px 30px rgba(197, 160, 89, 0.05);
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      box-shadow: 0 10px 30px rgba(197, 160, 89, 0.06);
     }
-
     .sabii-gold-text {
       background: linear-gradient(135deg, #A37F38 0%, #C5A059 50%, #D4AF37 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-
-    .sabii-button {
-      background: linear-gradient(135deg, #C5A059 0%, #D4AF37 50%, #A37F38 100%);
-      background-size: 200% auto;
-      transition: all 0.3s ease;
-      color: #FFFFFF;
-    }
-
-    .sabii-button:hover:not(:disabled) {
-      background-position: right center;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
-    }
-
-    .sabii-button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
     .sabii-input {
       background: #FFFFFF;
       border: 1px solid rgba(197, 160, 89, 0.3);
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
-
     .sabii-input:focus {
       border-color: #C5A059;
-      box-shadow: 0 0 8px rgba(197, 160, 89, 0.25);
+      box-shadow: 0 0 8px rgba(197, 160, 89, 0.2);
       outline: none;
     }
-
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #FFFFFF; }
-    ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 10px; }
   </style>
 </head>
-<body class="flex flex-col min-h-screen relative overflow-x-hidden text-stone-800">
+<body class="flex flex-col min-h-screen text-stone-800">
 
-  <!-- Toast Notification Container -->
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
 
   <!-- Header -->
-  <header class="bg-white border-b border-sabii-gold/15 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <a href="dashboard.html" class="flex items-center gap-2 sm:gap-3">
-        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-sabii-gold/10 border border-sabii-gold/30 flex items-center justify-center text-sabii-darkgold">
-          <span class="font-brand font-bold text-lg sm:text-xl">S</span>
+  <header class="bg-stone-900 border-b-2 border-sabii-gold text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sabii-gold/20 border border-sabii-gold flex items-center justify-center text-sabii-lightgold font-brand font-bold text-xl">
+          S
         </div>
         <div>
-          <span class="font-brand text-xl sm:text-3xl font-bold sabii-gold-text tracking-wider block leading-none">Sabii</span>
-          <span class="text-[8px] sm:text-[9px] text-stone-400 font-semibold uppercase tracking-widest">Withdrawal Portal</span>
+          <h1 class="font-brand text-xl font-bold text-sabii-lightgold leading-none">Withdraw Requests Control</h1>
+          <span class="text-[9px] text-stone-400 uppercase tracking-widest">Admin Panel</span>
         </div>
-      </a>
-
-      <!-- Back to Dashboard -->
-      <a href="dashboard.html" class="py-1.5 px-3 rounded-xl border border-sabii-gold/30 text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold hover:text-white transition-all text-xs font-bold flex items-center gap-1.5">
+      </div>
+      <a href="admin-dashboard.html" class="py-2 px-3.5 rounded-xl bg-sabii-gold/20 border border-sabii-gold/40 text-sabii-lightgold hover:bg-sabii-gold hover:text-white transition text-xs font-bold flex items-center gap-2">
         <i class="fa-solid fa-arrow-left"></i> Dashboard
       </a>
     </div>
   </header>
 
   <!-- Main Area -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-6">
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Top Info Card: Real-time Balance Display -->
-    <div class="sabii-card rounded-2xl p-4 bg-gradient-to-r from-sabii-gold/10 via-white to-sabii-gold/5 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <p class="text-[10px] text-stone-400 font-bold uppercase tracking-wider">Your Live Balance</p>
-        <h3 id="live-balance" class="text-xl sm:text-2xl font-bold sabii-gold-text mt-0.5">Rs 0</h3>
+    <div class="sabii-card rounded-3xl p-6 bg-white space-y-4 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-sabii-gold/20 pb-3 gap-3">
+        <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-wallet text-sabii-gold"></i> User Withdrawal Requests
+        </h2>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="wd-total-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Total</span>
+          <span id="wd-pending-count" class="text-[10px] text-amber-700 font-bold bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">0 Pending</span>
+          <span id="wd-approved-count" class="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">0 Approved</span>
+          <span id="wd-rejected-count" class="text-[10px] text-red-700 font-bold bg-red-50 px-2.5 py-1 rounded-full border border-red-200">0 Rejected</span>
+        </div>
       </div>
-      <div class="text-right space-y-1">
-        <span class="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full font-bold inline-block">
-          Sunday Only • Min Balance: Rs 5
-        </span>
-        <p id="day-status-note" class="text-[11px] font-semibold text-stone-500"></p>
+
+      <!-- Search & Filter Tabs -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="relative flex-grow">
+          <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
+          <input
+            type="text"
+            id="wd-search-input"
+            oninput="renderWithdrawalsTable()"
+            placeholder="Name, account number, method, ya UID search karein..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl text-xs sabii-input text-stone-800"
+          >
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" data-wd-filter="all" onclick="setWithdrawFilter('all')" class="wd-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sabii-gold text-white transition">All</button>
+          <button type="button" data-wd-filter="pending" onclick="setWithdrawFilter('pending')" class="wd-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition">Pending</button>
+          <button type="button" data-wd-filter="approved" onclick="setWithdrawFilter('approved')" class="wd-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">Approved</button>
+          <button type="button" data-wd-filter="rejected" onclick="setWithdrawFilter('rejected')" class="wd-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">Rejected</button>
+        </div>
       </div>
-    </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-      <!-- Left Column: Withdraw Request Form -->
-      <section class="sabii-card rounded-2xl p-5 space-y-4">
-        <div class="border-b border-stone-100 pb-3">
-          <h3 class="text-base font-bold text-stone-800 font-brand flex items-center gap-2">
-            <i class="fa-solid fa-money-bill-transfer text-sabii-gold"></i> Submit Withdraw Request
-          </h3>
-          <p class="text-xs text-stone-400">Sirf Sunday ko withdraw open hota hai; balance Rs 5 ya us se zyada hona chahiye.</p>
-        </div>
-
-        <div id="withdraw-restriction-banner" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs font-semibold text-amber-900"></div>
-
-        <form id="withdraw-form" onsubmit="handleWithdrawSubmit(event)" class="space-y-3.5">
-
-          <!-- Account Title / Name -->
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Account Holder Name</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-user"></i></span>
-              <input type="text" id="acc-name" required placeholder="Easypaisa/Jazzcash name" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sabii-input text-stone-800">
-            </div>
-          </div>
-
-          <!-- Account Type / Method -->
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Payment Method</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-wallet"></i></span>
-              <select id="acc-type" required class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sabii-input text-stone-800 bg-white">
-                <option value="EasyPaisa">EasyPaisa</option>
-                <option value="JazzCash">JazzCash</option>
-                <option value="Bank Transfer">Bank Transfer</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Mobile / Account Number -->
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Account / Mobile Number</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-phone"></i></span>
-              <input type="text" id="acc-number" required placeholder="03001234567" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sabii-input text-stone-800">
-            </div>
-          </div>
-
-          <!-- Amount (No Limit, Min Rs 5) -->
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Withdraw Amount (PKR)</label>
-            <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-sabii-gold"><i class="fa-solid fa-coins"></i></span>
-              <input type="number" id="withdraw-amount" min="5" step="any" required placeholder="Rs 5 ya us se zyada (No limit)" class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sabii-input text-stone-800">
-            </div>
-          </div>
-
-          <button type="submit" id="submit-btn" class="w-full py-3 rounded-xl sabii-button font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 mt-2 shadow-md">
-            <span>Submit Request</span>
-            <i class="fa-solid fa-paper-plane"></i>
-          </button>
-        </form>
-      </section>
-
-      <!-- Right Column: Live Status History + Mail Senders & Approved -->
-      <section class="sabii-card rounded-2xl p-5 space-y-4">
-        <div class="border-b border-stone-100 pb-3 flex items-center justify-between">
-          <div>
-            <h3 class="text-base font-bold text-stone-800 font-brand flex items-center gap-2">
-              <i class="fa-solid fa-clock-rotate-left text-sabii-gold"></i> Withdrawal History & Status
-            </h3>
-            <p class="text-xs text-stone-400">Yahan aapki request ka status aur jin users ne mails bheji/approve hui hain unki detail live update hogi.</p>
-          </div>
-          <span class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2 py-0.5 rounded-full">Real-time</span>
-        </div>
-
-        <div id="history-list" class="space-y-3 max-h-[260px] overflow-y-auto pr-1">
-          <div class="text-center py-6 text-stone-400 text-xs">Loading history...</div>
-        </div>
-
-        <div class="border-t border-stone-100 pt-3 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold text-stone-800 uppercase tracking-wider flex items-center gap-1.5">
-              <i class="fa-solid fa-envelope-circle-check text-sabii-gold"></i> Users Mail Activity (Withdraw Ho Ya Na Ho)
-            </h4>
-            <span id="mail-users-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2 py-0.5 rounded-full">0 Users</span>
-          </div>
-
-          <div id="mail-users-list" class="space-y-2 max-h-[220px] overflow-y-auto pr-1">
-            <div class="text-center py-4 text-stone-400 text-xs">Loading mail records...</div>
-          </div>
-        </div>
-      </section>
-
+      <!-- Table Container -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-stone-200 text-stone-400 uppercase text-[10px]">
+              <th class="py-3 px-3">User & Account Name</th>
+              <th class="py-3 px-3">Method / Number</th>
+              <th class="py-3 px-3">Amount & Date</th>
+              <th class="py-3 px-3">Status</th>
+              <th class="py-3 px-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="withdraw-table-body">
+            <tr>
+              <td colspan="5" class="text-center py-12 text-stone-400 text-xs">
+                <i class="fa-solid fa-spinner fa-spin text-sabii-gold text-xl mb-2"></i>
+                <p>Loading withdrawal requests...</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="p-3 text-center border-t border-stone-100 bg-white text-[10px] text-stone-400 mt-auto">
-    &copy; Sabii Application. Powered by Firebase Realtime Database.
+  <footer class="p-3 text-center border-t border-stone-100 bg-white text-[10px] text-stone-400 shadow-inner">
+    &copy; Sabii Application. Master Admin Panel.
   </footer>
 
-  <!-- Firebase Integration -->
+  <!-- Firebase Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import {
-      getDatabase,
-      ref,
-      set,
-      push,
-      onValue,
-      update
-    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { getDatabase, ref, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
@@ -260,368 +172,219 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getDatabase(app);
 
-    const MIN_WITHDRAW_BALANCE = 5;
-
-    let currentUserId = null;
-    let currentUserBalance = 0;
-    let processedRejections = new Set();
-    let latestWithdrawalsData = null;
-    let myGmailSubmissionsData = null;
-    let adminGmailSubmissionsData = null;
-    let withdrawUidSet = new Set();
+    let withdrawalsMap = {};
+    let usersProfileMap = {};
+    let gmailSubsMap = {};
+    let activeWithdrawFilter = "all";
 
     const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[c]));
 
-    function buildUserMailSummaryMap() {
-      const summaryMap = new Map();
-
-      const ingestEntries = (entries) => {
-        entries.forEach((entry) => {
-          if (!entry || typeof entry !== 'object') return;
-          const uid = entry.uid || currentUserId || 'unknown';
-          const existing = summaryMap.get(uid) || {
-            uid,
-            name: entry.submitterName || (entry.submitterEmail ? String(entry.submitterEmail).split('@')[0] : 'Member'),
-            email: entry.submitterEmail || entry.email || '-',
-            sent: 0,
-            approved: 0,
-            pending: 0,
-            rejected: 0,
-            hasWithdraw: withdrawUidSet.has(uid)
-          };
-
-          if (entry.submitterName) existing.name = entry.submitterName;
-          if (entry.submitterEmail) existing.email = entry.submitterEmail;
-          existing.hasWithdraw = existing.hasWithdraw || withdrawUidSet.has(uid);
-
-          existing.sent += 1;
-          const st = String(entry.status || '').toLowerCase();
-          if (st === 'approved') existing.approved += 1;
-          else if (st === 'rejected') existing.rejected += 1;
-          else existing.pending += 1;
-
-          summaryMap.set(uid, existing);
-        });
-      };
-
-      if (adminGmailSubmissionsData && typeof adminGmailSubmissionsData === 'object') {
-        ingestEntries(Object.values(adminGmailSubmissionsData));
-      }
-
-      if (myGmailSubmissionsData && typeof myGmailSubmissionsData === 'object') {
-        const myList = Object.values(myGmailSubmissionsData);
-        if (!adminGmailSubmissionsData || Object.keys(adminGmailSubmissionsData).length === 0) {
-          ingestEntries(myList);
-        } else if (currentUserId) {
-          const hasCurrentUserInAdmin = Array.from(summaryMap.keys()).includes(currentUserId);
-          if (!hasCurrentUserInAdmin && myList.length > 0) {
-            ingestEntries(myList);
-          }
-        }
-      }
-
-      return summaryMap;
-    }
-
-    function renderMailActivitySection() {
-      const container = document.getElementById('mail-users-list');
-      const countBadge = document.getElementById('mail-users-count');
-      const summaryMap = buildUserMailSummaryMap();
-      const rows = Array.from(summaryMap.values()).sort((a, b) => (b.approved - a.approved) || (b.sent - a.sent));
-
-      countBadge.innerText = `${rows.length} Users`;
-      container.innerHTML = "";
-
-      if (rows.length === 0) {
-        container.innerHTML = `<div class="text-center py-4 text-stone-400 text-xs">Abhi tak kisi user ki mail record nahi mili.</div>`;
-        return;
-      }
-
-      rows.forEach((u) => {
-        const withdrawTag = u.hasWithdraw
-          ? `<span class="bg-sabii-gold/15 text-sabii-darkgold px-2 py-0.5 rounded-full text-[9px] font-bold">Withdraw Kiya</span>`
-          : `<span class="bg-stone-100 text-stone-500 px-2 py-0.5 rounded-full text-[9px] font-bold">Withdraw Nahi Kiya</span>`;
-
-        const card = document.createElement('div');
-        card.className = "rounded-xl p-2.5 bg-stone-50 border border-stone-200/70 flex items-center justify-between gap-2";
-        card.innerHTML = `
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="font-bold text-xs text-stone-800 truncate">${escHtml(u.name)}</span>
-              ${withdrawTag}
-            </div>
-            <p class="text-[10px] text-stone-500 truncate">${escHtml(u.email)}</p>
-          </div>
-          <div class="text-right shrink-0">
-            <span class="text-[10px] font-bold text-stone-700 block">Bheji: ${u.sent}</span>
-            <span class="text-[10px] font-bold text-emerald-700 block">Approve: ${u.approved}</span>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function isSundayToday() {
-      return new Date().getDay() === 0;
-    }
-
-    function updateWithdrawAvailabilityUI() {
-      const sunday = isSundayToday();
-      const hasMinBalance = currentUserBalance >= MIN_WITHDRAW_BALANCE;
-      const btn = document.getElementById('submit-btn');
-      const banner = document.getElementById('withdraw-restriction-banner');
-      const dayNote = document.getElementById('day-status-note');
-
-      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      const todayName = days[new Date().getDay()];
-
-      if (!sunday) {
-        dayNote.innerText = `Aaj ${todayName} hai — Withdraw sirf Sunday ko hoga`;
-        banner.innerText = `Aaj ${todayName} hai. Withdraw request sirf Sunday ko submit ki ja sakti hai.`;
-        banner.classList.remove('hidden');
-        btn.disabled = true;
-      } else if (!hasMinBalance) {
-        dayNote.innerText = `Aaj Sunday hai • Balance Rs 5+ zaroori hai`;
-        banner.innerText = `Withdraw ke liye aapka balance kam az kam Rs ${MIN_WITHDRAW_BALANCE} hona chahiye.`;
-        banner.classList.remove('hidden');
-        btn.disabled = true;
-      } else {
-        dayNote.innerText = `Aaj Sunday hai • Withdraw open (No limit)`;
-        banner.classList.add('hidden');
-        btn.disabled = false;
-      }
-    }
+    const escJs = (s) => String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
     window.showToast = function(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-
-      const bgColor = type === 'success'
-        ? 'bg-stone-900 border-sabii-gold text-sabii-lightgold'
-        : 'bg-red-900 border-red-500 text-white';
-
-      toast.className = `p-3.5 rounded-xl border ${bgColor} shadow-xl text-xs font-semibold flex items-center justify-between gap-3 pointer-events-auto transform translate-y-[-10px] opacity-0 transition-all duration-300`;
-
-      const icon = type === 'success'
-        ? '<i class="fa-solid fa-circle-check text-sabii-gold text-base"></i>'
-        : '<i class="fa-solid fa-triangle-exclamation text-red-400 text-base"></i>';
-
-      toast.innerHTML = `
-        <div class="flex items-center gap-2">
-          ${icon}
-          <span>${message}</span>
-        </div>
-        <button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100"><i class="fa-solid fa-xmark"></i></button>
-      `;
-
+      const bgColor = type === 'success' ? 'bg-stone-900 border-sabii-gold text-sabii-lightgold' : 'bg-red-900 border-red-500 text-white';
+      toast.className = `p-3.5 rounded-xl border ${bgColor} shadow-xl text-xs font-semibold flex items-center justify-between gap-3`;
+      toast.innerHTML = `<span>${escHtml(message)}</span>`;
       container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.classList.remove('translate-y-[-10px]', 'opacity-0');
-      }, 10);
-
-      setTimeout(() => {
-        toast.classList.add('opacity-0');
-        setTimeout(() => toast.remove(), 300);
-      }, 4000);
+      setTimeout(() => toast.remove(), 4000);
     };
 
-    function renderWithdrawHistory() {
-      const container = document.getElementById('history-list');
-      container.innerHTML = "";
-      const summaryMap = buildUserMailSummaryMap();
+    window.setWithdrawFilter = function(filterKey) {
+      activeWithdrawFilter = filterKey;
+      document.querySelectorAll('.wd-filter-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-wd-filter') === filterKey;
+        btn.className = isCurrent
+          ? "wd-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sabii-gold text-white transition"
+          : "wd-filter-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-stone-100 text-stone-700 border border-stone-200 hover:bg-stone-200 transition";
+      });
+      renderWithdrawalsTable();
+    };
 
-      if (latestWithdrawalsData) {
-        const data = latestWithdrawalsData;
-        const keys = Object.keys(data).reverse();
+    function getUserGmailCounts(uid, w) {
+      let sent = 0;
+      let approved = 0;
+      let found = false;
 
-        keys.forEach((key) => {
-          const item = data[key];
-
-          if (item.status === 'Rejected' && !item.refunded && !processedRejections.has(key)) {
-            processedRejections.add(key);
-
-            const refundedBalance = Number((currentUserBalance + Number(item.amount || 0)).toFixed(4));
-            update(ref(db, 'users/' + currentUserId), { balance: refundedBalance });
-
-            update(ref(db, `user_withdrawals/${currentUserId}/${key}`), { refunded: true });
-            update(ref(db, `admin/withdrawals/${key}`), { refunded: true });
-
-            showToast(`Request reject hone par Rs ${item.amount} aap ke balance me wapis aagaye!`, "success");
+      if (gmailSubsMap && typeof gmailSubsMap === 'object') {
+        Object.values(gmailSubsMap).forEach((g) => {
+          if (g && uid && g.uid === uid) {
+            found = true;
+            sent += 1;
+            if (String(g.status || '').toLowerCase() === 'approved') {
+              approved += 1;
+            }
           }
-
-          let statusBadge = "";
-          if (item.status === 'Pending') {
-            statusBadge = `<span class="bg-amber-50 text-amber-600 border border-amber-200 px-2 py-0.5 rounded-full text-[10px] font-bold"><i class="fa-solid fa-clock"></i> Pending</span>`;
-          } else if (item.status === 'Approved') {
-            statusBadge = `<span class="bg-emerald-50 text-emerald-600 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-bold"><i class="fa-solid fa-circle-check"></i> Approved</span>`;
-          } else if (item.status === 'Rejected') {
-            statusBadge = `<span class="bg-red-50 text-red-600 border border-red-200 px-2 py-0.5 rounded-full text-[10px] font-bold"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>`;
-          }
-
-          const uidKey = item.uid || currentUserId;
-          const liveStats = summaryMap.get(uidKey);
-          const sentCount = liveStats ? liveStats.sent : (typeof item.gmailSentCount === 'number' ? item.gmailSentCount : 0);
-          const approvedCount = liveStats ? liveStats.approved : (typeof item.gmailApprovedCount === 'number' ? item.gmailApprovedCount : 0);
-
-          const card = document.createElement('div');
-          card.className = "sabii-card rounded-xl p-3 flex items-center justify-between bg-stone-50/50";
-          card.innerHTML = `
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-xs text-stone-800">${escHtml(item.method)}</span>
-                <span class="text-[11px] text-stone-500">(${escHtml(item.accountNumber)})</span>
-              </div>
-              <p class="text-[10px] text-stone-400 mt-0.5">${new Date(item.timestamp).toLocaleDateString()} - ${escHtml(item.accountName)}</p>
-              <p class="text-[10px] text-stone-600 font-semibold mt-0.5">Mails Bheji: ${sentCount} | Approve Hui: ${approvedCount}</p>
-            </div>
-            <div class="text-right">
-              <span class="font-bold text-xs sabii-gold-text block mb-1">Rs ${item.amount}</span>
-              ${statusBadge}
-            </div>
-          `;
-          container.appendChild(card);
         });
-      } else {
-        container.innerHTML = `
-          <div class="text-center py-6 text-stone-400 text-xs">
-            Abhi tak koi withdrawal request nahi ki gayi.
-          </div>
-        `;
       }
+
+      if (!found) {
+        sent = typeof w?.gmailSentCount === 'number' ? w.gmailSentCount : 0;
+        approved = typeof w?.gmailApprovedCount === 'number' ? w.gmailApprovedCount : 0;
+      }
+
+      return { sent, approved };
     }
 
-    window.handleWithdrawSubmit = async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('submit-btn');
-      const amountInput = parseFloat(document.getElementById('withdraw-amount').value);
-      const name = document.getElementById('acc-name').value.trim();
-      const method = document.getElementById('acc-type').value;
-      const number = document.getElementById('acc-number').value.trim();
+    window.renderWithdrawalsTable = function() {
+      const tbody = document.getElementById('withdraw-table-body');
+      const totalEl = document.getElementById('wd-total-count');
+      const pendingEl = document.getElementById('wd-pending-count');
+      const approvedEl = document.getElementById('wd-approved-count');
+      const rejectedEl = document.getElementById('wd-rejected-count');
+      const query = (document.getElementById('wd-search-input')?.value || "").trim().toLowerCase();
 
-      if (!isSundayToday()) {
-        showToast("Withdraw sirf Sunday ko hi lagaya ja sakta hai!", "error");
-        return;
-      }
-
-      if (currentUserBalance < MIN_WITHDRAW_BALANCE) {
-        showToast("Aapka balance Rs 5 ya us se zyada hona chahiye!", "error");
-        return;
-      }
-
-      if (isNaN(amountInput) || amountInput < MIN_WITHDRAW_BALANCE) {
-        showToast("Kam az kam Rs 5 withdraw enter karein!", "error");
-        return;
-      }
-
-      if (amountInput > currentUserBalance) {
-        showToast("Aap ke paas itna balance nahi hai!", "error");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting...`;
-
-      try {
-        const newBalance = Number((currentUserBalance - amountInput).toFixed(4));
-        await update(ref(db, 'users/' + currentUserId), {
-          balance: newBalance
+      const allItems = Object.entries(withdrawalsMap || {})
+        .filter(([, val]) => val && typeof val === 'object')
+        .map(([key, val]) => ({ key: val.id || key, ...val }))
+        .sort((a, b) => {
+          const ta = new Date(a.timestamp || 0).getTime() || 0;
+          const tb = new Date(b.timestamp || 0).getTime() || 0;
+          return tb - ta;
         });
 
-        const newWithdrawRef = push(ref(db, 'admin/withdrawals'));
-        const withdrawId = newWithdrawRef.key;
-        const summaryMap = buildUserMailSummaryMap();
-        const myStats = summaryMap.get(currentUserId) || { sent: 0, approved: 0 };
+      const totalCount = allItems.length;
+      const pendingCount = allItems.filter(i => String(i.status || 'Pending').toLowerCase() === 'pending').length;
+      const approvedCount = allItems.filter(i => String(i.status || 'Pending').toLowerCase() === 'approved').length;
+      const rejectedCount = allItems.filter(i => String(i.status || 'Pending').toLowerCase() === 'rejected').length;
 
-        const withdrawData = {
-          id: withdrawId,
-          uid: currentUserId,
-          accountName: name,
-          method: method,
-          accountNumber: number,
-          amount: amountInput,
-          gmailSentCount: myStats.sent,
-          gmailApprovedCount: myStats.approved,
-          status: 'Pending',
-          refunded: false,
-          timestamp: new Date().toISOString()
-        };
+      totalEl.innerText = `${totalCount} Total`;
+      pendingEl.innerText = `${pendingCount} Pending`;
+      approvedEl.innerText = `${approvedCount} Approved`;
+      rejectedEl.innerText = `${rejectedCount} Rejected`;
 
-        await set(newWithdrawRef, withdrawData);
-        await set(ref(db, `user_withdrawals/${currentUserId}/${withdrawId}`), withdrawData);
+      const filtered = allItems.filter((item) => {
+        const st = String(item.status || 'Pending').toLowerCase();
+        if (activeWithdrawFilter !== 'all' && st !== activeWithdrawFilter) return false;
 
-        showToast("Withdrawal request kamyabi se bhej di gayi hai!", "success");
-        document.getElementById('withdraw-form').reset();
+        if (query) {
+          const profile = item.uid && usersProfileMap[item.uid] ? usersProfileMap[item.uid] : {};
+          const accName = String(item.accountName || "").toLowerCase();
+          const profileName = String(profile.name || profile.fullName || "").toLowerCase();
+          const method = String(item.method || "").toLowerCase();
+          const accNum = String(item.accountNumber || "").toLowerCase();
+          const uidStr = String(item.uid || "").toLowerCase();
+          return (
+            accName.includes(query) ||
+            profileName.includes(query) ||
+            method.includes(query) ||
+            accNum.includes(query) ||
+            uidStr.includes(query)
+          );
+        }
+        return true;
+      });
 
+      tbody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-12 text-stone-400 text-xs">Koi withdrawal request nahi mili.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((w) => {
+        const key = w.key;
+        const uid = w.uid || "";
+        const profile = uid && usersProfileMap[uid] ? usersProfileMap[uid] : {};
+        const displayName = w.accountName || profile.name || profile.fullName || "N/A";
+        const rawStatus = w.status || 'Pending';
+        const stLower = String(rawStatus).toLowerCase();
+        const gmailCounts = getUserGmailCounts(uid, w);
+
+        let badgeClass = "bg-amber-100 text-amber-800";
+        if (stLower === 'approved') badgeClass = "bg-emerald-100 text-emerald-800";
+        else if (stLower === 'rejected') badgeClass = "bg-red-100 text-red-800";
+
+        const tr = document.createElement('tr');
+        tr.className = "border-b border-stone-100 hover:bg-stone-50 transition";
+        tr.innerHTML = `
+          <td class="py-3 px-3">
+            <span class="font-bold text-stone-800 block">${escHtml(displayName)}</span>
+            <span class="text-[10px] text-stone-400 block">UID: ${uid ? escHtml(uid.substring(0, 12)) + '...' : 'N/A'}</span>
+            <span class="text-[10px] text-stone-600 font-semibold block mt-0.5">Mails Bheji: ${gmailCounts.sent} | Approve Hui: ${gmailCounts.approved}</span>
+          </td>
+          <td class="py-3 px-3">
+            <span class="font-semibold text-stone-700 block">${escHtml(w.method || 'Method')}</span>
+            <span class="text-stone-500">${escHtml(w.accountNumber || 'N/A')}</span>
+          </td>
+          <td class="py-3 px-3">
+            <span class="font-bold text-sabii-darkgold text-sm block">Rs ${escHtml(w.amount || 0)}</span>
+            <span class="text-[10px] text-stone-400">${w.timestamp ? new Date(w.timestamp).toLocaleDateString() : '-'}</span>
+          </td>
+          <td class="py-3 px-3">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${escHtml(rawStatus)}</span>
+          </td>
+          <td class="py-3 px-3 text-right space-x-1">
+            <button onclick="updateWithdrawStatus('${escJs(key)}', '${escJs(uid)}', 'Approved')" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold transition">
+              Approve
+            </button>
+            <button onclick="updateWithdrawStatus('${escJs(key)}', '${escJs(uid)}', 'Rejected')" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold transition">
+              Reject
+            </button>
+            <button onclick="deleteWithdrawRequest('${escJs(key)}', '${escJs(uid)}')" class="px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold transition">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    };
+
+    window.updateWithdrawStatus = async function(withdrawKey, uid, newStatus) {
+      try {
+        await update(ref(db, `admin/withdrawals/${withdrawKey}`), { status: newStatus });
+        if (uid) {
+          await update(ref(db, `user_withdrawals/${uid}/${withdrawKey}`), { status: newStatus });
+        }
+        showToast(`Withdrawal request successfully ${newStatus.toLowerCase()} kar di gayi!`, "success");
       } catch (err) {
         console.error(err);
-        showToast("Request bhejte waqt masla aya!", "error");
-      } finally {
-        btn.innerHTML = `<span>Submit Request</span> <i class="fa-solid fa-paper-plane"></i>`;
-        updateWithdrawAvailabilityUI();
+        showToast("Withdraw status update karne me masla aya!", "error");
       }
     };
 
-    updateWithdrawAvailabilityUI();
-
-    onAuthStateChanged(auth, (user) => {
-      if (!user) {
-        window.location.href = "index.html";
-      } else {
-        currentUserId = user.uid;
-
-        onValue(ref(db, 'users/' + currentUserId), (snapshot) => {
-          if (snapshot.exists()) {
-            currentUserBalance = Number(snapshot.val().balance || 0);
-            document.getElementById('live-balance').innerText = `Rs ${currentUserBalance}`;
-            updateWithdrawAvailabilityUI();
+    window.deleteWithdrawRequest = async function(withdrawKey, uid) {
+      if (confirm("Kya aap is withdrawal request ko delete karna chahte hain?")) {
+        try {
+          await remove(ref(db, `admin/withdrawals/${withdrawKey}`));
+          if (uid) {
+            await remove(ref(db, `user_withdrawals/${uid}/${withdrawKey}`));
           }
-        });
-
-        onValue(ref(db, 'admin/withdrawals'), (snapshot) => {
-          withdrawUidSet = new Set();
-          if (snapshot.exists()) {
-            Object.values(snapshot.val() || {}).forEach((w) => {
-              if (w && w.uid) withdrawUidSet.add(w.uid);
-            });
-          }
-          renderMailActivitySection();
-        }, () => {
-          renderMailActivitySection();
-        });
-
-        onValue(ref(db, `user_gmail_submissions/${currentUserId}`), (snapshot) => {
-          myGmailSubmissionsData = snapshot.exists() ? snapshot.val() : null;
-          renderMailActivitySection();
-          renderWithdrawHistory();
-        });
-
-        onValue(ref(db, 'admin/gmailSubmissions'), (snapshot) => {
-          adminGmailSubmissionsData = snapshot.exists() ? snapshot.val() : null;
-          renderMailActivitySection();
-          renderWithdrawHistory();
-        }, () => {
-          adminGmailSubmissionsData = null;
-          renderMailActivitySection();
-          renderWithdrawHistory();
-        });
-
-        onValue(ref(db, `user_withdrawals/${currentUserId}`), (snapshot) => {
-          latestWithdrawalsData = snapshot.exists() ? snapshot.val() : null;
-          if (snapshot.exists()) {
-            Object.values(snapshot.val() || {}).forEach((w) => {
-              if (w && w.uid) withdrawUidSet.add(w.uid);
-            });
-          }
-          renderMailActivitySection();
-          renderWithdrawHistory();
-        });
+          showToast("Withdrawal request delete ho gayi!", "success");
+        } catch (err) {
+          console.error(err);
+          showToast("Delete karne me masla aya!", "error");
+        }
       }
+    };
+
+    onValue(ref(db, 'users'), (snapshot) => {
+      usersProfileMap = snapshot.exists() ? (snapshot.val() || {}) : {};
+      renderWithdrawalsTable();
+    }, () => {
+      usersProfileMap = {};
+      renderWithdrawalsTable();
+    });
+
+    onValue(ref(db, 'admin/gmailSubmissions'), (snapshot) => {
+      gmailSubsMap = snapshot.exists() ? (snapshot.val() || {}) : {};
+      renderWithdrawalsTable();
+    }, () => {
+      gmailSubsMap = {};
+      renderWithdrawalsTable();
+    });
+
+    onValue(ref(db, 'admin/withdrawals'), (snapshot) => {
+      withdrawalsMap = snapshot.exists() ? (snapshot.val() || {}) : {};
+      renderWithdrawalsTable();
+    }, () => {
+      withdrawalsMap = {};
+      renderWithdrawalsTable();
     });
   </script>
 </body>
