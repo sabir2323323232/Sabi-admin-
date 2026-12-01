@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -71,65 +70,7 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
 
-  <!-- Product Upload Modal (Gallery Image Selection) -->
-  <div id="product-modal" class="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center hidden p-4">
-    <div class="sabii-card max-w-lg w-full rounded-3xl p-6 space-y-4 bg-white shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-sabii-gold/20 pb-3">
-        <h3 class="text-base font-bold font-brand text-stone-800 flex items-center gap-2">
-          <i class="fa-solid fa-cloud-arrow-up text-sabii-gold"></i> Upload Product to Dashboard
-        </h3>
-        <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center hover:bg-stone-200 transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <form id="product-form" onsubmit="handleProductUpload(event)" class="space-y-3 text-xs">
-        <div>
-          <label class="block font-semibold text-stone-700 mb-1">Product Name</label>
-          <input type="text" id="p-name" placeholder="e.g. Luxury Smart Watch" required class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 focus:outline-none focus:border-sabii-gold bg-stone-50">
-        </div>
-        <div>
-          <label class="block font-semibold text-stone-700 mb-1">Product Details / Description</label>
-          <textarea id="p-details" placeholder="High quality item with 20% discount..." rows="2" required class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 focus:outline-none focus:border-sabii-gold bg-stone-50"></textarea>
-        </div>
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Old Price (Rs)</label>
-            <input type="number" id="p-oldprice" placeholder="2500" required class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 focus:outline-none focus:border-sabii-gold bg-stone-50">
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">New Price (Rs)</label>
-            <input type="number" id="p-newprice" placeholder="2000" required class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 focus:outline-none focus:border-sabii-gold bg-stone-50">
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Rating (Top Priority)</label>
-            <input type="number" step="0.1" min="0" max="5" id="p-rating" placeholder="e.g. 5" value="5" required class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 focus:outline-none focus:border-sabii-gold bg-stone-50 font-bold text-amber-700">
-          </div>
-        </div>
-
-        <!-- Gallery Image Picker -->
-        <div>
-          <label class="block font-semibold text-stone-700 mb-1">Select Image from Gallery</label>
-          <input type="file" id="p-image-file" accept="image/*" onchange="previewImage(event)" required class="w-full px-3 py-2 rounded-xl border border-sabii-gold/30 bg-stone-50 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sabii-gold/20 file:text-sabii-darkgold cursor-pointer">
-          
-          <div id="image-preview-box" class="mt-2 hidden">
-            <img id="image-preview" src="" alt="Preview" class="h-32 w-full object-cover rounded-xl border border-sabii-gold/30">
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-semibold text-stone-700 mb-1">Daraz Affiliate / Buy Link</label>
-          <input type="url" id="p-link" placeholder="https://daraz.pk/products/..." required class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 focus:outline-none focus:border-sabii-gold bg-stone-50">
-        </div>
-
-        <button type="submit" id="upload-btn" class="w-full py-3 rounded-xl sabii-button font-bold text-xs uppercase tracking-wider shadow-md mt-2">
-          Publish Product To Dashboard
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Top Header -->
+  <!-- Top Header (Sirf Buttons Rahne Diye Gaye Hain) -->
   <header class="bg-stone-900 border-b-2 border-sabii-gold text-white sticky top-0 z-40 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -141,10 +82,10 @@
           <span class="text-[9px] text-stone-400 uppercase tracking-widest">Control Center</span>
         </div>
       </div>
-      <div class="flex items-center gap-3">
-        <button onclick="openProductModal()" class="py-2 px-3.5 rounded-xl sabii-button font-bold text-xs shadow-md flex items-center gap-2">
-          <i class="fa-solid fa-plus"></i> Upload Product
-        </button>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="#offer-tasks-section" class="py-2 px-3.5 rounded-xl sabii-button font-bold text-xs shadow-md flex items-center gap-1.5">
+          <i class="fa-solid fa-fire"></i> Offer Task
+        </a>
         <a href="admin-login.html" class="py-2 px-3.5 rounded-xl bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white transition text-xs font-bold flex items-center gap-2">
           <i class="fa-solid fa-arrow-left"></i> Exit
         </a>
@@ -196,136 +137,167 @@
         <a href="promotion.html" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-semibold text-stone-700 hover:bg-sabii-gold/10 hover:text-sabii-darkgold transition">
           <i class="fa-solid fa-bullhorn w-5 text-sabii-darkgold"></i> Promotion
         </a>
-        <a href="#tasks-management" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
-          <i class="fa-solid fa-list-check w-5"></i> Tasks Management
+        <a href="#offer-requests-section" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
+          <i class="fa-solid fa-gem w-5"></i> Offer Requests
+        </a>
+        <a href="#offer-tasks-section" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
+          <i class="fa-solid fa-list-check w-5"></i> Offer Tasks & Proofs
+        </a>
+        <a href="#admin-chat-section" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
+          <i class="fa-solid fa-comments w-5"></i> Live Chat
         </a>
       </div>
     </aside>
 
     <!-- Main Content Area -->
     <div class="flex-grow space-y-6">
-      
-      <!-- Live News / Notice Update Box (Admin Control) -->
-      <div class="sabii-card rounded-3xl p-6 bg-white space-y-4">
-        <div class="flex items-center justify-between border-b border-sabii-gold/20 pb-3">
-          <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-            <i class="fa-solid fa-bullhorn text-sabii-gold"></i> Dashboard Live Earning News
-          </h2>
-          <span class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">Live Sync</span>
-        </div>
 
-        <!-- Current Live News Display -->
-        <div class="bg-sabii-gold/10 border border-sabii-gold/25 rounded-xl p-3 text-xs">
-          <span class="font-bold text-sabii-darkgold uppercase text-[10px] block mb-0.5">Current Active News on User Dashboard:</span>
-          <p id="current-live-news" class="text-stone-700 font-medium">Loading live news...</p>
-        </div>
-
-        <form onsubmit="updateLiveNews(event)" class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Enter New Live Earning News Text</label>
-            <input type="text" id="news-input" placeholder="Type live earning news here..." required class="w-full px-3.5 py-2.5 rounded-xl text-xs border border-sabii-gold/30 focus:outline-none focus:border-sabii-gold bg-stone-50">
-          </div>
-          <button type="submit" id="news-btn" class="py-2.5 px-5 rounded-xl sabii-button font-bold text-xs uppercase tracking-wider shadow-md">
-            Publish Live News
-          </button>
-        </form>
-      </div>
-
-      <!-- Separate Tasks Management Section -->
-      <section id="tasks-management" class="sabii-card rounded-3xl p-6 bg-white space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sabii-gold/20 pb-3">
+      <!-- 1. User Offer Requests (Approve / Reject) -->
+      <section id="offer-requests-section" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
           <div>
             <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-list-check text-sabii-gold"></i> Tasks Management
+              <i class="fa-solid fa-gem text-sabii-gold"></i> User Offer Requests (Free / Gold / VIP / Pro)
             </h2>
-            <p class="text-[10px] text-stone-500 mt-1">Tasks publish karein aur users ki submissions review karein.</p>
+            <p class="text-[11px] text-stone-500">Jab koi user offer lagata ya buy karta hai toh yahan aata hai. Approve karte hi user ka offer active ho jayega.</p>
           </div>
-          <span id="task-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">Loading...</span>
+          <span id="offer-req-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Requests</span>
         </div>
 
-        <form id="task-form" onsubmit="saveTask(event)" class="rounded-2xl border border-sabii-gold/20 bg-stone-50 p-4 space-y-3">
-          <input type="hidden" id="task-edit-id" value="">
-          <div class="flex items-center justify-between gap-2">
-            <h3 id="task-form-heading" class="text-xs font-bold text-stone-800">Create New Task</h3>
-            <button type="button" onclick="resetTaskForm()" class="text-[10px] font-bold text-stone-500 hover:text-red-600">Clear form</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[10px] font-semibold text-stone-600 mb-1">Task title</label>
-              <input id="task-title" maxlength="100" required placeholder="e.g. Visit a public information page" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 text-xs bg-white">
-            </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-stone-600 mb-1">Platform / Category</label>
-              <input id="task-platform" maxlength="50" required placeholder="e.g. Website research" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 text-xs bg-white">
-            </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-stone-600 mb-1">Reward (Rs)</label>
-              <input id="task-reward" type="number" min="0.01" max="100000" step="0.01" required placeholder="0.50" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 text-xs bg-white">
-            </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-stone-600 mb-1">Task link (optional)</label>
-              <input id="task-link" type="url" placeholder="https://example.com" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 text-xs bg-white">
-            </div>
-          </div>
-          <div>
-            <label class="block text-[10px] font-semibold text-stone-600 mb-1">Instructions / Description</label>
-            <textarea id="task-description" maxlength="1500" rows="3" required placeholder="User ko kya karna hai aur proof kya submit karna hai?" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 text-xs bg-white"></textarea>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="task-save-btn" type="submit" class="py-2.5 px-5 rounded-xl sabii-button font-bold text-xs">Publish Task</button>
-            <button id="task-cancel-btn" type="button" onclick="resetTaskForm()" class="hidden py-2.5 px-5 rounded-xl bg-stone-200 text-stone-700 font-bold text-xs">Cancel Edit</button>
-          </div>
-        </form>
-
-        <div>
-          <h3 class="text-xs font-bold text-stone-800 mb-3">Published Tasks</h3>
-          <div id="admin-tasks-list" class="space-y-3">
-            <p class="text-center py-6 text-xs text-stone-400">Loading tasks...</p>
-          </div>
+        <div id="offer-requests-list" class="space-y-3">
+          <p class="text-center py-8 text-xs text-stone-400">Loading offer requests...</p>
         </div>
-
-        <div class="border-t border-sabii-gold/20 pt-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="text-xs font-bold text-stone-800">User Task Submissions</h3>
-            <span id="submission-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full">Loading...</span>
-          </div>
-          <div id="admin-submissions-list" class="space-y-3">
-            <p class="text-center py-6 text-xs text-stone-400">Loading submissions...</p>
-          </div>
-        </div>
-        <p class="text-[10px] text-stone-500 leading-relaxed">Note: Approval/rejection secure Firebase Cloud Functions ke zariye hoti hai. Functions deploy aur admin authentication configure hona zaroori hai; browser se direct wallet balance change nahi hota.</p>
       </section>
 
-      <!-- Products Management & Rating Section -->
-      <div class="sabii-card rounded-3xl p-6 bg-white space-y-4">
-        <div class="flex items-center justify-between border-b border-sabii-gold/20 pb-3">
-          <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-            <i class="fa-solid fa-bag-shopping text-sabii-gold"></i> Manage Dashboard Products (Top Rated First)
-          </h2>
-          <span id="product-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">Loading...</span>
+      <!-- 2. Offer Tasks Publisher (Free, Gold, VIP, Pro ke Alag Tasks) -->
+      <section id="offer-tasks-section" class="sabii-card rounded-3xl p-6 bg-white space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
+          <div>
+            <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-sabii-gold"></i> Create Offer Tasks (Free / Gold / VIP / Pro)
+            </h2>
+            <p class="text-[11px] text-stone-500">Har offer ke liye alag task dein: Gmail banana, ads dekhna, channel/link par subscribers ya kaam, ya koi bhi custom task aur link.</p>
+          </div>
+          <span id="offer-task-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Tasks</span>
         </div>
 
-        <div id="admin-products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="col-span-full text-center py-12 text-stone-400 text-xs">
-            <i class="fa-solid fa-spinner fa-spin text-sabii-gold text-xl mb-2"></i>
-            <p>Loading products...</p>
+        <form id="offer-task-form" onsubmit="saveOfferTask(event)" class="rounded-2xl border border-sabii-gold/20 bg-stone-50 p-4 space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Offer Select Karein</label>
+              <select id="ot-offer-key" required class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white font-bold">
+                <option value="free">Free Offer (Rs 50 Weekly)</option>
+                <option value="gold">Gold Offer (Rs 200 Weekly)</option>
+                <option value="vip">VIP Offer (Rs 450 - 2 Weeks)</option>
+                <option value="pro">Pro Offer (Rs 750 - 2 Weeks)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Task Type / Category</label>
+              <select id="ot-category" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white">
+                <option value="Custom Task">Custom Task</option>
+                <option value="Gmail Creation">Gmail Creation</option>
+                <option value="Watch Ads">Watch Ads</option>
+                <option value="Channel / Subscribers">Channel / Subscribers</option>
+                <option value="Social / Link Task">Social / Link Task</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Task Title</label>
+              <input type="text" id="ot-title" required placeholder="e.g. 5 Gmail banayein ya Channel subscribe karein" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Task Link (YouTube, Channel, Website, Form ya koi bhi link)</label>
+            <input type="url" id="ot-link" placeholder="https://example.com (optional)" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white">
+          </div>
+
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Complete Instructions (User ko kya aur kaise karna hai)</label>
+            <textarea id="ot-desc" rows="3" required placeholder="Yahan poori detail likhein: kitni Gmail banani hain, kitne ads dekhne hain, channel/link par kya karna hai, aur proof mein kya bhejna hai..." class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white"></textarea>
+          </div>
+
+          <button type="submit" id="ot-save-btn" class="py-2.5 px-5 rounded-xl sabii-button font-bold text-xs uppercase tracking-wider">
+            Publish Offer Task to Dashboard
+          </button>
+        </form>
+
+        <!-- Filter Offer Tasks by Offer -->
+        <div class="flex items-center gap-1.5 flex-wrap text-xs">
+          <button type="button" data-ot-filter="all" onclick="setOfferTaskFilter('all')" class="ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-sabii-gold text-white">All Offers</button>
+          <button type="button" data-ot-filter="free" onclick="setOfferTaskFilter('free')" class="ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-stone-100 text-stone-700">Free</button>
+          <button type="button" data-ot-filter="gold" onclick="setOfferTaskFilter('gold')" class="ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-stone-100 text-stone-700">Gold</button>
+          <button type="button" data-ot-filter="vip" onclick="setOfferTaskFilter('vip')" class="ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-stone-100 text-stone-700">VIP</button>
+          <button type="button" data-ot-filter="pro" onclick="setOfferTaskFilter('pro')" class="ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-stone-100 text-stone-700">Pro</button>
+        </div>
+
+        <div id="admin-offer-tasks-list" class="space-y-2.5">
+          <p class="text-center py-6 text-xs text-stone-400">Loading offer tasks...</p>
+        </div>
+
+        <!-- 3. User Offer Task Submissions (Approve -> Daily Reward Add, Reject -> No Reward) -->
+        <div class="border-t border-sabii-gold/20 pt-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-stone-800 flex items-center gap-2">
+                <i class="fa-solid fa-clipboard-check text-sabii-gold"></i> User Submitted Offer Tasks
+              </h3>
+              <p class="text-[11px] text-stone-500">Approve karne par offer ke din ke mutabik daily paise wallet mein add honge; Reject karne par paise nahi milenge.</p>
+            </div>
+            <span id="offer-sub-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full">0 Submissions</span>
+          </div>
+
+          <div id="admin-offer-submissions-list" class="space-y-3">
+            <p class="text-center py-6 text-xs text-stone-400">Loading user task submissions...</p>
           </div>
         </div>
-      </div>
+      </section>
+
+      <!-- 4. Live Community & Admin Chat -->
+      <section id="admin-chat-section" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
+        <div class="flex items-center justify-between border-b border-sabii-gold/20 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl sabii-button flex items-center justify-center font-bold text-sm">S</span>
+            <div>
+              <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
+                Live Users & Admin Chat
+                <span class="px-2 py-0.5 rounded-full bg-stone-900 text-amber-300 text-[9px] font-bold">ADMIN LOGO</span>
+              </h2>
+              <p class="text-[11px] text-stone-500">Users ki chats dekhein aur Admin badge ke saath jawab dein.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-chat-box" class="h-72 overflow-y-auto p-3.5 rounded-2xl bg-[#faf7f1] border border-amber-200 space-y-2.5">
+          <p class="text-center text-xs text-stone-400 py-8">Loading chat...</p>
+        </div>
+
+        <form id="admin-chat-form" class="flex items-center gap-2">
+          <input type="text" id="admin-chat-input" required maxlength="300" placeholder="Admin ke tor par message likhein..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-sabii-gold/30 text-xs bg-stone-50 focus:outline-none focus:border-sabii-gold">
+          <button type="submit" class="px-5 py-2.5 rounded-xl sabii-button text-xs font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-paper-plane"></i> Send
+          </button>
+        </form>
+      </section>
 
     </div>
 
   </main>
 
+  <footer class="p-3 text-center border-t border-stone-100 bg-white text-[10px] text-stone-400 mt-auto">
+    &copy; Sabii Application. Master Admin Panel.
+  </footer>
+
   <!-- Firebase Logic & Scripts -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, onValue, push, set, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js";
+    import { getDatabase, ref, onValue, push, set, update, remove, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
       authDomain: "sabi-3ea84.firebaseapp.com",
+      databaseURL: "https://sabi-3ea84-default-rtdb.firebaseio.com",
       projectId: "sabi-3ea84",
       storageBucket: "sabi-3ea84.firebasestorage.app",
       messagingSenderId: "124632688151",
@@ -335,393 +307,407 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    const functions = getFunctions(app, "asia-south1");
-    const approveSubmissionCall = httpsCallable(functions, "approveSubmission");
-    const rejectSubmissionCall = httpsCallable(functions, "rejectSubmission");
 
-    let base64Image = "";
+    const OFFER_META = {
+      free: { name: "Free Offer", totalReward: 50, days: 7, dailyReward: Number((50 / 7).toFixed(2)) },
+      gold: { name: "Gold Offer", totalReward: 200, days: 7, dailyReward: Number((200 / 7).toFixed(2)) },
+      vip:  { name: "VIP Offer",  totalReward: 450, days: 14, dailyReward: Number((450 / 14).toFixed(2)) },
+      pro:  { name: "Pro Offer",  totalReward: 750, days: 14, dailyReward: Number((750 / 14).toFixed(2)) }
+    };
+
+    let offerRequestsMap = {};
+    let offerTasksMap = {};
+    let offerTaskSubsMap = {};
+    let currentOfferTaskFilter = "all";
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+
+    const escJs = (s) => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 
     window.showToast = function(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const bgColor = type === 'success' ? 'bg-stone-900 border-sabii-gold text-sabii-lightgold' : 'bg-red-900 border-red-500 text-white';
       toast.className = `p-3.5 rounded-xl border ${bgColor} shadow-xl text-xs font-semibold flex items-center justify-between gap-3`;
-      toast.innerHTML = `<span>${message}</span>`;
+      toast.innerHTML = `<span>${esc(message)}</span>`;
       container.appendChild(toast);
       setTimeout(() => toast.remove(), 4000);
     };
 
-    window.openProductModal = function() {
-      document.getElementById('product-modal').classList.remove('hidden');
-    };
+    // ---------------- 1. OFFER REQUESTS (APPROVE / REJECT) ----------------
+    function renderOfferRequests() {
+      const container = document.getElementById('offer-requests-list');
+      const countEl = document.getElementById('offer-req-count');
+      container.innerHTML = "";
 
-    window.closeProductModal = function() {
-      document.getElementById('product-modal').classList.add('hidden');
-    };
+      const list = Object.entries(offerRequestsMap || {})
+        .filter(([, r]) => r && typeof r === 'object')
+        .map(([id, r]) => ({ id: r.id || id, ...r }))
+        .sort((a, b) => (new Date(b.timestamp || 0).getTime()) - (new Date(a.timestamp || 0).getTime()));
 
-    window.previewImage = function(event) {
-      const file = event.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          base64Image = e.target.result;
-          document.getElementById('image-preview').src = base64Image;
-          document.getElementById('image-preview-box').classList.remove('hidden');
-        };
-        reader.readAsDataURL(file);
-      }
-    };
+      countEl.innerText = `${list.length} Requests`;
 
-    // Fetch & Display Current Live News
-    onValue(ref(db, 'admin/news'), (snapshot) => {
-      const newsEl = document.getElementById('current-live-news');
-      if (snapshot.exists()) {
-        newsEl.innerText = snapshot.val();
-      } else {
-        newsEl.innerText = "Abhi koi news set nahi hai.";
-      }
-    });
-
-    // Live News / Notice Updater Handler
-    window.updateLiveNews = async function(e) {
-      e.preventDefault();
-      const newsText = document.getElementById('news-input').value;
-      const btn = document.getElementById('news-btn');
-      btn.disabled = true;
-      btn.innerText = "Updating...";
-
-      try {
-        await set(ref(db, 'admin/news'), newsText);
-        showToast("Live Earning News dashboard par update ho gayi!", "success");
-        document.getElementById('news-input').value = "";
-      } catch (err) {
-        console.error(err);
-        showToast("Live news update karne me masla aya!", "error");
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "Publish Live News";
-      }
-    };
-
-    window.handleProductUpload = async function(e) {
-      e.preventDefault();
-      const name = document.getElementById('p-name').value;
-      const details = document.getElementById('p-details').value;
-      const oldPrice = document.getElementById('p-oldprice').value;
-      const newPrice = document.getElementById('p-newprice').value;
-      const rating = parseFloat(document.getElementById('p-rating').value) || 0;
-      const darazLink = document.getElementById('p-link').value;
-
-      if (!base64Image) {
-        showToast("Please select an image from gallery!", "error");
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-center py-8 text-xs text-stone-400">Abhi tak koi offer request nahi aayi.</p>`;
         return;
       }
 
-      const btn = document.getElementById('upload-btn');
+      list.forEach((reqItem) => {
+        const st = String(reqItem.status || 'Pending');
+        const stLower = st.toLowerCase();
+        let badgeCls = "bg-amber-100 text-amber-800";
+        if (stLower === 'approved') badgeCls = "bg-emerald-100 text-emerald-800";
+        else if (stLower === 'rejected') badgeCls = "bg-red-100 text-red-800";
+
+        const card = document.createElement('div');
+        card.className = "rounded-2xl border border-amber-200/80 bg-stone-50/60 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs";
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-sm text-stone-800">${esc(reqItem.offerName || reqItem.offerKey)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${esc(st)}</span>
+              <span class="text-[10px] font-bold text-sabii-darkgold">Buy: Rs ${esc(reqItem.buyPrice || 0)} • Return: Rs ${esc(reqItem.totalReward || 0)}</span>
+            </div>
+            <p class="text-[11px] text-stone-700 font-semibold">User: ${esc(reqItem.userName || 'Member')} (${esc(reqItem.userEmail || '-')}) • UID: <span class="text-stone-400">${esc((reqItem.uid || '').substring(0, 12))}</span></p>
+            <p class="text-[11px] text-stone-600">Method: <b>${esc(reqItem.paymentMethod || '-')}</b> • Sender: ${esc(reqItem.senderInfo || '-')} • TRX: <b>${esc(reqItem.trxId || '-')}</b></p>
+            ${reqItem.screenshot ? `<img src="${reqItem.screenshot}" alt="Proof" class="mt-2 h-24 w-40 object-cover rounded-xl border border-amber-200">` : ''}
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="handleOfferRequestDecision('${escJs(reqItem.id)}', '${escJs(reqItem.uid)}', 'Approved')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+              Approve
+            </button>
+            <button type="button" onclick="handleOfferRequestDecision('${escJs(reqItem.id)}', '${escJs(reqItem.uid)}', 'Rejected')" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
+              Reject
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    window.handleOfferRequestDecision = async function(reqId, uid, decision) {
+      const reqItem = Object.values(offerRequestsMap || {}).find(r => r && (r.id === reqId));
+      if (!reqItem || !uid) return;
+
+      const prevStatus = String(reqItem.status || 'Pending');
+      if (prevStatus === decision) {
+        showToast(`Yeh offer request pehle se ${decision} hai.`, "success");
+        return;
+      }
+
+      try {
+        await update(ref(db, `admin/offerRequests/${reqId}`), { status: decision });
+        await update(ref(db, `user_offer_requests/${uid}/${reqId}`), { status: decision });
+
+        const meta = OFFER_META[reqItem.offerKey] || {
+          name: reqItem.offerName || "Offer",
+          totalReward: Number(reqItem.totalReward || 50),
+          days: Number(reqItem.days || 7),
+          dailyReward: Number(reqItem.dailyReward || 7.14)
+        };
+
+        if (decision === 'Approved') {
+          const now = new Date();
+          const expires = new Date(now.getTime() + (meta.days * 24 * 60 * 60 * 1000));
+          await set(ref(db, `users/${uid}/activeOffer`), {
+            offerKey: reqItem.offerKey,
+            offerName: meta.name,
+            buyPrice: Number(reqItem.buyPrice || 0),
+            totalReward: meta.totalReward,
+            days: meta.days,
+            dailyReward: meta.dailyReward,
+            status: 'Active',
+            activatedAt: now.toISOString(),
+            expiresAt: expires.toISOString()
+          });
+          showToast(`${meta.name} approve ho gaya aur user ke dashboard par active kar diya gaya!`, "success");
+        } else if (decision === 'Rejected') {
+          // Agar website wallet se paisa kata tha aur pehle approve nahi hua tha toh refund
+          if (prevStatus !== 'Approved' && String(reqItem.paymentMethod || '').toLowerCase().includes('wallet') && Number(reqItem.buyPrice || 0) > 0) {
+            const uSnap = await get(ref(db, `users/${uid}`));
+            if (uSnap.exists()) {
+              const curBal = Number(uSnap.val().balance || 0);
+              await update(ref(db, `users/${uid}`), { balance: Number((curBal + Number(reqItem.buyPrice)).toFixed(2)) });
+            }
+          }
+          showToast("Offer request reject kar di gayi.", "success");
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("Offer request update karne me masla aya!", "error");
+      }
+    };
+
+    // ---------------- 2. OFFER TASKS (FREE, GOLD, VIP, PRO) ----------------
+    window.setOfferTaskFilter = function(key) {
+      currentOfferTaskFilter = key;
+      document.querySelectorAll('.ot-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-ot-filter') === key;
+        btn.className = active
+          ? "ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-sabii-gold text-white"
+          : "ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-stone-100 text-stone-700";
+      });
+      renderOfferTasksAdmin();
+    };
+
+    window.saveOfferTask = async function(e) {
+      e.preventDefault();
+      const offerKey = document.getElementById('ot-offer-key').value;
+      const category = document.getElementById('ot-category').value;
+      const title = document.getElementById('ot-title').value.trim();
+      const link = document.getElementById('ot-link').value.trim();
+      const description = document.getElementById('ot-desc').value.trim();
+
+      if (!title || !description) return;
+
+      const btn = document.getElementById('ot-save-btn');
       btn.disabled = true;
       btn.innerText = "Publishing...";
 
       try {
-        const newProductRef = push(ref(db, 'admin/dashboardProducts'));
-        await set(newProductRef, { name, details, oldPrice, newPrice, rating, image: base64Image, darazLink, createdAt: Date.now() });
-        showToast("Product successfully published to dashboard!", "success");
-        closeProductModal();
-        document.getElementById('product-form').reset();
-        document.getElementById('image-preview-box').classList.add('hidden');
-        base64Image = "";
+        const taskRef = push(ref(db, `admin/offerTasks/${offerKey}`));
+        await set(taskRef, {
+          id: taskRef.key,
+          offerKey,
+          offerName: OFFER_META[offerKey]?.name || offerKey,
+          category,
+          title,
+          link,
+          description,
+          active: true,
+          createdAt: new Date().toISOString()
+        });
+        document.getElementById('offer-task-form').reset();
+        showToast(`${OFFER_META[offerKey]?.name} ka naya task publish ho gaya!`, "success");
       } catch (err) {
         console.error(err);
-        showToast("Error publishing product!", "error");
+        showToast("Task publish karne me masla aya!", "error");
       } finally {
         btn.disabled = false;
-        btn.innerText = "Publish Product To Dashboard";
+        btn.innerText = "Publish Offer Task to Dashboard";
       }
     };
 
-    // Update Product Rating Handler
-    window.updateProductRating = async function(key) {
-      const ratingInput = document.getElementById(`rating-input-${key}`);
-      const newRating = parseFloat(ratingInput.value);
-      if (isNaN(newRating) || newRating < 0 || newRating > 5) {
-        showToast("Rating 0 se 5 ke darmiyan darj karein!", "error");
-        return;
-      }
-
+    window.deleteOfferTask = async function(offerKey, taskId) {
+      if (!confirm("Kya aap is offer task ko delete karna chahte hain?")) return;
       try {
-        await update(ref(db, `admin/dashboardProducts/${key}`), { rating: newRating });
-        showToast(`Product rating (${newRating} ★) update ho gayi! Ab yeh upar show hoga.`, "success");
+        await remove(ref(db, `admin/offerTasks/${offerKey}/${taskId}`));
+        showToast("Offer task delete ho gaya.", "success");
       } catch (err) {
-        console.error(err);
-        showToast("Rating update karne me masla aya!", "error");
+        showToast("Delete karne me masla aya!", "error");
       }
     };
 
-    const productsRef = ref(db, 'admin/dashboardProducts');
-    onValue(productsRef, (snapshot) => {
-      const grid = document.getElementById('admin-products-grid');
-      const countEl = document.getElementById('product-count');
-      grid.innerHTML = "";
+    function renderOfferTasksAdmin() {
+      const container = document.getElementById('admin-offer-tasks-list');
+      const countEl = document.getElementById('offer-task-count');
+      container.innerHTML = "";
 
-      if (!snapshot.exists()) {
-        countEl.innerText = "0 Products";
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-stone-400 text-xs"><i class="fa-solid fa-box-open text-sabii-gold text-2xl mb-2"></i><p>No products uploaded yet.</p></div>`;
-        return;
-      }
-
-      let productsList = [];
-      snapshot.forEach((childSnap) => {
-        productsList.push({ key: childSnap.key, ...childSnap.val() });
+      const rows = [];
+      Object.entries(offerTasksMap || {}).forEach(([oKey, tasksObj]) => {
+        if (!tasksObj || typeof tasksObj !== 'object') return;
+        if (currentOfferTaskFilter !== 'all' && oKey !== currentOfferTaskFilter) return;
+        Object.entries(tasksObj).forEach(([tId, tVal]) => {
+          if (tVal && typeof tVal === 'object') {
+            rows.push({ offerKey: oKey, id: tId, ...tVal });
+          }
+        });
       });
 
-      // Sort by highest rating first so top rated shows on top
-      productsList.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+      countEl.innerText = `${rows.length} Tasks`;
 
-      productsList.forEach((p) => {
-        const key = p.key;
-        const currentRating = p.rating || 0;
+      if (rows.length === 0) {
+        container.innerHTML = `<p class="text-center py-6 text-xs text-stone-400">Is offer ke liye abhi koi task nahi lagaya gaya.</p>`;
+        return;
+      }
 
+      rows.forEach(t => {
         const card = document.createElement('div');
-        card.className = "sabii-card rounded-2xl p-4 flex flex-col justify-between bg-white space-y-3 border border-sabii-gold/20 shadow-sm";
+        card.className = "rounded-xl border border-amber-200/70 bg-white p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs";
         card.innerHTML = `
-          <div class="space-y-2">
-            <div class="w-full h-40 rounded-xl overflow-hidden border border-sabii-gold/20 bg-stone-50 relative">
-              <img src="${p.image}" alt="Product" class="w-full h-full object-cover">
-              <span class="absolute top-2 right-2 bg-stone-900/85 text-amber-400 text-[10px] font-bold px-2.5 py-1 rounded-full border border-amber-400/30">
-                <i class="fa-solid fa-star"></i> ${currentRating}
-              </span>
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">${esc(OFFER_META[t.offerKey]?.name || t.offerKey)}</span>
+              <span class="px-2 py-0.5 rounded bg-stone-100 text-stone-700 text-[10px] font-bold">${esc(t.category || 'Task')}</span>
+              <span class="font-bold text-stone-800">${esc(t.title)}</span>
             </div>
-            <div>
-              <h4 class="font-bold text-sm text-stone-800">${p.name}</h4>
-              <p class="text-[11px] text-stone-500 line-clamp-2">${p.details}</p>
-              <div class="flex items-center gap-2 pt-1">
-                <span class="text-xs text-stone-400 line-through">Rs ${p.oldPrice}</span>
-                <span class="text-sm font-bold sabii-gold-text">Rs ${p.newPrice}</span>
-                <span class="text-[9px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded ml-auto">20% OFF</span>
-              </div>
-            </div>
+            <p class="text-[11px] text-stone-600">${esc(t.description)}</p>
+            ${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" class="text-[11px] text-sky-700 underline inline-block">${esc(t.link)}</a>` : ''}
           </div>
-
-          <!-- Rating Update Control -->
-          <div class="flex items-center gap-2 pt-2 border-t border-stone-100">
-            <input type="number" step="0.1" min="0" max="5" id="rating-input-${key}" value="${currentRating}" placeholder="Rating (0-5)" class="w-full px-2.5 py-1.5 rounded-lg border border-sabii-gold/30 text-xs font-bold text-stone-700 bg-stone-50 focus:outline-none focus:border-sabii-gold">
-            <button onclick="updateProductRating('${key}')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shrink-0 transition">
-              Set Rating
-            </button>
-          </div>
-
-          <button onclick="deleteProduct('${key}')" class="w-full py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-trash"></i> Delete Product
+          <button type="button" onclick="deleteOfferTask('${escJs(t.offerKey)}', '${escJs(t.id)}')" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shrink-0">
+            <i class="fa-solid fa-trash"></i>
           </button>
         `;
-        grid.appendChild(card);
+        container.appendChild(card);
       });
-      countEl.innerText = `${productsList.length} Products`;
-    });
-
-    window.deleteProduct = async function(key) {
-      if (confirm("Are you sure you want to delete this product?")) {
-        try {
-          await remove(ref(db, `admin/dashboardProducts/${key}`));
-          showToast("Product deleted successfully!", "success");
-        } catch (err) {
-          console.error(err);
-          showToast("Failed to delete product!", "error");
-        }
-      }
-    };
-
-    // ---------------- TASKS MANAGEMENT ----------------
-    const tasksRef = ref(db, "tasks");
-    const submissionsRef = ref(db, "submissions");
-
-    function escapeTaskHtml(value) {
-      return String(value ?? "").replace(/[&<>"']/g, ch => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[ch]));
     }
 
-    window.resetTaskForm = function() {
-      document.getElementById("task-form").reset();
-      document.getElementById("task-edit-id").value = "";
-      document.getElementById("task-form-heading").innerText = "Create New Task";
-      document.getElementById("task-save-btn").innerText = "Publish Task";
-      document.getElementById("task-cancel-btn").classList.add("hidden");
-    };
+    // ---------------- 3. USER OFFER TASK SUBMISSIONS (DAILY REWARD) ----------------
+    function renderOfferTaskSubmissions() {
+      const container = document.getElementById('admin-offer-submissions-list');
+      const countEl = document.getElementById('offer-sub-count');
+      container.innerHTML = "";
 
-    window.saveTask = async function(event) {
-      event.preventDefault();
-      const editId = document.getElementById("task-edit-id").value;
-      const title = document.getElementById("task-title").value.trim();
-      const platform = document.getElementById("task-platform").value.trim();
-      const description = document.getElementById("task-description").value.trim();
-      const reward = Number(document.getElementById("task-reward").value);
-      const link = document.getElementById("task-link").value.trim();
+      const subs = Object.entries(offerTaskSubsMap || {})
+        .filter(([, s]) => s && typeof s === 'object')
+        .map(([id, s]) => ({ id: s.id || id, ...s }))
+        .sort((a, b) => (new Date(b.timestamp || 0).getTime()) - (new Date(a.timestamp || 0).getTime()));
 
-      if (!title || !platform || !description || !Number.isFinite(reward) || reward <= 0) {
-        showToast("Task ki tamam required details sahi enter karein.", "error");
+      countEl.innerText = `${subs.length} Submissions`;
+
+      if (subs.length === 0) {
+        container.innerHTML = `<p class="text-center py-6 text-xs text-stone-400">Abhi tak kisi user ne offer task submit nahi kiya.</p>`;
         return;
       }
 
-      const btn = document.getElementById("task-save-btn");
-      btn.disabled = true;
-      btn.innerText = editId ? "Updating..." : "Publishing...";
-      const taskData = { title, platform, description, reward, link, updatedAt: Date.now() };
+      subs.forEach(s => {
+        const st = String(s.status || 'Pending');
+        const stLower = st.toLowerCase();
+        let badgeCls = "bg-amber-100 text-amber-800";
+        if (stLower === 'approved') badgeCls = "bg-emerald-100 text-emerald-800";
+        else if (stLower === 'rejected') badgeCls = "bg-red-100 text-red-800";
 
-      try {
-        if (editId) {
-          await update(ref(db, `tasks/${editId}`), taskData);
-          showToast("Task update ho gaya.", "success");
-        } else {
-          const newTaskRef = push(tasksRef);
-          await set(newTaskRef, { ...taskData, status: "active", createdAt: Date.now() });
-          showToast("Naya task publish ho gaya.", "success");
-        }
-        resetTaskForm();
-      } catch (err) {
-        console.error(err);
-        showToast("Task save nahi ho saka. Firebase rules check karein.", "error");
-      } finally {
-        btn.disabled = false;
-        btn.innerText = document.getElementById("task-edit-id").value ? "Update Task" : "Publish Task";
-      }
-    };
+        const dailyAmt = Number(s.dailyReward || OFFER_META[s.offerKey]?.dailyReward || 0).toFixed(2);
 
-    window.editTask = function(id) {
-      const task = window.__sabiiTasks?.[id];
-      if (!task) return;
-      document.getElementById("task-edit-id").value = id;
-      document.getElementById("task-title").value = task.title || "";
-      document.getElementById("task-platform").value = task.platform || "";
-      document.getElementById("task-description").value = task.description || "";
-      document.getElementById("task-reward").value = task.reward ?? "";
-      document.getElementById("task-link").value = task.link || "";
-      document.getElementById("task-form-heading").innerText = "Edit Task";
-      document.getElementById("task-save-btn").innerText = "Update Task";
-      document.getElementById("task-cancel-btn").classList.remove("hidden");
-      document.getElementById("tasks-management").scrollIntoView({ behavior: "smooth" });
-    };
-
-    window.toggleTaskStatus = async function(id, currentStatus) {
-      const nextStatus = currentStatus === "active" ? "paused" : "active";
-      try {
-        await update(ref(db, `tasks/${id}`), { status: nextStatus, updatedAt: Date.now() });
-        showToast(nextStatus === "active" ? "Task activate ho gaya." : "Task pause ho gaya.", "success");
-      } catch (err) {
-        console.error(err);
-        showToast("Task status update nahi hua.", "error");
-      }
-    };
-
-    window.deleteTask = async function(id) {
-      if (!confirm("Kya aap ye task delete karna chahte hain?")) return;
-      try {
-        await remove(ref(db, `tasks/${id}`));
-        showToast("Task delete ho gaya.", "success");
-      } catch (err) {
-        console.error(err);
-        showToast("Task delete nahi ho saka.", "error");
-      }
-    };
-
-    onValue(tasksRef, (snapshot) => {
-      const list = document.getElementById("admin-tasks-list");
-      const count = document.getElementById("task-count");
-      const tasks = {};
-      list.innerHTML = "";
-      if (snapshot.exists()) {
-        snapshot.forEach(child => { tasks[child.key] = child.val() || {}; });
-      }
-      window.__sabiiTasks = tasks;
-      const entries = Object.entries(tasks).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-      count.innerText = `${entries.length} Tasks`;
-      if (!entries.length) {
-        list.innerHTML = '<p class="text-center py-6 text-xs text-stone-400">Abhi koi task publish nahi hua.</p>';
-        return;
-      }
-      entries.forEach(([id, task]) => {
-        const status = task.status || "active";
-        const card = document.createElement("div");
-        card.className = "rounded-2xl border border-sabii-gold/20 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+        const card = document.createElement('div');
+        card.className = "rounded-2xl border border-amber-200/70 bg-stone-50/70 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs";
         card.innerHTML = `
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2 mb-1">
-              <strong class="text-xs text-stone-800">${escapeTaskHtml(task.title || "Untitled task")}</strong>
-              <span class="text-[9px] px-2 py-1 rounded-full ${status === "active" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}">${escapeTaskHtml(status)}</span>
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-stone-800">${esc(s.userName || 'Member')}</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${esc(s.offerName || s.offerKey)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${esc(st)}</span>
+              <span class="text-emerald-700 font-bold">Daily Rate: Rs ${dailyAmt}</span>
             </div>
-            <p class="text-[10px] text-stone-500">${escapeTaskHtml(task.platform || "")} · Reward Rs ${escapeTaskHtml(task.reward ?? 0)}</p>
-            <p class="text-[10px] text-stone-600 mt-1 whitespace-pre-wrap">${escapeTaskHtml(task.description || "")}</p>
-            ${task.link ? `<a class="text-[10px] text-blue-700 underline break-all" href="${escapeTaskHtml(task.link)}" target="_blank" rel="noopener">Open task link</a>` : ""}
+            <p class="text-[11px] font-semibold text-stone-700">Task: ${esc(s.taskTitle || 'Offer Task')}</p>
+            <p class="text-[11px] text-stone-600">Proof Note: ${esc(s.proofNote || '-')}</p>
+            ${s.screenshot ? `<img src="${s.screenshot}" alt="Task Proof" class="mt-2 h-24 w-40 object-cover rounded-xl border border-amber-200">` : ''}
           </div>
-          <div class="flex flex-wrap gap-2 shrink-0">
-            <button onclick="editTask('${id}')" class="px-3 py-2 rounded-lg bg-stone-100 text-stone-700 text-[10px] font-bold">Edit</button>
-            <button onclick="toggleTaskStatus('${id}','${status}')" class="px-3 py-2 rounded-lg bg-amber-100 text-amber-800 text-[10px] font-bold">${status === "active" ? "Pause" : "Activate"}</button>
-            <button onclick="deleteTask('${id}')" class="px-3 py-2 rounded-lg bg-red-100 text-red-700 text-[10px] font-bold">Delete</button>
-          </div>`;
-        list.appendChild(card);
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="reviewOfferTaskSub('${escJs(s.id)}', '${escJs(s.uid)}', 'Approved')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+              Approve (+Rs ${dailyAmt})
+            </button>
+            <button type="button" onclick="reviewOfferTaskSub('${escJs(s.id)}', '${escJs(s.uid)}', 'Rejected')" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
+              Reject
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
       });
-    }, (error) => {
-      console.error(error);
-      document.getElementById("admin-tasks-list").innerHTML = '<p class="text-xs text-red-600">Tasks load nahi huay. Firebase database rules check karein.</p>';
+    }
+
+    window.reviewOfferTaskSub = async function(subId, uid, decision) {
+      const subItem = Object.values(offerTaskSubsMap || {}).find(s => s && s.id === subId);
+      if (!subItem || !uid) return;
+
+      try {
+        await update(ref(db, `admin/offerTaskSubmissions/${subId}`), { status: decision });
+        await update(ref(db, `user_offer_task_submissions/${uid}/${subId}`), { status: decision });
+
+        const dailyAmt = Number(subItem.dailyReward || OFFER_META[subItem.offerKey]?.dailyReward || 0);
+
+        if (decision === 'Approved' && !subItem.rewarded && dailyAmt > 0) {
+          const uSnap = await get(ref(db, `users/${uid}`));
+          if (uSnap.exists()) {
+            const curBal = Number(uSnap.val().balance || 0);
+            await update(ref(db, `users/${uid}`), { balance: Number((curBal + dailyAmt).toFixed(2)) });
+          }
+          const earnRef = push(ref(db, `user_earnings/${uid}`));
+          await set(earnRef, {
+            source: `${subItem.offerName || 'Offer'} Task (${subItem.taskTitle || 'Daily Task'})`,
+            amount: dailyAmt,
+            timestamp: new Date().toISOString()
+          });
+          await update(ref(db, `admin/offerTaskSubmissions/${subId}`), { rewarded: true });
+          await update(ref(db, `user_offer_task_submissions/${uid}/${subId}`), { rewarded: true });
+          showToast(`Task approve ho gaya aur Rs ${dailyAmt} user ke wallet mein add ho gaye!`, "success");
+        } else if (decision === 'Rejected') {
+          showToast("Task reject kar diya gaya (paise nahi mile).", "success");
+        } else {
+          showToast(`Task status ${decision} update ho gaya.`, "success");
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("Task review karne me masla aya!", "error");
+      }
+    };
+
+    // ---------------- 4. LIVE CHAT (ADMIN LOGO) ----------------
+    function renderAdminChat(chatObj) {
+      const box = document.getElementById('admin-chat-box');
+      box.innerHTML = "";
+      const msgs = Object.entries(chatObj || {})
+        .filter(([, m]) => m && typeof m === 'object')
+        .map(([id, m]) => ({ id, ...m }))
+        .sort((a, b) => (new Date(a.timestamp || 0).getTime()) - (new Date(b.timestamp || 0).getTime()))
+        .slice(-100);
+
+      if (msgs.length === 0) {
+        box.innerHTML = `<p class="text-center text-xs text-stone-400 py-8">Abhi tak koi chat message nahi hai.</p>`;
+        return;
+      }
+
+      msgs.forEach(m => {
+        const isAdmin = m.isAdmin === true || String(m.role || '').toLowerCase() === 'admin';
+        const row = document.createElement('div');
+        row.className = `flex flex-col ${isAdmin ? 'items-end' : 'items-start'}`;
+        row.innerHTML = `
+          <div class="flex items-center gap-1.5 mb-0.5 px-1">
+            ${isAdmin ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-stone-900 text-amber-300 text-[9px] font-bold"><span class="w-3.5 h-3.5 rounded-full sabii-button inline-flex items-center justify-center text-[8px] font-bold">S</span> ADMIN</span>` : ''}
+            <span class="text-[10px] font-bold text-stone-600">${esc(m.senderName || 'Member')}</span>
+          </div>
+          <div class="max-w-[82%] px-3 py-2 rounded-2xl text-xs ${isAdmin ? 'bg-stone-900 text-amber-100 border border-amber-500' : 'bg-white text-stone-800 border border-amber-200'}">
+            ${esc(m.text || '')}
+          </div>
+        `;
+        box.appendChild(row);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById('admin-chat-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('admin-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      try {
+        const msgRef = push(ref(db, 'community_chat'));
+        await set(msgRef, {
+          uid: 'admin',
+          senderName: 'Sabii Admin',
+          text,
+          isAdmin: true,
+          role: 'admin',
+          timestamp: new Date().toISOString()
+        });
+      } catch (err) {
+        showToast("Message send karne me masla aya!", "error");
+      }
+    };
+
+    // Realtime Listeners
+    onValue(ref(db, 'admin/offerRequests'), snap => {
+      offerRequestsMap = snap.exists() ? (snap.val() || {}) : {};
+      renderOfferRequests();
     });
 
-    window.reviewTaskSubmission = async function(id, decision) {
-      const reason = decision === "reject" ? (prompt("Reject karne ki wajah likhein:") || "").trim() : "";
-      if (decision === "reject" && !reason) {
-        showToast("Reject reason dena zaroori hai.", "error");
-        return;
-      }
-      if (!confirm(decision === "approve" ? "Is submission ko approve karna hai? Reward server-side process hoga." : "Is submission ko reject karna hai?")) return;
+    onValue(ref(db, 'admin/offerTasks'), snap => {
+      offerTasksMap = snap.exists() ? (snap.val() || {}) : {};
+      renderOfferTasksAdmin();
+    });
 
-      try {
-        if (decision === "approve") {
-          await approveSubmissionCall({ submissionId: id });
-          showToast("Submission approve ho gayi.", "success");
-        } else {
-          await rejectSubmissionCall({ submissionId: id, reason });
-          showToast("Submission reject ho gayi.", "success");
-        }
-      } catch (err) {
-        console.error(err);
-        showToast(err?.message || "Submission review nahi ho saki. Cloud Functions deploy/auth check karein.", "error");
-      }
-    };
+    onValue(ref(db, 'admin/offerTaskSubmissions'), snap => {
+      offerTaskSubsMap = snap.exists() ? (snap.val() || {}) : {};
+      renderOfferTaskSubmissions();
+    });
 
-    onValue(submissionsRef, (snapshot) => {
-      const list = document.getElementById("admin-submissions-list");
-      const count = document.getElementById("submission-count");
-      list.innerHTML = "";
-      const submissions = [];
-      if (snapshot.exists()) {
-        snapshot.forEach(child => submissions.push({ id: child.key, ...(child.val() || {}) }));
-      }
-      submissions.sort((a, b) => (b.createdAt || b.submittedAt || 0) - (a.createdAt || a.submittedAt || 0));
-      const pendingCount = submissions.filter(item => (item.status || "pending") === "pending").length;
-      count.innerText = `${pendingCount} Pending / ${submissions.length} Total`;
-      if (!submissions.length) {
-        list.innerHTML = '<p class="text-center py-6 text-xs text-stone-400">Abhi koi submission nahi aayi.</p>';
-        return;
-      }
-      submissions.forEach(item => {
-        const pending = (item.status || "pending") === "pending";
-        const card = document.createElement("div");
-        card.className = "rounded-2xl border border-sabii-gold/20 p-4 space-y-2";
-        const proof = item.proofUrl || item.screenshotUrl || item.proof || "";
-        const userLabel = item.userName || item.email || item.userId || "User";
-        card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <strong class="text-xs text-stone-800">${escapeTaskHtml(item.taskTitle || item.title || "Task submission")}</strong>
-            <span class="text-[9px] px-2 py-1 rounded-full ${pending ? "bg-amber-100 text-amber-800" : "bg-stone-100 text-stone-600"}">${escapeTaskHtml(item.status || "pending")}</span>
-          </div>
-          <p class="text-[10px] text-stone-500">User: ${escapeTaskHtml(userLabel)} · Reward: Rs ${escapeTaskHtml(item.reward ?? "—")}</p>
-          <p class="text-[10px] text-stone-600 whitespace-pre-wrap break-words">${escapeTaskHtml(item.note || item.description || item.proofText || "")}</p>
-          ${proof ? `<a href="${escapeTaskHtml(proof)}" target="_blank" rel="noopener" class="inline-block text-[10px] text-blue-700 underline break-all">View submitted proof</a>` : '<p class="text-[10px] text-stone-400">No proof URL attached.</p>'}
-          ${pending ? `<div class="flex gap-2 pt-1"><button onclick="reviewTaskSubmission('${item.id}','approve')" class="px-3 py-2 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Approve</button><button onclick="reviewTaskSubmission('${item.id}','reject')" class="px-3 py-2 rounded-lg bg-red-600 text-white text-[10px] font-bold">Reject</button></div>` : ""}
-        `;
-        list.appendChild(card);
-      });
-    }, (error) => {
-      console.error(error);
-      document.getElementById("admin-submissions-list").innerHTML = '<p class="text-xs text-red-600">Submissions load nahi huin. Database rules check karein.</p>';
+    onValue(ref(db, 'community_chat'), snap => {
+      renderAdminChat(snap.exists() ? snap.val() : {});
     });
   </script>
 </body>
