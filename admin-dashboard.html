@@ -87,7 +87,7 @@
 
   <!-- Top Header -->
   <header class="bg-stone-900 border-b-2 border-sabii-gold text-white sticky top-0 z-40 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-sabii-gold/20 border border-sabii-gold flex items-center justify-center text-sabii-lightgold font-brand font-bold text-xl">
           S
@@ -97,14 +97,25 @@
           <span class="text-[9px] text-stone-400 uppercase tracking-widest">Control Center</span>
         </div>
       </div>
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a href="#offer-tasks-section" class="py-2 px-3 rounded-xl sabii-button font-bold text-xs shadow-md flex items-center gap-1.5">
-          <i class="fa-solid fa-fire"></i> Offer Task
-        </a>
-        <a href="#promotion-section" class="py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md flex items-center gap-1.5">
-          <i class="fa-solid fa-bullhorn"></i> Promotion
-        </a>
-        <a href="admin-login.html" class="py-2 px-3.5 rounded-xl bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white transition text-xs font-bold flex items-center gap-2">
+
+      <!-- New Tab Section Buttons (Load Kam Karne Ke Liye) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+        <button type="button" onclick="openSectionNewTab('offer-tasks-section')" class="py-1.5 px-2.5 rounded-xl sabii-button font-bold text-[11px] shadow flex items-center gap-1" title="New Tab mein kholein">
+          <i class="fa-solid fa-up-right-from-square"></i> Offer Task
+        </button>
+        <button type="button" onclick="openSectionNewTab('promotion-section')" class="py-1.5 px-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] shadow flex items-center gap-1" title="New Tab mein kholein">
+          <i class="fa-solid fa-up-right-from-square"></i> Promotion
+        </button>
+        <button type="button" onclick="openSectionNewTab('vip-ads-section')" class="hidden sm:flex py-1.5 px-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-[11px] shadow items-center gap-1" title="New Tab mein kholein">
+          <i class="fa-solid fa-up-right-from-square"></i> VIP Ads
+        </button>
+        <button type="button" onclick="openSectionNewTab('islamic-ads-section')" class="hidden md:flex py-1.5 px-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-[11px] shadow items-center gap-1" title="New Tab mein kholein">
+          <i class="fa-solid fa-up-right-from-square"></i> Islamic Ads
+        </button>
+        <button type="button" onclick="openSectionNewTab('ronaldo-channel-section')" class="hidden lg:flex py-1.5 px-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-[11px] shadow items-center gap-1" title="New Tab mein kholein">
+          <i class="fa-solid fa-up-right-from-square"></i> Ronaldo
+        </button>
+        <a href="admin-login.html" class="py-1.5 px-3 rounded-xl bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white transition text-xs font-bold flex items-center gap-1.5">
           <i class="fa-solid fa-arrow-left"></i> Exit
         </a>
       </div>
@@ -114,7 +125,7 @@
   <!-- Main Container -->
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row gap-6">
 
-    <!-- Sidebar Navigation: Direct HTML Links -->
+    <!-- Sidebar Navigation: Direct HTML Links + New Tab Section Buttons -->
     <aside class="w-full md:w-72 shrink-0 space-y-2">
       <div class="sabii-card rounded-2xl p-3 space-y-1 bg-white">
         <p class="text-[10px] font-bold text-stone-400 uppercase tracking-wider px-3 pb-2">Admin Pages &amp; Links</p>
@@ -152,32 +163,38 @@
         <a href="free-product-proof.html" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-semibold text-stone-700 hover:bg-sabii-gold/10 hover:text-sabii-darkgold transition">
           <i class="fa-solid fa-box-open w-5 text-sabii-darkgold"></i> Free Product Proof
         </a>
-        <a href="promotion.html" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-semibold text-stone-700 hover:bg-sabii-gold/10 hover:text-sabii-darkgold transition">
-          <i class="fa-solid fa-bullhorn w-5 text-sabii-darkgold"></i> Promotion Page
+        <a href="promotion.html" target="_blank" rel="noopener" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-semibold text-stone-700 hover:bg-sabii-gold/10 hover:text-sabii-darkgold transition">
+          <i class="fa-solid fa-bullhorn w-5 text-sabii-darkgold"></i> Promotion Page (New Tab)
         </a>
-        <a href="#offer-tasks-section" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
-          <i class="fa-solid fa-list-check w-5"></i> Offer Tasks &amp; Proofs
-        </a>
-        <a href="#promotion-section" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition">
-          <i class="fa-solid fa-bullhorn w-5"></i> User Promotions
-        </a>
-        <a href="#vip-ads-section" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
-          <i class="fa-solid fa-crown w-5"></i> VIP Ads Proofs (1 by 1)
-        </a>
-        <a href="#islamic-ads-section" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition">
-          <i class="fa-solid fa-moon w-5"></i> Islamic Ads Proofs
-        </a>
-        <a href="#ronaldo-channel-section" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
-          <i class="fa-brands fa-youtube w-5"></i> Ronaldo Channel
-        </a>
+
+        <button type="button" onclick="openSectionNewTab('offer-tasks-section')" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-list-check w-5"></i> Offer Tasks &amp; Proofs</span>
+          <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+        </button>
+        <button type="button" onclick="openSectionNewTab('promotion-section')" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-bullhorn w-5"></i> User Promotions</span>
+          <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+        </button>
+        <button type="button" onclick="openSectionNewTab('vip-ads-section')" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-crown w-5"></i> VIP Ads Proofs (1 by 1)</span>
+          <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+        </button>
+        <button type="button" onclick="openSectionNewTab('islamic-ads-section')" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-moon w-5"></i> Islamic Ads Proofs</span>
+          <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+        </button>
+        <button type="button" onclick="openSectionNewTab('ronaldo-channel-section')" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
+          <span class="flex items-center gap-3"><i class="fa-brands fa-youtube w-5"></i> Ronaldo Channel</span>
+          <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+        </button>
       </div>
     </aside>
 
     <!-- Main Content Area -->
-    <div class="flex-grow space-y-6">
+    <div id="sections-container" class="flex-grow space-y-6">
 
       <!-- 1. Offer Tasks Publisher & User Submitted Offer Tasks -->
-      <section id="offer-tasks-section" class="sabii-card rounded-3xl p-6 bg-white space-y-5">
+      <section id="offer-tasks-section" data-section-title="Offer Tasks & Proofs" class="sabii-card rounded-3xl p-6 bg-white space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
           <div>
             <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
@@ -185,7 +202,12 @@
             </h2>
             <p class="text-[11px] text-stone-500">Har offer ke liye alag task dein aur user ke submitted tasks approve/reject karein.</p>
           </div>
-          <span id="offer-task-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Tasks</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openSectionNewTab('offer-tasks-section')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold flex items-center gap-1">
+              <i class="fa-solid fa-up-right-from-square"></i> New Tab
+            </button>
+            <span id="offer-task-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Tasks</span>
+          </div>
         </div>
 
         <form id="offer-task-form" onsubmit="saveOfferTask(event)" class="rounded-2xl border border-sabii-gold/20 bg-stone-50 p-4 space-y-3 text-xs">
@@ -259,35 +281,30 @@
         </div>
       </section>
 
-      <!-- 2. User Promotion Requests (Social Orders & Brand Requests — Approve / Reject) -->
-      <section id="promotion-section" class="sabii-card rounded-3xl p-6 bg-white space-y-5">
+      <!-- 2. User Promotion Orders (admin/promotionOrders — Approve / Reject) -->
+      <section id="promotion-section" data-section-title="User Promotion Orders" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
           <div>
             <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-bullhorn text-emerald-700"></i> User Promotion Requests (Social &amp; Brand)
+              <i class="fa-solid fa-bullhorn text-emerald-700"></i> User Promotion Orders (Social &amp; Website)
             </h2>
-            <p class="text-[11px] text-stone-500">User jo social promotion order ya brand request bhejta hai usay dekhein aur Approve ya Reject karein.</p>
+            <p class="text-[11px] text-stone-500">Promotion page se aaye orders dekhein, EasyPaisa screenshot check karein, aur Approve ya Reject karein.</p>
           </div>
-          <span id="promotion-sub-count" class="text-[10px] text-emerald-800 font-bold bg-emerald-100 px-2.5 py-1 rounded-full">0 Promotions</span>
-        </div>
-
-        <div class="space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-700">Social Media Promotion Orders</h3>
-          <div id="admin-social-promotions-list" class="space-y-3">
-            <p class="text-center py-6 text-xs text-stone-400">Loading social promotion orders...</p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openSectionNewTab('promotion-section')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold flex items-center gap-1">
+              <i class="fa-solid fa-up-right-from-square"></i> New Tab
+            </button>
+            <span id="promotion-sub-count" class="text-[10px] text-emerald-800 font-bold bg-emerald-100 px-2.5 py-1 rounded-full">0 Orders</span>
           </div>
         </div>
 
-        <div class="border-t border-sabii-gold/20 pt-4 space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-700">Big Brand / Business Requests</h3>
-          <div id="admin-brand-promotions-list" class="space-y-3">
-            <p class="text-center py-6 text-xs text-stone-400">Loading brand promotion requests...</p>
-          </div>
+        <div id="admin-promotion-orders-list" class="space-y-3">
+          <p class="text-center py-8 text-xs text-stone-400">Loading promotion orders...</p>
         </div>
       </section>
 
       <!-- 3. VIP Ads Screenshots (1 by 1 Review & Approve) -->
-      <section id="vip-ads-section" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
+      <section id="vip-ads-section" data-section-title="VIP Ads Proofs" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
           <div>
             <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
@@ -296,6 +313,9 @@
             <p class="text-[11px] text-stone-500">User VIP ad dekh kar screenshot bhejta hai. 1 by 1 check karein aur Approve karte hi user ke wallet mein balance add ho jayega.</p>
           </div>
           <div class="flex items-center gap-2">
+            <button type="button" onclick="openSectionNewTab('vip-ads-section')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold flex items-center gap-1">
+              <i class="fa-solid fa-up-right-from-square"></i> New Tab
+            </button>
             <span id="vip-queue-counter" class="text-[10px] text-stone-700 font-bold bg-stone-100 px-2.5 py-1 rounded-full">0 / 0</span>
             <span id="vip-pending-badge" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Pending</span>
           </div>
@@ -317,7 +337,7 @@
       </section>
 
       <!-- 4. Islamic Ads Screenshots (Approve / Reject / Delete) -->
-      <section id="islamic-ads-section" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
+      <section id="islamic-ads-section" data-section-title="Islamic Ads Proofs" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
           <div>
             <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
@@ -325,7 +345,12 @@
             </h2>
             <p class="text-[11px] text-stone-500">User Islamic ad dekh kar screenshot bhejta hai. Dekhein, Approve karein (balance add hoga), Reject karein, ya Delete karein.</p>
           </div>
-          <span id="islamic-sub-count" class="text-[10px] text-emerald-800 font-bold bg-emerald-100 px-2.5 py-1 rounded-full">0 Submissions</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openSectionNewTab('islamic-ads-section')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold flex items-center gap-1">
+              <i class="fa-solid fa-up-right-from-square"></i> New Tab
+            </button>
+            <span id="islamic-sub-count" class="text-[10px] text-emerald-800 font-bold bg-emerald-100 px-2.5 py-1 rounded-full">0 Submissions</span>
+          </div>
         </div>
 
         <div id="islamic-submissions-list" class="space-y-3">
@@ -334,7 +359,7 @@
       </section>
 
       <!-- 5. Ronaldo Channel Submissions (Email & Password — Approve / Reject) -->
-      <section id="ronaldo-channel-section" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
+      <section id="ronaldo-channel-section" data-section-title="Ronaldo Channel Submissions" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
           <div>
             <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
@@ -342,7 +367,12 @@
             </h2>
             <p class="text-[11px] text-stone-500">User ne jo Ronaldo channel ka email aur password bheja hai usay check karein aur Approve ya Reject karein.</p>
           </div>
-          <span id="ronaldo-sub-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Submissions</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openSectionNewTab('ronaldo-channel-section')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold flex items-center gap-1">
+              <i class="fa-solid fa-up-right-from-square"></i> New Tab
+            </button>
+            <span id="ronaldo-sub-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Submissions</span>
+          </div>
         </div>
 
         <div id="ronaldo-submissions-list" class="space-y-3">
@@ -386,8 +416,7 @@
 
     let offerTasksMap = {};
     let offerTaskSubsMap = {};
-    let socialPromotionsMap = {};
-    let brandPromotionsMap = {};
+    let promotionOrdersMap = {};
     let vipProofsMap = {};
     let islamicSubsMap = {};
     let ronaldoSubsMap = {};
@@ -407,6 +436,25 @@
     });
 
     const pkDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+
+    // Open a single section in a new tab so main admin panel doesn't carry extra load
+    window.openSectionNewTab = function(sectionId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("only", sectionId);
+      url.hash = sectionId;
+      window.open(url.toString(), "_blank", "noopener");
+    };
+
+    const onlySectionParam = new URLSearchParams(window.location.search).get("only");
+    if (onlySectionParam) {
+      const targetSec = document.getElementById(onlySectionParam);
+      if (targetSec) {
+        document.querySelectorAll('#sections-container > section').forEach(sec => {
+          if (sec.id !== onlySectionParam) sec.remove();
+        });
+        document.title = `${targetSec.dataset.sectionTitle || 'Admin'} - Sabii Master Admin`;
+      }
+    }
 
     window.openImageLightbox = function(storeKey, caption) {
       const src = lightboxImagesStore[storeKey];
@@ -529,6 +577,7 @@
     function renderOfferTasksAdmin() {
       const container = document.getElementById('admin-offer-tasks-list');
       const countEl = document.getElementById('offer-task-count');
+      if (!container || !countEl) return;
       container.innerHTML = "";
 
       const rows = [];
@@ -573,6 +622,7 @@
     function renderOfferTaskSubmissions() {
       const container = document.getElementById('admin-offer-submissions-list');
       const countEl = document.getElementById('offer-sub-count');
+      if (!container || !countEl) return;
       container.innerHTML = "";
 
       const list = Object.entries(offerTaskSubsMap || {})
@@ -662,37 +712,34 @@
       }
     };
 
-    // ---------------- 2. USER PROMOTION REQUESTS (SOCIAL ORDERS & BRAND REQUESTS) ----------------
-    function updatePromotionCountBadge() {
-      const sCount = Object.values(socialPromotionsMap || {}).filter(x => x && typeof x === 'object').length;
-      const bCount = Object.values(brandPromotionsMap || {}).filter(x => x && typeof x === 'object').length;
-      document.getElementById('promotion-sub-count').innerText = `${sCount + bCount} Promotions`;
-    }
-
-    function renderSocialPromotions() {
-      const container = document.getElementById('admin-social-promotions-list');
+    // ---------------- 2. USER PROMOTION ORDERS (admin/promotionOrders) ----------------
+    function renderPromotionOrders() {
+      const container = document.getElementById('admin-promotion-orders-list');
+      const countEl = document.getElementById('promotion-sub-count');
+      if (!container || !countEl) return;
       container.innerHTML = "";
-      updatePromotionCountBadge();
 
-      const list = Object.entries(socialPromotionsMap || {})
+      const list = Object.entries(promotionOrdersMap || {})
         .filter(([, p]) => p && typeof p === 'object')
         .map(([id, p]) => ({ id: p.id || id, _key: id, ...p }))
         .sort((a, b) => (new Date(b.timestamp || 0).getTime()) - (new Date(a.timestamp || 0).getTime()));
 
+      countEl.innerText = `${list.length} Orders`;
+
       if (list.length === 0) {
-        container.innerHTML = `<p class="text-center py-6 text-xs text-stone-400">Abhi tak koi social promotion order nahi aaya.</p>`;
+        container.innerHTML = `<p class="text-center py-8 text-xs text-stone-400">Abhi tak koi promotion order nahi aaya.</p>`;
         return;
       }
 
       list.forEach(p => {
-        const st = String(p.status || 'Accepted');
+        const st = String(p.status || 'Pending');
         const stLower = st.toLowerCase();
-        const badgeCls = (stLower === 'approved' || stLower === 'completed')
+        const badgeCls = (stLower === 'approved' || stLower === 'active')
           ? 'bg-emerald-100 text-emerald-800'
           : (stLower === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
 
         const imgSrc = extractProofImage(p);
-        const imgKey = `spromo_${p._key}`;
+        const imgKey = `promo_order_${p._key}`;
         if (imgSrc) lightboxImagesStore[imgKey] = imgSrc;
 
         const card = document.createElement('div');
@@ -700,27 +747,35 @@
         card.innerHTML = `
           <div class="flex items-start gap-3.5">
             ${imgSrc
-              ? `<img src="${imgSrc}" alt="Promotion Proof" onclick="openImageLightbox('${escJs(imgKey)}', '${escJs((p.platform || 'Promotion') + ' - Proof')}')" class="h-16 w-20 object-cover rounded-xl border border-emerald-300 cursor-pointer hover:opacity-90 shrink-0" title="Click karke bara dekhein">`
+              ? `<img src="${imgSrc}" alt="EasyPaisa Screenshot" onclick="openImageLightbox('${escJs(imgKey)}', '${escJs((p.userName || 'User') + ' - EasyPaisa Screenshot')}')" class="h-20 w-24 object-cover rounded-xl border border-emerald-300 cursor-pointer hover:opacity-90 shrink-0" title="Click karke bara dekhein">`
               : ''
             }
             <div class="space-y-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-sm text-stone-800">${esc(p.platform || 'Social')}</span>
-                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${esc(p.service || '-')} x${esc(p.quantity || 1)}</span>
+                <span class="font-bold text-sm text-stone-800">${esc(p.title || 'Promotion')}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${esc(p.promoTypeLabel || p.promoType || 'Promotion')}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${esc(st)}</span>
-                <span class="text-[10px] font-bold text-emerald-800">Paid: Rs ${esc(p.amountPaid || 0)}</span>
               </div>
-              <p class="text-[11px] text-stone-800"><b>Account / Link:</b> <a href="${esc(p.link || '#')}" target="_blank" rel="noopener" class="text-sky-700 underline break-all">${esc(p.link || '-')}</a></p>
-              <p class="text-[11px] text-stone-500">UID: ${esc(p.uid || '-')}</p>
+
+              <p class="text-[11px] text-stone-700 font-semibold">User: ${esc(p.userName || 'Member')} (${esc(p.userEmail || '-')})</p>
+              <p class="text-[11px] text-stone-800"><b>Link:</b> <a href="${esc(p.link || '#')}" target="_blank" rel="noopener" class="text-sky-700 underline break-all">${esc(p.link || '-')}</a></p>
+              <p class="text-[11px] text-stone-700">
+                <b>Target:</b> <span class="font-bold text-stone-900">${esc(p.targetQuantity || 0)} ${esc(p.unitLabel || '')}</span>
+                <span class="mx-1.5 text-stone-300">|</span>
+                <b>Amount:</b> <span class="font-bold text-emerald-700">Rs ${esc(p.amount || 0)}</span>
+                <span class="mx-1.5 text-stone-300">|</span>
+                <b>Method:</b> ${esc(p.paymentMethod || '-')}
+              </p>
+              ${p.senderInfo || p.trxId ? `<p class="text-[11px] text-stone-600"><b>Sender:</b> ${esc(p.senderInfo || '-')} • <b>TRX ID:</b> <span class="font-mono">${esc(p.trxId || '-')}</span></p>` : ''}
               <p class="text-[10px] text-stone-400">${p.timestamp ? new Date(p.timestamp).toLocaleString() : ''}</p>
             </div>
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="handleSocialPromoDecision('${escJs(p._key)}', '${escJs(p.uid || '')}', 'Approved')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+            <button type="button" onclick="handlePromotionOrderDecision('${escJs(p._key)}', '${escJs(p.uid || '')}', 'Approved')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
               Approve
             </button>
-            <button type="button" onclick="handleSocialPromoDecision('${escJs(p._key)}', '${escJs(p.uid || '')}', 'Rejected')" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
+            <button type="button" onclick="handlePromotionOrderDecision('${escJs(p._key)}', '${escJs(p.uid || '')}', 'Rejected')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
               Reject
             </button>
           </div>
@@ -729,25 +784,28 @@
       });
     }
 
-    window.handleSocialPromoDecision = async function(key, uid, decision) {
-      const p = socialPromotionsMap[key];
+    window.handlePromotionOrderDecision = async function(key, uid, decision) {
+      const p = promotionOrdersMap[key];
       if (!p) return;
       const targetUid = uid || p.uid || "";
-      const prevStatus = String(p.status || 'Accepted').toLowerCase();
-      const paidAmt = Number(p.amountPaid || 0);
+      const prevStatus = String(p.status || 'Pending').toLowerCase();
+      const paidAmt = Number(p.amount || 0);
+      const isWalletPay = String(p.paymentMethod || '').toLowerCase().includes('wallet');
 
       try {
-        await update(ref(db, `admin/socialPromotions/${key}`), {
+        await update(ref(db, `admin/promotionOrders/${key}`), {
           status: decision,
           reviewedAt: new Date().toISOString()
         });
+
         if (targetUid) {
           await update(ref(db, `user_promotions/${targetUid}/${p.id || key}`), {
             status: decision,
             reviewedAt: new Date().toISOString()
           }).catch(() => {});
         }
-        if (decision === 'Rejected' && prevStatus !== 'rejected' && targetUid && paidAmt > 0) {
+
+        if (decision === 'Rejected' && prevStatus !== 'rejected' && isWalletPay && targetUid && paidAmt > 0) {
           const uSnap = await get(ref(db, `users/${targetUid}`));
           if (uSnap.exists()) {
             const curBal = Number(uSnap.val().balance || 0);
@@ -755,84 +813,13 @@
               balance: Number((curBal + paidAmt).toFixed(2))
             });
           }
-          showToast(`Promotion reject ho gayi aur user ko Rs ${paidAmt} refund kar diye gaye.`, "success");
+          showToast(`Promotion order reject ho gaya aur user ko Rs ${paidAmt} refund mil gaya.`, "success");
         } else {
           showToast(`Promotion order ${decision}.`, "success");
         }
       } catch (err) {
         console.error(err);
-        showToast("Promotion update karne me masla aya!", "error");
-      }
-    };
-
-    function renderBrandPromotions() {
-      const container = document.getElementById('admin-brand-promotions-list');
-      container.innerHTML = "";
-      updatePromotionCountBadge();
-
-      const list = Object.entries(brandPromotionsMap || {})
-        .filter(([, b]) => b && typeof b === 'object')
-        .map(([id, b]) => ({ id: b.id || id, _key: id, ...b }))
-        .sort((a, b) => (new Date(b.timestamp || 0).getTime()) - (new Date(a.timestamp || 0).getTime()));
-
-      if (list.length === 0) {
-        container.innerHTML = `<p class="text-center py-6 text-xs text-stone-400">Abhi tak koi brand promotion request nahi aayi.</p>`;
-        return;
-      }
-
-      list.forEach(b => {
-        const st = String(b.status || 'Pending');
-        const stLower = st.toLowerCase();
-        const badgeCls = stLower === 'approved'
-          ? 'bg-emerald-100 text-emerald-800'
-          : (stLower === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
-
-        const imgSrc = extractProofImage(b);
-        const imgKey = `bpromo_${b._key}`;
-        if (imgSrc) lightboxImagesStore[imgKey] = imgSrc;
-
-        const card = document.createElement('div');
-        card.className = "rounded-2xl border border-amber-200/80 bg-stone-50/60 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs";
-        card.innerHTML = `
-          <div class="flex items-start gap-3.5">
-            ${imgSrc
-              ? `<img src="${imgSrc}" alt="Brand Proof" onclick="openImageLightbox('${escJs(imgKey)}', 'Brand Promotion Screenshot')" class="h-16 w-20 object-cover rounded-xl border border-amber-300 cursor-pointer hover:opacity-90 shrink-0" title="Click karke bara dekhein">`
-              : ''
-            }
-            <div class="space-y-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-sm text-stone-800">Brand / Business Campaign</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${esc(st)}</span>
-              </div>
-              <p class="text-[11px] text-stone-700 font-semibold">Phone: ${esc(b.phone || '-')} • Email: ${esc(b.email || '-')}</p>
-              <p class="text-[11px] text-stone-600">${esc(b.details || '-')}</p>
-              <p class="text-[10px] text-stone-400">${b.timestamp ? new Date(b.timestamp).toLocaleString() : ''}</p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="handleBrandPromoDecision('${escJs(b._key)}', 'Approved')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
-              Approve
-            </button>
-            <button type="button" onclick="handleBrandPromoDecision('${escJs(b._key)}', 'Rejected')" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
-              Reject
-            </button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    window.handleBrandPromoDecision = async function(key, decision) {
-      try {
-        await update(ref(db, `admin/brandPromotions/${key}`), {
-          status: decision,
-          reviewedAt: new Date().toISOString()
-        });
-        showToast(`Brand request ${decision}.`, "success");
-      } catch (err) {
-        console.error(err);
-        showToast("Brand request update karne me masla aya!", "error");
+        showToast("Promotion order update karne me masla aya!", "error");
       }
     };
 
@@ -864,6 +851,7 @@
       const pendingBadge = document.getElementById('vip-pending-badge');
       const prevBtn = document.getElementById('vip-prev-btn');
       const nextBtn = document.getElementById('vip-next-btn');
+      if (!box || !counterEl || !pendingBadge || !prevBtn || !nextBtn) return;
 
       const list = getSortedVipList();
       const pendingCount = list.filter(x => String(x.status || 'Pending').toLowerCase() === 'pending').length;
@@ -979,6 +967,7 @@
     function renderIslamicSubmissions() {
       const container = document.getElementById('islamic-submissions-list');
       const countEl = document.getElementById('islamic-sub-count');
+      if (!container || !countEl) return;
       container.innerHTML = "";
 
       const list = Object.entries(islamicSubsMap || {})
@@ -1095,6 +1084,7 @@
     function renderRonaldoSubmissions() {
       const container = document.getElementById('ronaldo-submissions-list');
       const countEl = document.getElementById('ronaldo-sub-count');
+      if (!container || !countEl) return;
       container.innerHTML = "";
 
       const list = Object.entries(ronaldoSubsMap || {})
@@ -1189,41 +1179,48 @@
       }
     };
 
-    // ---------------- REALTIME LISTENERS ----------------
-    onValue(ref(db, 'admin/offerTasks'), (snap) => {
-      offerTasksMap = snap.exists() ? (snap.val() || {}) : {};
-      renderOfferTasksAdmin();
-    }, (err) => console.error("Offer tasks error:", err));
+    // ---------------- REALTIME LISTENERS (ONLY ATTACH FOR VISIBLE SECTIONS) ----------------
+    const shouldListen = (secId) => !onlySectionParam || onlySectionParam === secId;
 
-    onValue(ref(db, 'admin/offerTaskSubmissions'), (snap) => {
-      offerTaskSubsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderOfferTaskSubmissions();
-    }, (err) => console.error("Offer task submissions error:", err));
+    if (shouldListen('offer-tasks-section')) {
+      onValue(ref(db, 'admin/offerTasks'), (snap) => {
+        offerTasksMap = snap.exists() ? (snap.val() || {}) : {};
+        renderOfferTasksAdmin();
+      }, (err) => console.error("Offer tasks error:", err));
 
-    onValue(ref(db, 'admin/socialPromotions'), (snap) => {
-      socialPromotionsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderSocialPromotions();
-    }, (err) => console.error("Social promotions error:", err));
+      onValue(ref(db, 'admin/offerTaskSubmissions'), (snap) => {
+        offerTaskSubsMap = snap.exists() ? (snap.val() || {}) : {};
+        renderOfferTaskSubmissions();
+      }, (err) => console.error("Offer task submissions error:", err));
+    }
 
-    onValue(ref(db, 'admin/brandPromotions'), (snap) => {
-      brandPromotionsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderBrandPromotions();
-    }, (err) => console.error("Brand promotions error:", err));
+    if (shouldListen('promotion-section')) {
+      onValue(ref(db, 'admin/promotionOrders'), (snap) => {
+        promotionOrdersMap = snap.exists() ? (snap.val() || {}) : {};
+        renderPromotionOrders();
+      }, (err) => console.error("Promotion orders error:", err));
+    }
 
-    onValue(ref(db, 'admin/vipAdProofs'), (snap) => {
-      vipProofsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderVipOneByOne();
-    }, (err) => console.error("VIP proofs error:", err));
+    if (shouldListen('vip-ads-section')) {
+      onValue(ref(db, 'admin/vipAdProofs'), (snap) => {
+        vipProofsMap = snap.exists() ? (snap.val() || {}) : {};
+        renderVipOneByOne();
+      }, (err) => console.error("VIP proofs error:", err));
+    }
 
-    onValue(ref(db, 'admin/islamicAdSubmissions'), (snap) => {
-      islamicSubsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderIslamicSubmissions();
-    }, (err) => console.error("Islamic submissions error:", err));
+    if (shouldListen('islamic-ads-section')) {
+      onValue(ref(db, 'admin/islamicAdSubmissions'), (snap) => {
+        islamicSubsMap = snap.exists() ? (snap.val() || {}) : {};
+        renderIslamicSubmissions();
+      }, (err) => console.error("Islamic submissions error:", err));
+    }
 
-    onValue(ref(db, 'admin/ronaldoChannelSubmissions'), (snap) => {
-      ronaldoSubsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderRonaldoSubmissions();
-    }, (err) => console.error("Ronaldo submissions error:", err));
+    if (shouldListen('ronaldo-channel-section')) {
+      onValue(ref(db, 'admin/ronaldoChannelSubmissions'), (snap) => {
+        ronaldoSubsMap = snap.exists() ? (snap.val() || {}) : {};
+        renderRonaldoSubmissions();
+      }, (err) => console.error("Ronaldo submissions error:", err));
+    }
   </script>
 </body>
 </html>
