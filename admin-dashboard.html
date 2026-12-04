@@ -259,20 +259,30 @@
         </div>
       </section>
 
-      <!-- 2. User Promotion Requests (Account / Link / Screenshot — Approve / Reject) -->
-      <section id="promotion-section" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
+      <!-- 2. User Promotion Requests (Social Orders & Brand Requests — Approve / Reject) -->
+      <section id="promotion-section" class="sabii-card rounded-3xl p-6 bg-white space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
           <div>
             <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-bullhorn text-emerald-700"></i> User Promotion Requests (Account &amp; Screenshot)
+              <i class="fa-solid fa-bullhorn text-emerald-700"></i> User Promotion Requests (Social &amp; Brand)
             </h2>
-            <p class="text-[11px] text-stone-500">User jo apna account/link aur screenshot bhejta hai usay dekhein aur Approve ya Reject karein.</p>
+            <p class="text-[11px] text-stone-500">User jo social promotion order ya brand request bhejta hai usay dekhein aur Approve ya Reject karein.</p>
           </div>
           <span id="promotion-sub-count" class="text-[10px] text-emerald-800 font-bold bg-emerald-100 px-2.5 py-1 rounded-full">0 Promotions</span>
         </div>
 
-        <div id="admin-promotions-list" class="space-y-3">
-          <p class="text-center py-8 text-xs text-stone-400">Loading promotion requests...</p>
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-700">Social Media Promotion Orders</h3>
+          <div id="admin-social-promotions-list" class="space-y-3">
+            <p class="text-center py-6 text-xs text-stone-400">Loading social promotion orders...</p>
+          </div>
+        </div>
+
+        <div class="border-t border-sabii-gold/20 pt-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-stone-700">Big Brand / Business Requests</h3>
+          <div id="admin-brand-promotions-list" class="space-y-3">
+            <p class="text-center py-6 text-xs text-stone-400">Loading brand promotion requests...</p>
+          </div>
         </div>
       </section>
 
@@ -376,7 +386,8 @@
 
     let offerTasksMap = {};
     let offerTaskSubsMap = {};
-    let promotionsMap = {};
+    let socialPromotionsMap = {};
+    let brandPromotionsMap = {};
     let vipProofsMap = {};
     let islamicSubsMap = {};
     let ronaldoSubsMap = {};
@@ -651,62 +662,65 @@
       }
     };
 
-    // ---------------- 2. USER PROMOTION REQUESTS (ACCOUNT & SCREENSHOT — APPROVE / REJECT) ----------------
-    function renderPromotions() {
-      const container = document.getElementById('admin-promotions-list');
-      const countEl = document.getElementById('promotion-sub-count');
-      container.innerHTML = "";
+    // ---------------- 2. USER PROMOTION REQUESTS (SOCIAL ORDERS & BRAND REQUESTS) ----------------
+    function updatePromotionCountBadge() {
+      const sCount = Object.values(socialPromotionsMap || {}).filter(x => x && typeof x === 'object').length;
+      const bCount = Object.values(brandPromotionsMap || {}).filter(x => x && typeof x === 'object').length;
+      document.getElementById('promotion-sub-count').innerText = `${sCount + bCount} Promotions`;
+    }
 
-      const list = Object.entries(promotionsMap || {})
+    function renderSocialPromotions() {
+      const container = document.getElementById('admin-social-promotions-list');
+      container.innerHTML = "";
+      updatePromotionCountBadge();
+
+      const list = Object.entries(socialPromotionsMap || {})
         .filter(([, p]) => p && typeof p === 'object')
         .map(([id, p]) => ({ id: p.id || id, _key: id, ...p }))
-        .sort((a, b) => (new Date(b.timestamp || b.createdAt || 0).getTime()) - (new Date(a.timestamp || a.createdAt || 0).getTime()));
-
-      countEl.innerText = `${list.length} Promotions`;
+        .sort((a, b) => (new Date(b.timestamp || 0).getTime()) - (new Date(a.timestamp || 0).getTime()));
 
       if (list.length === 0) {
-        container.innerHTML = `<p class="text-center py-8 text-xs text-stone-400">Abhi tak koi promotion request nahi aayi.</p>`;
+        container.innerHTML = `<p class="text-center py-6 text-xs text-stone-400">Abhi tak koi social promotion order nahi aaya.</p>`;
         return;
       }
 
       list.forEach(p => {
-        const st = String(p.status || 'Pending');
+        const st = String(p.status || 'Accepted');
         const stLower = st.toLowerCase();
-        const badgeCls = stLower === 'approved'
+        const badgeCls = (stLower === 'approved' || stLower === 'completed')
           ? 'bg-emerald-100 text-emerald-800'
           : (stLower === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
 
         const imgSrc = extractProofImage(p);
-        const imgKey = `promo_${p._key}`;
+        const imgKey = `spromo_${p._key}`;
         if (imgSrc) lightboxImagesStore[imgKey] = imgSrc;
-
-        const accountVal = p.accountLink || p.promotionLink || p.link || p.account || p.channelUrl || p.profileUrl || "-";
 
         const card = document.createElement('div');
         card.className = "rounded-2xl border border-emerald-200/80 bg-stone-50/60 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs";
         card.innerHTML = `
           <div class="flex items-start gap-3.5">
             ${imgSrc
-              ? `<img src="${imgSrc}" alt="Promotion Screenshot" onclick="openImageLightbox('${escJs(imgKey)}', '${escJs((p.userName || 'User') + ' - Promotion Screenshot')}')" class="h-20 w-24 object-cover rounded-xl border border-emerald-300 cursor-pointer hover:opacity-90 shrink-0" title="Click karke bara dekhein">`
-              : `<div class="h-20 w-24 rounded-xl border border-stone-200 bg-white flex items-center justify-center text-[10px] text-stone-400 shrink-0">No Img</div>`
+              ? `<img src="${imgSrc}" alt="Promotion Proof" onclick="openImageLightbox('${escJs(imgKey)}', '${escJs((p.platform || 'Promotion') + ' - Proof')}')" class="h-16 w-20 object-cover rounded-xl border border-emerald-300 cursor-pointer hover:opacity-90 shrink-0" title="Click karke bara dekhein">`
+              : ''
             }
             <div class="space-y-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-sm text-stone-800">${esc(p.platform || p.title || 'Account Promotion')}</span>
+                <span class="font-bold text-sm text-stone-800">${esc(p.platform || 'Social')}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${esc(p.service || '-')} x${esc(p.quantity || 1)}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${esc(st)}</span>
+                <span class="text-[10px] font-bold text-emerald-800">Paid: Rs ${esc(p.amountPaid || 0)}</span>
               </div>
-              <p class="text-[11px] text-stone-700 font-semibold">User: ${esc(p.userName || 'Member')} (${esc(p.userEmail || '-')})</p>
-              <p class="text-[11px] text-stone-800"><b>Account / Link:</b> <span class="break-all text-sky-800">${esc(accountVal)}</span></p>
-              ${p.description || p.note ? `<p class="text-[11px] text-stone-600">${esc(p.description || p.note)}</p>` : ''}
-              <p class="text-[10px] text-stone-400">${p.timestamp || p.createdAt ? new Date(p.timestamp || p.createdAt).toLocaleString() : ''}</p>
+              <p class="text-[11px] text-stone-800"><b>Account / Link:</b> <a href="${esc(p.link || '#')}" target="_blank" rel="noopener" class="text-sky-700 underline break-all">${esc(p.link || '-')}</a></p>
+              <p class="text-[11px] text-stone-500">UID: ${esc(p.uid || '-')}</p>
+              <p class="text-[10px] text-stone-400">${p.timestamp ? new Date(p.timestamp).toLocaleString() : ''}</p>
             </div>
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="handlePromotionDecision('${escJs(p._key)}', '${escJs(p.uid || '')}', 'Approved')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+            <button type="button" onclick="handleSocialPromoDecision('${escJs(p._key)}', '${escJs(p.uid || '')}', 'Approved')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
               Approve
             </button>
-            <button type="button" onclick="handlePromotionDecision('${escJs(p._key)}', '${escJs(p.uid || '')}', 'Rejected')" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
+            <button type="button" onclick="handleSocialPromoDecision('${escJs(p._key)}', '${escJs(p.uid || '')}', 'Rejected')" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
               Reject
             </button>
           </div>
@@ -715,13 +729,15 @@
       });
     }
 
-    window.handlePromotionDecision = async function(key, uid, decision) {
-      const p = promotionsMap[key];
+    window.handleSocialPromoDecision = async function(key, uid, decision) {
+      const p = socialPromotionsMap[key];
       if (!p) return;
       const targetUid = uid || p.uid || "";
+      const prevStatus = String(p.status || 'Accepted').toLowerCase();
+      const paidAmt = Number(p.amountPaid || 0);
 
       try {
-        await update(ref(db, `admin/promotions/${key}`), {
+        await update(ref(db, `admin/socialPromotions/${key}`), {
           status: decision,
           reviewedAt: new Date().toISOString()
         });
@@ -731,10 +747,92 @@
             reviewedAt: new Date().toISOString()
           }).catch(() => {});
         }
-        showToast(`Promotion ${decision} ho gayi.`, "success");
+        if (decision === 'Rejected' && prevStatus !== 'rejected' && targetUid && paidAmt > 0) {
+          const uSnap = await get(ref(db, `users/${targetUid}`));
+          if (uSnap.exists()) {
+            const curBal = Number(uSnap.val().balance || 0);
+            await update(ref(db, `users/${targetUid}`), {
+              balance: Number((curBal + paidAmt).toFixed(2))
+            });
+          }
+          showToast(`Promotion reject ho gayi aur user ko Rs ${paidAmt} refund kar diye gaye.`, "success");
+        } else {
+          showToast(`Promotion order ${decision}.`, "success");
+        }
       } catch (err) {
         console.error(err);
         showToast("Promotion update karne me masla aya!", "error");
+      }
+    };
+
+    function renderBrandPromotions() {
+      const container = document.getElementById('admin-brand-promotions-list');
+      container.innerHTML = "";
+      updatePromotionCountBadge();
+
+      const list = Object.entries(brandPromotionsMap || {})
+        .filter(([, b]) => b && typeof b === 'object')
+        .map(([id, b]) => ({ id: b.id || id, _key: id, ...b }))
+        .sort((a, b) => (new Date(b.timestamp || 0).getTime()) - (new Date(a.timestamp || 0).getTime()));
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-center py-6 text-xs text-stone-400">Abhi tak koi brand promotion request nahi aayi.</p>`;
+        return;
+      }
+
+      list.forEach(b => {
+        const st = String(b.status || 'Pending');
+        const stLower = st.toLowerCase();
+        const badgeCls = stLower === 'approved'
+          ? 'bg-emerald-100 text-emerald-800'
+          : (stLower === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
+
+        const imgSrc = extractProofImage(b);
+        const imgKey = `bpromo_${b._key}`;
+        if (imgSrc) lightboxImagesStore[imgKey] = imgSrc;
+
+        const card = document.createElement('div');
+        card.className = "rounded-2xl border border-amber-200/80 bg-stone-50/60 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs";
+        card.innerHTML = `
+          <div class="flex items-start gap-3.5">
+            ${imgSrc
+              ? `<img src="${imgSrc}" alt="Brand Proof" onclick="openImageLightbox('${escJs(imgKey)}', 'Brand Promotion Screenshot')" class="h-16 w-20 object-cover rounded-xl border border-amber-300 cursor-pointer hover:opacity-90 shrink-0" title="Click karke bara dekhein">`
+              : ''
+            }
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm text-stone-800">Brand / Business Campaign</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${esc(st)}</span>
+              </div>
+              <p class="text-[11px] text-stone-700 font-semibold">Phone: ${esc(b.phone || '-')} • Email: ${esc(b.email || '-')}</p>
+              <p class="text-[11px] text-stone-600">${esc(b.details || '-')}</p>
+              <p class="text-[10px] text-stone-400">${b.timestamp ? new Date(b.timestamp).toLocaleString() : ''}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="handleBrandPromoDecision('${escJs(b._key)}', 'Approved')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+              Approve
+            </button>
+            <button type="button" onclick="handleBrandPromoDecision('${escJs(b._key)}', 'Rejected')" class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
+              Reject
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    window.handleBrandPromoDecision = async function(key, decision) {
+      try {
+        await update(ref(db, `admin/brandPromotions/${key}`), {
+          status: decision,
+          reviewedAt: new Date().toISOString()
+        });
+        showToast(`Brand request ${decision}.`, "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Brand request update karne me masla aya!", "error");
       }
     };
 
@@ -1102,10 +1200,15 @@
       renderOfferTaskSubmissions();
     }, (err) => console.error("Offer task submissions error:", err));
 
-    onValue(ref(db, 'admin/promotions'), (snap) => {
-      promotionsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderPromotions();
-    }, (err) => console.error("Promotions error:", err));
+    onValue(ref(db, 'admin/socialPromotions'), (snap) => {
+      socialPromotionsMap = snap.exists() ? (snap.val() || {}) : {};
+      renderSocialPromotions();
+    }, (err) => console.error("Social promotions error:", err));
+
+    onValue(ref(db, 'admin/brandPromotions'), (snap) => {
+      brandPromotionsMap = snap.exists() ? (snap.val() || {}) : {};
+      renderBrandPromotions();
+    }, (err) => console.error("Brand promotions error:", err));
 
     onValue(ref(db, 'admin/vipAdProofs'), (snap) => {
       vipProofsMap = snap.exists() ? (snap.val() || {}) : {};
@@ -1123,4 +1226,4 @@
     }, (err) => console.error("Ronaldo submissions error:", err));
   </script>
 </body>
-</html>l
+</html>
