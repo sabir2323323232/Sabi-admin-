@@ -98,7 +98,7 @@
         </div>
       </div>
 
-      <!-- New Tab Section Buttons (Load Kam Karne Ke Liye) -->
+      <!-- New Tab Section Buttons -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
         <button type="button" onclick="openSectionNewTab('offer-tasks-section')" class="py-1.5 px-2.5 rounded-xl sabii-button font-bold text-[11px] shadow flex items-center gap-1" title="New Tab mein kholein">
           <i class="fa-solid fa-up-right-from-square"></i> Offer Task
@@ -125,7 +125,7 @@
   <!-- Main Container -->
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row gap-6">
 
-    <!-- Sidebar Navigation: Direct HTML Links + New Tab Section Buttons -->
+    <!-- Sidebar Navigation -->
     <aside class="w-full md:w-72 shrink-0 space-y-2">
       <div class="sabii-card rounded-2xl p-3 space-y-1 bg-white">
         <p class="text-[10px] font-bold text-stone-400 uppercase tracking-wider px-3 pb-2">Admin Pages &amp; Links</p>
@@ -417,7 +417,7 @@
     let offerTasksMap = {};
     let offerTaskSubsMap = {};
     let promotionOrdersMap = {};
-    let vipProofsMap = {};
+    let vipSubsMap = {};
     let islamicSubsMap = {};
     let ronaldoSubsMap = {};
     let currentOfferTaskFilter = "all";
@@ -511,7 +511,7 @@
     }
 
     function extractProofImage(obj) {
-      return obj?.screenshot || obj?.screenshotUrl || obj?.image || obj?.proofUrl || "";
+      return obj?.screenshotUrl || obj?.screenshot || obj?.image || obj?.proofUrl || "";
     }
 
     // ---------------- 1. OFFER TASKS & USER OFFER TASK SUBMISSIONS ----------------
@@ -823,9 +823,9 @@
       }
     };
 
-    // ---------------- 3. VIP ADS (1 BY 1 REVIEW & APPROVE) ----------------
+    // ---------------- 3. VIP ADS (1 BY 1 REVIEW & APPROVE — admin/vipAdSubmissions) ----------------
     function getSortedVipList() {
-      const raw = Object.entries(vipProofsMap || {})
+      const raw = Object.entries(vipSubsMap || {})
         .filter(([, v]) => v && typeof v === 'object')
         .map(([id, v]) => ({ id: v.id || id, _key: id, ...v }));
 
@@ -880,7 +880,7 @@
         : (stLower === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
 
       const imgSrc = extractProofImage(item);
-      const rewardAmt = Number(item.rewardAmount ?? item.reward ?? item.amount ?? 0);
+      const rewardAmt = Number(item.rewardAmount ?? item.reward ?? item.amount ?? 1);
       const imgKey = `vip_${item._key}`;
       if (imgSrc) lightboxImagesStore[imgKey] = imgSrc;
 
@@ -888,7 +888,7 @@
         <div class="flex flex-col lg:flex-row gap-5 items-start justify-between text-xs">
           <div class="w-full lg:w-72 shrink-0 space-y-2">
             ${imgSrc
-              ? `<img src="${imgSrc}" alt="VIP Ad Screenshot" onclick="openImageLightbox('${escJs(imgKey)}', '${escJs((item.userName || 'User') + ' - VIP Ad Screenshot')}')" class="w-full max-h-64 object-contain rounded-xl border border-amber-300 bg-stone-950 cursor-pointer hover:opacity-95" title="Click karke bara dekhein">`
+              ? `<img src="${imgSrc}" alt="VIP Ad Screenshot" onclick="openImageLightbox('${escJs(imgKey)}', '${escJs((item.userName || 'User') + ' - VIP Ad #' + (item.adNumber || ''))}')" class="w-full max-h-64 object-contain rounded-xl border border-amber-300 bg-stone-950 cursor-pointer hover:opacity-95" title="Click karke bara dekhein">`
               : `<div class="h-44 rounded-xl border border-dashed border-stone-300 bg-white flex items-center justify-center text-stone-400">No Screenshot</div>`
             }
             ${imgSrc ? `<p class="text-[10px] text-stone-500 text-center">Screenshot par click karke bara dekhein</p>` : ''}
@@ -896,19 +896,19 @@
 
           <div class="flex-grow space-y-2 w-full">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-bold text-sm text-stone-800">VIP Ad Proof #${vipQueueIndex + 1}</span>
+              <span class="font-bold text-sm text-stone-800">VIP Ad #${esc(item.adNumber || (vipQueueIndex + 1))}</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${esc(st)}</span>
-              ${rewardAmt > 0 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">Reward: ${money(rewardAmt)}</span>` : ''}
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">Reward: ${money(rewardAmt)}</span>
             </div>
 
             <p class="text-[11px] text-stone-700"><b>User:</b> ${esc(item.userName || item.name || 'Member')} (${esc(item.userEmail || item.email || '-')})</p>
             <p class="text-[11px] text-stone-600"><b>UID:</b> ${esc(item.uid || '-')}</p>
-            ${item.adTitle || item.title || item.adId ? `<p class="text-[11px] text-stone-600"><b>Ad:</b> ${esc(item.adTitle || item.title || item.adId)}</p>` : ''}
+            ${item.adUrl ? `<p class="text-[11px] text-stone-600 break-all"><b>Ad Link:</b> ${esc(item.adUrl)}</p>` : ''}
             <p class="text-[10px] text-stone-400">${item.timestamp || item.createdAt ? new Date(item.timestamp || item.createdAt).toLocaleString() : ''}</p>
 
             <div class="pt-3 flex items-center gap-2 flex-wrap">
               <label class="text-[11px] font-bold text-stone-700">Reward (Rs):</label>
-              <input type="number" step="0.01" min="0" id="vip-reward-input" value="${rewardAmt > 0 ? rewardAmt : ''}" placeholder="e.g. 5" class="w-28 px-2.5 py-1.5 rounded-xl border border-sabii-gold/40 bg-white text-xs font-bold">
+              <input type="number" step="0.01" min="0" id="vip-reward-input" value="${rewardAmt}" placeholder="1.00" class="w-28 px-2.5 py-1.5 rounded-xl border border-sabii-gold/40 bg-white text-xs font-bold">
               <button type="button" onclick="handleVipProofDecision('${escJs(item._key)}', '${escJs(item.uid || '')}', 'Approved')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5">
                 <i class="fa-solid fa-check"></i> Approve &amp; Add Balance
               </button>
@@ -922,15 +922,15 @@
     }
 
     window.handleVipProofDecision = async function(key, uid, decision) {
-      const item = vipProofsMap[key];
+      const item = vipSubsMap[key];
       if (!item) return;
       const targetUid = uid || item.uid || "";
       const prevStatus = String(item.status || 'Pending');
-      const inputVal = Number(document.getElementById('vip-reward-input')?.value || 0);
-      const rewardAmt = inputVal > 0 ? inputVal : Number(item.rewardAmount ?? item.reward ?? item.amount ?? 0);
+      const inputVal = Number(document.getElementById('vip-reward-input')?.value ?? 1);
+      const rewardAmt = inputVal >= 0 ? inputVal : Number(item.rewardAmount ?? 1);
 
       try {
-        await update(ref(db, `admin/vipAdProofs/${key}`), {
+        await update(ref(db, `admin/vipAdSubmissions/${key}`), {
           status: decision,
           rewardAmount: rewardAmt,
           reviewedAt: new Date().toISOString()
@@ -938,7 +938,7 @@
 
         if (targetUid) {
           const userProofId = item.id || key;
-          await update(ref(db, `user_vip_ad_proofs/${targetUid}/${userProofId}`), {
+          await update(ref(db, `user_vip_submissions/${targetUid}/${userProofId}`), {
             status: decision,
             rewardAmount: rewardAmt,
             reviewedAt: new Date().toISOString()
@@ -946,7 +946,7 @@
         }
 
         if (decision === 'Approved' && prevStatus.toLowerCase() !== 'approved' && targetUid && rewardAmt > 0) {
-          await addBalanceToUser(targetUid, rewardAmt, "VIP Ad Approved");
+          await addBalanceToUser(targetUid, rewardAmt, `VIP Ad #${item.adNumber || ''} Approved`);
           showToast(`VIP Ad approve ho gaya aur user ko ${money(rewardAmt)} mil gaye!`, "success");
         } else if (decision === 'Approved') {
           showToast("VIP Ad approve ho gaya!", "success");
@@ -1202,8 +1202,8 @@
     }
 
     if (shouldListen('vip-ads-section')) {
-      onValue(ref(db, 'admin/vipAdProofs'), (snap) => {
-        vipProofsMap = snap.exists() ? (snap.val() || {}) : {};
+      onValue(ref(db, 'admin/vipAdSubmissions'), (snap) => {
+        vipSubsMap = snap.exists() ? (snap.val() || {}) : {};
         renderVipOneByOne();
       }, (err) => console.error("VIP proofs error:", err));
     }
