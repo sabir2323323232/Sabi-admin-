@@ -1,19 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sabii - Master Admin Dashboard</title>
-
-  <!-- Tailwind CSS -->
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sabii - Master Admin Panel</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script>
     tailwind.config = {
       theme: {
@@ -23,1207 +15,1190 @@
               gold: '#C5A059',
               lightgold: '#E5D3B3',
               darkgold: '#A37F38',
-              accent: '#D4AF37',
-              bg: '#FAF9F6',
+              accent: '#D4AF37'
             }
-          },
-          fontFamily: {
-            brand: ['Cormorant Garamond', 'serif'],
-            sans: ['Montserrat', 'sans-serif'],
           }
         }
       }
     }
   </script>
-
   <style>
-    body {
-      background-color: #FAF9F6;
-      font-family: 'Montserrat', sans-serif;
-      min-height: 100vh;
-    }
-    .sabii-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(197, 160, 89, 0.25);
-      box-shadow: 0 10px 30px rgba(197, 160, 89, 0.06);
-    }
-    .sabii-gold-text {
-      background: linear-gradient(135deg, #A37F38 0%, #C5A059 50%, #D4AF37 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .sabii-button {
-      background: linear-gradient(135deg, #C5A059 0%, #D4AF37 50%, #A37F38 100%);
-      color: #FFFFFF;
-      transition: all 0.3s ease;
-    }
-    .sabii-button:hover {
-      box-shadow: 0 4px 15px rgba(197, 160, 89, 0.35);
-    }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: #FAF9F6; }
-    ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 10px; }
+    .hidden{display:none!important}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#faf7f1;color:#292524;overflow-x:hidden}
+    .gold{color:#a37f38}
+    .card{background:#fff;border:1px solid #e8d9bb;border-radius:18px;box-shadow:0 5px 18px #a37f3810}
+    .btn{background:linear-gradient(120deg,#c5a059,#a37f38);color:#fff;transition:opacity .2s,transform .15s}
+    .btn:hover:not(:disabled){opacity:.95;transform:translateY(-1px)}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .muted{color:#78716c}
+    .inp{width:100%;padding:9px 12px;border-radius:11px;border:1px solid #e5d3b3;background:#fff;font-size:12px;color:#292524}
+    .inp:focus{outline:none;border-color:#a37f38;box-shadow:0 0 0 3px #c5a05922}
+    .tab-btn{padding:8px 12px;border-radius:12px;font-size:11px;font-weight:bold;border:1px solid #e8d9bb;background:#fff;color:#57534e;white-space:nowrap;cursor:pointer;transition:all .15s}
+    .tab-btn.active{background:linear-gradient(120deg,#c5a059,#a37f38);color:#fff;border-color:#a37f38;box-shadow:0 3px 10px #a37f3825}
+    .mod-link{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:11px;font-size:11px;font-weight:bold;border:1px solid #e8d9bb;background:#fffdf9;color:#44403c;white-space:nowrap;transition:all .15s}
+    .mod-link:hover{border-color:#a37f38;background:#fff7e0;color:#78350f}
   </style>
 </head>
-<body class="flex flex-col min-h-screen text-stone-800">
+<body class="min-h-screen pb-12">
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-20 right-4 z-[95] bg-stone-900 text-amber-100 border border-amber-500/50 px-4 py-3 rounded-xl text-xs font-semibold max-w-sm shadow-xl"></div>
 
-  <!-- Full Image Lightbox Modal -->
-  <div id="image-lightbox" onclick="closeImageLightbox()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs hidden flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl p-3 max-w-2xl w-full space-y-2.5 shadow-2xl">
+  <!-- Image Preview Modal -->
+  <div id="imgModal" class="hidden fixed inset-0 z-[90] bg-black/75 flex items-center justify-center p-4" onclick="closeImgModal()">
+    <div class="bg-white rounded-2xl p-3.5 max-w-xl w-full space-y-2.5 shadow-2xl" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between border-b border-stone-100 pb-2">
-        <span id="lightbox-caption" class="text-xs font-bold text-stone-700">Screenshot Preview</span>
-        <button type="button" onclick="closeImageLightbox()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center justify-center text-xs">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <span id="imgModalTitle" class="text-xs font-bold text-stone-800">Proof Screenshot</span>
+        <button type="button" onclick="closeImgModal()" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">Close</button>
       </div>
-      <div class="max-h-[75vh] overflow-auto flex items-center justify-center bg-stone-950 rounded-xl p-2">
-        <img id="lightbox-img" src="" alt="Full Screenshot" class="max-w-full max-h-[70vh] object-contain rounded-lg">
+      <img id="imgModalSrc" src="" alt="Proof" class="w-full max-h-[75vh] object-contain rounded-xl bg-stone-100">
+    </div>
+  </div>
+
+  <!-- Edit Balance Modal -->
+  <div id="editBalModal" class="hidden fixed inset-0 z-[90] bg-black/60 flex items-center justify-center p-4" onclick="closeEditBalModal()">
+    <div class="bg-white rounded-2xl p-5 max-w-sm w-full space-y-3.5 border border-amber-200 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+        <h3 class="text-sm font-bold text-stone-800">Edit User Balance</h3>
+        <button type="button" onclick="closeEditBalModal()" class="text-stone-500 hover:text-stone-800 text-xs font-bold">X</button>
+      </div>
+      <p id="editBalUserInfo" class="text-xs muted"></p>
+      <input type="hidden" id="editBalUid">
+      <div>
+        <label class="block text-[11px] font-bold text-stone-700 mb-1">Exact New Balance (Rs)</label>
+        <input type="number" step="0.01" id="editBalExactInput" class="inp font-bold">
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" onclick="closeEditBalModal()" class="flex-1 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold">Cancel</button>
+        <button type="button" id="saveExactBalBtn" class="flex-1 py-2 rounded-xl btn text-xs font-bold">Save Balance</button>
       </div>
     </div>
   </div>
 
-  <!-- Top Header -->
-  <header class="bg-stone-900 border-b-2 border-sabii-gold text-white sticky top-0 z-40 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-sabii-gold/20 border border-sabii-gold flex items-center justify-center text-sabii-lightgold font-brand font-bold text-xl">
-          S
-        </div>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-amber-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <a href="dashboard.html" target="_blank" rel="noopener" class="flex items-center gap-2">
+        <span class="w-10 h-10 rounded-xl btn flex items-center justify-center text-lg font-bold">S</span>
         <div>
-          <h1 class="font-brand text-xl font-bold text-sabii-lightgold leading-none">Sabii Master Admin</h1>
-          <span class="text-[9px] text-stone-400 uppercase tracking-widest">Control Center</span>
+          <b class="text-lg gold leading-none block">Sabii Admin</b>
+          <small class="text-[9px] muted uppercase tracking-wider">Master Control Center</small>
         </div>
-      </div>
+      </a>
 
-      <!-- New Tab Section Buttons -->
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
-        <button type="button" onclick="openSectionNewTab('offer-tasks-section')" class="py-1.5 px-2.5 rounded-xl sabii-button font-bold text-[11px] shadow flex items-center gap-1" title="New Tab mein kholein">
-          <i class="fa-solid fa-up-right-from-square"></i> Offer Task
-        </button>
-        <button type="button" onclick="openSectionNewTab('promotion-section')" class="py-1.5 px-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] shadow flex items-center gap-1" title="New Tab mein kholein">
-          <i class="fa-solid fa-up-right-from-square"></i> Promotion
-        </button>
-        <button type="button" onclick="openSectionNewTab('vip-ads-section')" class="hidden sm:flex py-1.5 px-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-[11px] shadow items-center gap-1" title="New Tab mein kholein">
-          <i class="fa-solid fa-up-right-from-square"></i> VIP Ads
-        </button>
-        <button type="button" onclick="openSectionNewTab('firebase-cleaner-section')" class="hidden md:flex py-1.5 px-2.5 rounded-xl bg-stone-700 hover:bg-stone-600 text-white font-bold text-[11px] shadow items-center gap-1" title="Firebase Cleaner">
-          <i class="fa-solid fa-broom"></i> Cleaner
-        </button>
-        <a href="admin-login.html" class="py-1.5 px-3 rounded-xl bg-red-600/20 border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white transition text-xs font-bold flex items-center gap-1.5">
-          <i class="fa-solid fa-arrow-left"></i> Exit
+      <div class="flex items-center gap-2">
+        <span id="adminBadge" class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold"></span>
+        <a href="dashboard.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Dashboard (New Tab)
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row gap-6">
-
-    <!-- Sidebar Navigation -->
-    <aside class="w-full md:w-72 shrink-0 space-y-2">
-      <div class="sabii-card rounded-2xl p-3 space-y-1 bg-white">
-        <p class="text-[10px] font-bold text-stone-400 uppercase tracking-wider px-3 pb-2">Admin Pages &amp; Sections</p>
-
-        <a href="users.html" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-semibold text-stone-700 hover:bg-sabii-gold/10 hover:text-sabii-darkgold transition">
-          <i class="fa-solid fa-users w-5 text-sabii-darkgold"></i> Users
-        </a>
-        <a href="withdraw.html" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-semibold text-stone-700 hover:bg-sabii-gold/10 hover:text-sabii-darkgold transition">
-          <i class="fa-solid fa-wallet w-5 text-sabii-darkgold"></i> Withdraw
-        </a>
-        <a href="vip-click-ads-proof.html" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-semibold text-stone-700 hover:bg-sabii-gold/10 hover:text-sabii-darkgold transition">
-          <i class="fa-solid fa-crown w-5 text-sabii-darkgold"></i> VIP Click Ads Proof
-        </a>
-        <a href="simple-task-proof.html" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-semibold text-stone-700 hover:bg-sabii-gold/10 hover:text-sabii-darkgold transition">
-          <i class="fa-solid fa-list-check w-5 text-sabii-darkgold"></i> Simple Task Proof
-        </a>
-        <a href="promotion.html" target="_blank" rel="noopener" class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-xs font-semibold text-stone-700 hover:bg-sabii-gold/10 hover:text-sabii-darkgold transition">
-          <i class="fa-solid fa-bullhorn w-5 text-sabii-darkgold"></i> Promotion Page (New Tab)
-        </a>
-
-        <a href="#firebase-cleaner-section" class="flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 transition">
-          <span class="flex items-center gap-3"><i class="fa-solid fa-broom w-5"></i> Firebase DB Cleaner</span>
-          <span class="text-[10px] bg-red-200/70 px-1.5 py-0.5 rounded">Safe</span>
-        </a>
-        <button type="button" onclick="openSectionNewTab('offer-tasks-section')" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
-          <span class="flex items-center gap-3"><i class="fa-solid fa-list-check w-5"></i> Offer Tasks &amp; Proofs</span>
-          <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
-        </button>
-        <button type="button" onclick="openSectionNewTab('promotion-section')" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition">
-          <span class="flex items-center gap-3"><i class="fa-solid fa-bullhorn w-5"></i> User Promotions</span>
-          <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
-        </button>
-        <button type="button" onclick="openSectionNewTab('vip-ads-section')" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
-          <span class="flex items-center gap-3"><i class="fa-solid fa-crown w-5"></i> VIP Ads Proofs (1 by 1)</span>
-          <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
-        </button>
-        <button type="button" onclick="openSectionNewTab('islamic-ads-section')" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition">
-          <span class="flex items-center gap-3"><i class="fa-solid fa-moon w-5"></i> Islamic Ads Proofs</span>
-          <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
-        </button>
-        <button type="button" onclick="openSectionNewTab('ronaldo-channel-section')" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl text-xs font-bold text-sabii-darkgold bg-sabii-gold/10 hover:bg-sabii-gold/20 transition">
-          <span class="flex items-center gap-3"><i class="fa-brands fa-youtube w-5"></i> Ronaldo Channel</span>
-          <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
-        </button>
+  <!-- Access Guard / Login Prompt -->
+  <div id="accessGuard" class="max-w-lg mx-auto mt-10 px-4">
+    <div class="card p-6 text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto text-xl">
+        <i class="fa-solid fa-shield-halved"></i>
       </div>
-    </aside>
-
-    <!-- Main Content Area -->
-    <div id="sections-container" class="flex-grow space-y-6">
-
-      <!-- 0. Firebase Selective Cleaner (Approved & Rejected Only — Pending Protected) -->
-      <section id="firebase-cleaner-section" data-section-title="Firebase DB Cleaner" class="sabii-card rounded-3xl p-6 bg-white space-y-4 border-2 border-amber-300/70">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
-          <div>
-            <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-broom text-red-600"></i> Firebase Database Cleaner (Approved &amp; Rejected Only)
-            </h2>
-            <p class="text-[11px] text-stone-500">Jo category ya screenshots aap select karein, uske sirf <strong>Approved</strong> aur <strong>Rejected</strong> records seedha Firebase se delete honge. <strong>Pending</strong> records safe rahenge.</p>
-          </div>
-          <span class="text-[10px] text-emerald-800 font-bold bg-emerald-100 px-2.5 py-1 rounded-full">
-            <i class="fa-solid fa-shield-halved mr-1"></i> Pending Protected
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div>
-            <label class="block font-bold text-stone-700 mb-1">Data / Screenshot Category</label>
-            <select id="cleaner-preset" onchange="onCleanerPresetChange()" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white font-semibold">
-              <option value="admin/vipAdsProofs">VIP Ads Proof Screenshots (admin/vipAdsProofs)</option>
-              <option value="admin/islamicAdsProofs">Islamic Ads Proof Screenshots (admin/islamicAdsProofs)</option>
-              <option value="admin/offerTaskSubmissions">Offer Task Screenshots (admin/offerTaskSubmissions)</option>
-              <option value="admin/taskProofs">Task Screenshots / Proofs (admin/taskProofs)</option>
-              <option value="admin/promotionOrders">Promotion Orders (admin/promotionOrders)</option>
-              <option value="admin/ronaldoSubmissions">Ronaldo Channel Submissions (admin/ronaldoSubmissions)</option>
-              <option value="custom">Custom Firebase Path...</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block font-bold text-stone-700 mb-1">Firebase Node Path</label>
-            <input type="text" id="cleaner-path" value="admin/vipAdsProofs" placeholder="e.g. admin/vipAdsProofs" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white font-mono">
-          </div>
-
-          <div>
-            <label class="block font-bold text-stone-700 mb-1">Age Filter (Purana Data)</label>
-            <select id="cleaner-age" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white font-semibold">
-              <option value="0" selected>Sab Approved / Rejected (All)</option>
-              <option value="1">1 Din se purana</option>
-              <option value="3">3 Din se purana</option>
-              <option value="7">7 Din se purana</option>
-              <option value="15">15 Din se purana</option>
-              <option value="30">30 Din se purana</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-stone-700">
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" id="cleaner-chk-approved" checked class="w-4 h-4 accent-emerald-600">
-            <span>Delete Approved</span>
-          </label>
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" id="cleaner-chk-rejected" checked class="w-4 h-4 accent-red-600">
-            <span>Delete Rejected</span>
-          </label>
-          <span class="text-[11px] text-stone-400">Note: Pending records automatically skip honge.</span>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-3">
-          <button type="button" onclick="scanFirebaseCleaner()" id="cleaner-scan-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition">
-            <i class="fa-solid fa-magnifying-glass"></i> Scan Matched Records
-          </button>
-          <button type="button" onclick="executeFirebaseCleaner()" id="cleaner-delete-btn" disabled class="flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition">
-            <i class="fa-solid fa-trash-can"></i> Delete From Firebase Now
-          </button>
-        </div>
-
-        <div id="cleaner-report-box" class="hidden rounded-2xl border border-stone-200 bg-stone-50 p-4 space-y-2.5">
-          <div class="grid grid-cols-3 gap-2 text-center text-xs">
-            <div class="p-2.5 rounded-xl bg-white border border-stone-200">
-              <span class="text-[10px] text-stone-400 font-bold block">TOTAL SCANNED</span>
-              <span id="cleaner-stat-total" class="text-base font-extrabold text-stone-800">0</span>
-            </div>
-            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-              <span class="text-[10px] text-emerald-700 font-bold block">PENDING / SAFE</span>
-              <span id="cleaner-stat-safe" class="text-base font-extrabold text-emerald-700">0</span>
-            </div>
-            <div class="p-2.5 rounded-xl bg-red-50 border border-red-200">
-              <span class="text-[10px] text-red-700 font-bold block">TO DELETE</span>
-              <span id="cleaner-stat-del" class="text-base font-extrabold text-red-700">0</span>
-            </div>
-          </div>
-          <pre id="cleaner-log" class="text-[11px] font-mono text-stone-600 whitespace-pre-wrap max-h-36 overflow-y-auto bg-white p-2.5 rounded-xl border border-stone-200"></pre>
-        </div>
-      </section>
-
-      <!-- 1. Offer Tasks Publisher & User Submitted Offer Tasks -->
-      <section id="offer-tasks-section" data-section-title="Offer Tasks & Proofs" class="sabii-card rounded-3xl p-6 bg-white space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
-          <div>
-            <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-list-check text-sabii-gold"></i> Create Offer Tasks (Free / Gold / VIP / Pro)
-            </h2>
-            <p class="text-[11px] text-stone-500">Har offer ke liye alag task dein aur user ke submitted tasks approve/reject/delete karein.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="openSectionNewTab('offer-tasks-section')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold flex items-center gap-1">
-              <i class="fa-solid fa-up-right-from-square"></i> New Tab
-            </button>
-            <span id="offer-task-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Tasks</span>
-          </div>
-        </div>
-
-        <form id="offer-task-form" onsubmit="saveOfferTask(event)" class="rounded-2xl border border-sabii-gold/20 bg-stone-50 p-4 space-y-3 text-xs">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block font-bold text-stone-700 mb-1">Offer Select Karein</label>
-              <select id="ot-offer-key" required class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white font-bold">
-                <option value="free">Free Offer (Rs 50 Weekly)</option>
-                <option value="gold">Gold Offer (Rs 200 Weekly)</option>
-                <option value="vip">VIP Offer (Rs 450 - 2 Weeks)</option>
-                <option value="pro">Pro Offer (Rs 750 - 2 Weeks)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-bold text-stone-700 mb-1">Task Type / Category</label>
-              <select id="ot-category" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white">
-                <option value="Custom Task">Custom Task</option>
-                <option value="Gmail Creation">Gmail Creation</option>
-                <option value="Watch Ads">Watch Ads</option>
-                <option value="Channel / Subscribers">Channel / Subscribers</option>
-                <option value="Social / Link Task">Social / Link Task</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-bold text-stone-700 mb-1">Task Title</label>
-              <input type="text" id="ot-title" required placeholder="e.g. Jumma / Offer Task title" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white">
-            </div>
-          </div>
-
-          <div>
-            <label class="block font-bold text-stone-700 mb-1">Task Link (optional)</label>
-            <input type="url" id="ot-link" placeholder="https://example.com (optional)" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white">
-          </div>
-
-          <div>
-            <label class="block font-bold text-stone-700 mb-1">Complete Instructions</label>
-            <textarea id="ot-desc" rows="3" required placeholder="Yahan poori detail likhein..." class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 bg-white"></textarea>
-          </div>
-
-          <button type="submit" id="ot-save-btn" class="py-2.5 px-5 rounded-xl sabii-button font-bold text-xs uppercase tracking-wider">
-            Publish Offer Task to Dashboard
-          </button>
-        </form>
-
-        <div class="flex items-center gap-1.5 flex-wrap text-xs">
-          <button type="button" data-ot-filter="all" onclick="setOfferTaskFilter('all')" class="ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-sabii-gold text-white">All Offers</button>
-          <button type="button" data-ot-filter="free" onclick="setOfferTaskFilter('free')" class="ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-stone-100 text-stone-700">Free</button>
-          <button type="button" data-ot-filter="gold" onclick="setOfferTaskFilter('gold')" class="ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-stone-100 text-stone-700">Gold</button>
-          <button type="button" data-ot-filter="vip" onclick="setOfferTaskFilter('vip')" class="ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-stone-100 text-stone-700">VIP</button>
-          <button type="button" data-ot-filter="pro" onclick="setOfferTaskFilter('pro')" class="ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-stone-100 text-stone-700">Pro</button>
-        </div>
-
-        <div id="admin-offer-tasks-list" class="space-y-2.5">
-          <p class="text-center py-6 text-xs text-stone-400">Loading offer tasks...</p>
-        </div>
-
-        <div class="border-t border-sabii-gold/20 pt-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-stone-800 flex items-center gap-2">
-                <i class="fa-solid fa-clipboard-check text-sabii-gold"></i> User Submitted Offer Tasks
-              </h3>
-              <p class="text-[11px] text-stone-500">Approve karne par task ka daily reward user ke wallet mein add hoga.</p>
-            </div>
-            <span id="offer-sub-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full">0 Submissions</span>
-          </div>
-
-          <div id="admin-offer-submissions-list" class="space-y-3">
-            <p class="text-center py-6 text-xs text-stone-400">Loading user task submissions...</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. User Promotion Orders (admin/promotionOrders — Approve / Reject / Delete) -->
-      <section id="promotion-section" data-section-title="User Promotion Orders" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
-          <div>
-            <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-bullhorn text-emerald-700"></i> User Promotion Orders (Social &amp; Website)
-            </h2>
-            <p class="text-[11px] text-stone-500">Promotion page se aaye orders dekhein, EasyPaisa screenshot check karein, aur Approve, Reject, ya Delete karein.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="openSectionNewTab('promotion-section')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold flex items-center gap-1">
-              <i class="fa-solid fa-up-right-from-square"></i> New Tab
-            </button>
-            <span id="promotion-sub-count" class="text-[10px] text-emerald-800 font-bold bg-emerald-100 px-2.5 py-1 rounded-full">0 Orders</span>
-          </div>
-        </div>
-
-        <div id="admin-promotion-orders-list" class="space-y-3">
-          <p class="text-center py-8 text-xs text-stone-400">Loading promotion orders...</p>
-        </div>
-      </section>
-
-      <!-- 3. VIP Ads Screenshots (1 by 1 Review, Approve, Reject & Delete) -->
-      <section id="vip-ads-section" data-section-title="VIP Ads Proofs" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
-          <div>
-            <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-crown text-sabii-gold"></i> VIP Ads Screenshot Proofs (1 by 1)
-            </h2>
-            <p class="text-[11px] text-stone-500">User VIP ad dekh kar screenshot bhejta hai. 1 by 1 check karein, Approve / Reject karein, ya Delete se Firebase se hata dein.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="openSectionNewTab('vip-ads-section')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold flex items-center gap-1">
-              <i class="fa-solid fa-up-right-from-square"></i> New Tab
-            </button>
-            <span id="vip-queue-counter" class="text-[10px] text-stone-700 font-bold bg-stone-100 px-2.5 py-1 rounded-full">0 / 0</span>
-            <span id="vip-pending-badge" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Pending</span>
-          </div>
-        </div>
-
-        <div id="vip-one-by-one-box" class="rounded-2xl border border-amber-200/80 bg-stone-50/60 p-4">
-          <p class="text-center py-8 text-xs text-stone-400">Loading VIP ad screenshots...</p>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button type="button" id="vip-prev-btn" onclick="stepVipProof(-1)" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold disabled:opacity-40">
-            <i class="fa-solid fa-chevron-left mr-1"></i> Previous
-          </button>
-          <span class="text-[11px] text-stone-500">1 by 1 Queue</span>
-          <button type="button" id="vip-next-btn" onclick="stepVipProof(1)" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold disabled:opacity-40">
-            Next <i class="fa-solid fa-chevron-right ml-1"></i>
-          </button>
-        </div>
-      </section>
-
-      <!-- 4. Islamic Ads Screenshots (Approve / Reject / Delete) -->
-      <section id="islamic-ads-section" data-section-title="Islamic Ads Proofs" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
-          <div>
-            <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-solid fa-moon text-emerald-700"></i> Islamic Ads Screenshot Proofs
-            </h2>
-            <p class="text-[11px] text-stone-500">User Islamic ad dekh kar screenshot bhejta hai. Dekhein, Approve karein (balance add hoga), Reject karein, ya Delete karein.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="openSectionNewTab('islamic-ads-section')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold flex items-center gap-1">
-              <i class="fa-solid fa-up-right-from-square"></i> New Tab
-            </button>
-            <span id="islamic-sub-count" class="text-[10px] text-emerald-800 font-bold bg-emerald-100 px-2.5 py-1 rounded-full">0 Submissions</span>
-          </div>
-        </div>
-
-        <div id="islamic-submissions-list" class="space-y-3">
-          <p class="text-center py-8 text-xs text-stone-400">Loading Islamic ad screenshots...</p>
-        </div>
-      </section>
-
-      <!-- 5. Ronaldo Channel Submissions (Email & Password — Approve / Reject / Delete) -->
-      <section id="ronaldo-channel-section" data-section-title="Ronaldo Channel Submissions" class="sabii-card rounded-3xl p-6 bg-white space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sabii-gold/20 pb-3">
-          <div>
-            <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-              <i class="fa-brands fa-youtube text-red-600"></i> Ronaldo Channel Submissions (Email &amp; Password)
-            </h2>
-            <p class="text-[11px] text-stone-500">User ne jo Ronaldo channel ka email aur password bheja hai usay check karein aur Approve, Reject, ya Delete karein.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="openSectionNewTab('ronaldo-channel-section')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[10px] font-bold flex items-center gap-1">
-              <i class="fa-solid fa-up-right-from-square"></i> New Tab
-            </button>
-            <span id="ronaldo-sub-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">0 Submissions</span>
-          </div>
-        </div>
-
-        <div id="ronaldo-submissions-list" class="space-y-3">
-          <p class="text-center py-8 text-xs text-stone-400">Loading Ronaldo channel submissions...</p>
-        </div>
-      </section>
-
+      <h1 class="text-base font-bold text-stone-800">Admin Access Verification</h1>
+      <p id="guardMsg" class="text-xs muted">Checking your Firebase authentication and admin access...</p>
+      <div id="adminKeyBox" class="hidden space-y-2.5 text-left pt-2 border-t border-amber-100">
+        <label class="block text-[11px] font-bold text-stone-700">Admin Passkey</label>
+        <input type="password" id="adminPasskeyInput" placeholder="Enter admin passkey" class="inp">
+        <button type="button" id="unlockAdminBtn" class="w-full py-2.5 rounded-xl btn text-xs font-bold">Unlock Admin Panel</button>
+      </div>
+      <a id="goLoginLink" href="index.html" target="_blank" rel="noopener" class="hidden inline-block px-4 py-2 rounded-xl btn text-xs font-bold">Open Login (New Tab)</a>
     </div>
+  </div>
+
+  <!-- Main Admin Workspace -->
+  <main id="adminMain" class="hidden max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- All Site Pages Quick Launch Bar (Sab New Tab Mein Open Honge) -->
+    <section class="card p-3 space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-stone-600">
+          <i class="fa-solid fa-up-right-from-square gold mr-1"></i> All Earning & Portal Pages (Har Button New Tab Mein Open Hoga — Hang Nahi Hoga)
+        </span>
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <a href="dashboard.html" target="_blank" rel="noopener" class="mod-link"><i class="fa-solid fa-house text-amber-700"></i>Dashboard</a>
+        <a href="task.html" target="_blank" rel="noopener" class="mod-link"><i class="fa-solid fa-list-check text-rose-700"></i>Tasks</a>
+        <a href="review.html" target="_blank" rel="noopener" class="mod-link"><i class="fa-solid fa-star text-amber-600"></i>Review Work</a>
+        <a href="click-ads.html" target="_blank" rel="noopener" class="mod-link"><i class="fa-solid fa-mouse-pointer text-sky-700"></i>Click Ads</a>
+        <a href="simple-ads.html" target="_blank" rel="noopener" class="mod-link"><i class="fa-solid fa-ad text-stone-700"></i>Simple Ads</a>
+        <a href="vip-ads.html" target="_blank" rel="noopener" class="mod-link"><i class="fa-solid fa-crown text-purple-700"></i>VIP Ads</a>
+        <a href="islamic-ads.html" target="_blank" rel="noopener" class="mod-link"><i class="fa-solid fa-moon text-emerald-700"></i>Islamic Ads</a>
+        <a href="promotion.html" target="_blank" rel="noopener" class="mod-link"><i class="fa-solid fa-bullhorn text-orange-700"></i>Promotion</a>
+        <a href="gmail-selling.html" target="_blank" rel="noopener" class="mod-link"><i class="fa-solid fa-envelope text-indigo-700"></i>Gmail Selling</a>
+        <a href="payment.html" target="_blank" rel="noopener" class="mod-link"><i class="fa-solid fa-credit-card text-emerald-700"></i>Withdraw</a>
+      </div>
+    </section>
+
+    <!-- Top KPI Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <div class="card p-3">
+        <span class="block text-[10px] muted">Total Users</span>
+        <strong id="kpiUsers" class="text-base font-bold text-stone-800">0</strong>
+      </div>
+      <div class="card p-3">
+        <span class="block text-[10px] muted">Users Balance</span>
+        <strong id="kpiBalance" class="text-base font-bold text-emerald-700">Rs 0.00</strong>
+      </div>
+      <div class="card p-3">
+        <span class="block text-[10px] muted">Pending Withdraws</span>
+        <strong id="kpiWithdraws" class="text-base font-bold text-amber-700">0</strong>
+      </div>
+      <div class="card p-3">
+        <span class="block text-[10px] muted">Pending Tasks</span>
+        <strong id="kpiTasks" class="text-base font-bold text-sky-700">0</strong>
+      </div>
+      <div class="card p-3">
+        <span class="block text-[10px] muted">Pending Gmails</span>
+        <strong id="kpiGmails" class="text-base font-bold text-purple-700">0</strong>
+      </div>
+      <div class="card p-3">
+        <span class="block text-[10px] muted">Pending VIP/Isl/Rev/Promo</span>
+        <strong id="kpiOther" class="text-base font-bold text-rose-700">0</strong>
+      </div>
+    </div>
+
+    <!-- Admin Control Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-1" id="tabBar">
+      <button type="button" data-tab="users" class="tab-btn active"><i class="fa-solid fa-users mr-1"></i>Users (10/Page)</button>
+      <button type="button" data-tab="withdrawals" class="tab-btn"><i class="fa-solid fa-money-bill-transfer mr-1"></i>Withdrawals</button>
+      <button type="button" data-tab="gmails" class="tab-btn"><i class="fa-solid fa-envelope mr-1"></i>Gmail Selling</button>
+      <button type="button" data-tab="tasks" class="tab-btn"><i class="fa-solid fa-list-check mr-1"></i>Tasks & Proofs</button>
+      <button type="button" data-tab="ads" class="tab-btn"><i class="fa-solid fa-crown mr-1"></i>VIP & Islamic Ads</button>
+      <button type="button" data-tab="reviews" class="tab-btn"><i class="fa-solid fa-star mr-1"></i>Review Work</button>
+      <button type="button" data-tab="promotions" class="tab-btn"><i class="fa-solid fa-bullhorn mr-1"></i>Promotions</button>
+      <button type="button" data-tab="leaderboard" class="tab-btn"><i class="fa-solid fa-trophy mr-1"></i>Leaderboard & Ronaldo</button>
+    </div>
+
+    <!-- TAB 1: USERS (10 BY 10) -->
+    <section id="tab-users" class="card p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-stone-800">All Users (10 By 10) — Name, Number, Balance, Edit & Block</h2>
+          <p class="text-[11px] muted">Har page par 10 users show honge. Balance edit/add karein, Block/Unblock karein ya 24h ad locks reset karein.</p>
+        </div>
+        <input type="text" id="userSearchInput" placeholder="Search name, phone, email or UID..." class="inp !w-64">
+      </div>
+
+      <div id="usersList" class="space-y-2.5"></div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-amber-100">
+        <span id="usersPageInfo" class="text-xs font-bold text-stone-600">Page 1 of 1</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="prevUsersPage" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold disabled:opacity-40">Prev 10</button>
+          <button type="button" id="nextUsersPage" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold disabled:opacity-40">Next 10</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WITHDRAWALS -->
+    <section id="tab-withdrawals" class="hidden card p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-stone-800">Withdrawal Requests (Approve / Reject / Delete)</h2>
+          <p class="text-[11px] muted">Withdraw approve karein, reject karein (refund), ya record delete karein.</p>
+        </div>
+        <select id="filterWithdrawStatus" class="inp !w-auto text-xs font-bold">
+          <option value="all" selected>All Status</option>
+          <option value="Pending">Pending Only</option>
+          <option value="Approved">Approved</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+      <div id="withdrawalsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 3: GMAIL SELLING -->
+    <section id="tab-gmails" class="hidden card p-4 sm:p-5 space-y-4">
+      <div class="border-b border-amber-100 pb-2.5">
+        <h2 class="text-sm sm:text-base font-bold text-stone-800">Gmail Selling Submissions (Approve / Reject / Delete)</h2>
+        <p class="text-[11px] muted">User ki bheji hui Gmail aur password dekhein; Approve karne par Rs 40 credit hota hai, Reject ya Delete bhi kar sakte hain.</p>
+      </div>
+      <div id="gmailsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 4: TASKS & PROOFS -->
+    <section id="tab-tasks" class="hidden space-y-4">
+      <div class="card p-4 sm:p-5 space-y-3">
+        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Add New Task (Dashboard & Task Code Ke Mutabiq)</h2>
+        <form id="createTaskForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <select id="newTaskCat" class="inp">
+            <option value="social">Social Task (Rs 0.10)</option>
+            <option value="download">Download Task (Rs 0.30)</option>
+            <option value="video">Video Watch (Rs 0.15)</option>
+            <option value="full">Full Task (Rs 0.50)</option>
+          </select>
+          <input type="text" id="newTaskName" required placeholder="Task Name / Title" class="inp">
+          <input type="number" id="newTaskReward" required step="0.01" min="0.01" placeholder="Reward (e.g. 0.10)" class="inp">
+          <input type="url" id="newTaskLink" required placeholder="https://task-link..." class="inp">
+          <button type="submit" class="py-2 px-4 rounded-xl btn text-xs font-bold">Publish Task</button>
+          <input type="text" id="newTaskDesc" placeholder="Task Description / Instructions" class="inp sm:col-span-2 lg:col-span-5">
+        </form>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="card p-4 space-y-3">
+          <h3 class="text-sm font-bold text-stone-800 border-b border-amber-100 pb-2">Active Tasks (Delete Option)</h3>
+          <div id="activeTasksList" class="space-y-2 max-h-[450px] overflow-y-auto"></div>
+        </div>
+        <div class="card p-4 space-y-3">
+          <h3 class="text-sm font-bold text-stone-800 border-b border-amber-100 pb-2">User Task Screenshots (View / Approve / Reject / Delete)</h3>
+          <div id="taskSubmissionsList" class="space-y-2.5 max-h-[450px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: VIP ADS & ISLAMIC ADS SCREENSHOTS -->
+    <section id="tab-ads" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">VIP Ads Screenshots (Rs 1.00 — View / Approve / Reject / Delete)</h2>
+        <div id="vipList" class="space-y-2.5 max-h-[520px] overflow-y-auto"></div>
+      </div>
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Islamic Ads Screenshots (Rs 1.50 — View / Approve / Reject / Delete)</h2>
+        <div id="islamicList" class="space-y-2.5 max-h-[520px] overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: REVIEW WORK -->
+    <section id="tab-reviews" class="hidden space-y-4">
+      <div class="card p-4 sm:p-5 space-y-3">
+        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Add New Review Task (Play Store Rs 6 / Chrome Rs 15 / Custom)</h2>
+        <form id="createReviewTaskForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <select id="newRevPlatform" class="inp">
+            <option value="playstore">Play Store (Rs 6)</option>
+            <option value="chrome">Chrome Extension (Rs 15)</option>
+            <option value="other">Custom / Other</option>
+          </select>
+          <input type="text" id="newRevTitle" required placeholder="App / Extension Title" class="inp">
+          <input type="number" id="newRevPrice" step="0.01" placeholder="Custom Price (optional)" class="inp">
+          <input type="url" id="newRevLink" required placeholder="https://play.google.com/..." class="inp">
+          <button type="submit" class="py-2 px-4 rounded-xl btn text-xs font-bold">Add Review Task</button>
+          <input type="text" id="newRevGuide" placeholder="Review guideline / description" class="inp sm:col-span-2 lg:col-span-5">
+        </form>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="card p-4 space-y-3">
+          <h3 class="text-sm font-bold text-stone-800 border-b border-amber-100 pb-2">Published Review Tasks (Delete Option)</h3>
+          <div id="reviewTasksList" class="space-y-2 max-h-[450px] overflow-y-auto"></div>
+        </div>
+        <div class="card p-4 space-y-3">
+          <h3 class="text-sm font-bold text-stone-800 border-b border-amber-100 pb-2">User Review Submissions (View / Approve / Reject / Delete)</h3>
+          <div id="reviewSubmissionsList" class="space-y-2.5 max-h-[450px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: PROMOTIONS -->
+    <section id="tab-promotions" class="hidden card p-4 sm:p-5 space-y-4">
+      <div class="border-b border-amber-100 pb-2.5">
+        <h2 class="text-sm sm:text-base font-bold text-stone-800">Promotion Orders (View Screenshot / Approve / Reject / Delete)</h2>
+        <p class="text-[11px] muted">EasyPaisa screenshot aur TRX ID check karein; Approve, Reject ya Delete karein.</p>
+      </div>
+      <div id="promotionsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 8: LEADERBOARD & RONALDO CHANNEL -->
+    <section id="tab-leaderboard" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Today's Leaderboard & Winner</h2>
+        <div id="leaderboardList" class="space-y-2 max-h-[450px] overflow-y-auto"></div>
+      </div>
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Ronaldo Channel Submissions (View / Delete)</h2>
+        <div id="channelSubsList" class="space-y-2 max-h-[450px] overflow-y-auto"></div>
+      </div>
+    </section>
 
   </main>
 
-  <footer class="p-3 text-center border-t border-stone-100 bg-white text-[10px] text-stone-400 mt-auto">
-    &copy; Sabii Application. Master Admin Panel.
-  </footer>
-
-  <!-- Firebase Logic -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, onValue, update, remove, get, push, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      get,
+      set,
+      push,
+      update,
+      remove,
+      runTransaction
+    } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
 
     const firebaseConfig = {
-      apiKey: "AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
-      authDomain: "sabi-3ea84.firebaseapp.com",
-      databaseURL: "https://sabi-3ea84-default-rtdb.firebaseio.com",
-      projectId: "sabi-3ea84",
-      storageBucket: "sabi-3ea84.firebasestorage.app",
-      messagingSenderId: "124632688151",
-      appId: "1:124632688151:web:b4804b0cc7f301d30d9e52",
-      measurementId: "G-837LHT24Y3"
+      apiKey: 'AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4',
+      authDomain: 'sabi-3ea84.firebaseapp.com',
+      databaseURL: 'https://sabi-3ea84-default-rtdb.firebaseio.com',
+      projectId: 'sabi-3ea84',
+      storageBucket: 'sabi-3ea84.firebasestorage.app',
+      messagingSenderId: '124632688151',
+      appId: '1:124632688151:web:b4804b0cc7f301d30d9e52'
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getDatabase(app);
 
-    const OFFER_META = {
-      free: { name: "Free Offer", totalReward: 50, days: 7, dailyReward: Number((50 / 7).toFixed(2)) },
-      gold: { name: "Gold Offer", totalReward: 200, days: 7, dailyReward: Number((200 / 7).toFixed(2)) },
-      vip:  { name: "VIP Offer",  totalReward: 450, days: 14, dailyReward: Number((450 / 14).toFixed(2)) },
-      pro:  { name: "Pro Offer",  totalReward: 750, days: 14, dailyReward: Number((750 / 14).toFixed(2)) }
-    };
+    const ADMIN_EMAILS = [];
+    const ADMIN_PASSKEY = 'sabii-admin-2026';
+    const USERS_PER_PAGE = 10;
 
-    let offerTasksMap = {};
-    let offerTaskSubsMap = {};
-    let promotionOrdersMap = {};
-    let vipSubsMap = {};
-    let islamicSubsMap = {};
-    let ronaldoSubsMap = {};
-    let currentOfferTaskFilter = "all";
-    let vipQueueIndex = 0;
-    let cleanerMatchedKeys = [];
-    let cleanerScannedPath = "";
-    const lightboxImagesStore = {};
-
-    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, ch => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[ch]));
-
-    const escJs = (s) => String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-
-    const money = (n) => "Rs " + Number(n || 0).toLocaleString("en-PK", {
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    const money = n => 'Rs ' + Number(n || 0).toLocaleString('en-PK', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+    const pkDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
 
-    const pkDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
-
-    function getItemTimeMs(item) {
-      const raw = item?.timestamp || item?.createdAt || item?.date || item?.time;
-      if (!raw) return NaN;
-      if (typeof raw === "number") return raw < 1e12 ? raw * 1000 : raw;
-      return new Date(raw).getTime();
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._adminToast);
+      window._adminToast = setTimeout(() => el.classList.add('hidden'), 4000);
     }
 
-    function statusBadgeHtml(status) {
-      const st = String(status || "Pending");
-      const low = st.toLowerCase();
-      if (low === "approved") {
-        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${esc(st)}</span>`;
-      }
-      if (low === "rejected") {
-        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">${esc(st)}</span>`;
-      }
-      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${esc(st)}</span>`;
+    window.openImgModal = (src, title = 'Proof Screenshot') => {
+      if (!src) return toast('No screenshot image attached.');
+      $('imgModalSrc').src = src;
+      $('imgModalTitle').textContent = title;
+      $('imgModal').classList.remove('hidden');
+    };
+    window.closeImgModal = () => {
+      $('imgModal').classList.add('hidden');
+      $('imgModalSrc').src = '';
+    };
+
+    window.closeEditBalModal = () => {
+      $('editBalModal').classList.add('hidden');
+    };
+
+    $('saveExactBalBtn').onclick = async () => {
+      const uid = $('editBalUid').value;
+      const exactVal = parseFloat($('editBalExactInput').value);
+      if (!uid || isNaN(exactVal)) return toast('Enter valid balance.');
+      await set(ref(db, `users/${uid}/balance`), Number(exactVal.toFixed(4)));
+      toast('User balance updated.');
+      closeEditBalModal();
+    };
+
+    let usersPage = 1;
+    let state = {
+      users: {},
+      withdrawals: {},
+      tasks: {},
+      taskSubmissions: {},
+      reviewTasks: {},
+      reviewSubmissions: {},
+      promotions: {},
+      gmails: {},
+      islamic: {},
+      vip: {},
+      dailyEarnings: {},
+      channelSubs: {}
+    };
+
+    function updateKPIs() {
+      const usersArr = Object.values(state.users || {});
+      const totalBal = usersArr.reduce((acc, u) => acc + Number(u?.balance || 0), 0);
+      const pendingW = Object.values(state.withdrawals || {}).filter(x => x?.status === 'Pending').length;
+      const pendingT = Object.values(state.taskSubmissions || {}).filter(x => x?.status === 'Pending').length;
+      const pendingG = Object.values(state.gmails || {}).filter(x => x?.status === 'Pending').length;
+      const pendingP = Object.values(state.promotions || {}).filter(x => x?.status === 'Pending').length;
+      const pendingI = Object.values(state.islamic || {}).filter(x => x?.status === 'Pending').length;
+      const pendingV = Object.values(state.vip || {}).filter(x => x?.status === 'Pending').length;
+      const pendingR = Object.values(state.reviewSubmissions || {}).filter(x => x?.status === 'pending' || x?.status === 'Pending').length;
+
+      $('kpiUsers').textContent = String(usersArr.length);
+      $('kpiBalance').textContent = money(totalBal);
+      $('kpiWithdraws').textContent = String(pendingW);
+      $('kpiTasks').textContent = String(pendingT);
+      $('kpiGmails').textContent = String(pendingG);
+      $('kpiOther').textContent = String(pendingP + pendingI + pendingV + pendingR);
     }
 
-    window.openSectionNewTab = function(sectionId) {
-      const url = new URL(window.location.href);
-      url.searchParams.set("only", sectionId);
-      url.hash = sectionId;
-      window.open(url.toString(), "_blank", "noopener");
-    };
-
-    const onlySectionParam = new URLSearchParams(window.location.search).get("only");
-    if (onlySectionParam) {
-      const targetSec = document.getElementById(onlySectionParam);
-      if (targetSec) {
-        document.querySelectorAll('#sections-container > section').forEach(sec => {
-          if (sec.id !== onlySectionParam && sec.id !== 'firebase-cleaner-section') sec.remove();
-        });
-        document.title = `${targetSec.dataset.sectionTitle || 'Admin'} - Sabii Master Admin`;
-      }
-    }
-
-    window.openImageLightbox = function(storeKey, caption) {
-      const src = lightboxImagesStore[storeKey];
-      if (!src) return;
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').innerText = caption || "Screenshot Preview";
-      document.getElementById('image-lightbox').classList.remove('hidden');
-    };
-
-    window.closeImageLightbox = function() {
-      document.getElementById('image-lightbox').classList.add('hidden');
-      document.getElementById('lightbox-img').src = "";
-    };
-
-    window.showToast = function(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const bgColor = type === 'success'
-        ? 'bg-stone-900 border-sabii-gold text-sabii-lightgold'
-        : 'bg-red-900 border-red-500 text-white';
-      toast.className = `p-3.5 rounded-xl border ${bgColor} shadow-xl text-xs font-semibold flex items-center justify-between gap-3`;
-      toast.innerHTML = `<span>${esc(message)}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 4000);
-    };
-
-    async function addBalanceToUser(uid, amountToAdd, label) {
-      const amt = Number(amountToAdd || 0);
+    async function creditUserBalance(uid, amount, sourceLabel = 'Admin Approval') {
+      const amt = Number(amount || 0);
       if (!uid || amt <= 0) return;
-
-      const uSnap = await get(ref(db, `users/${uid}`));
-      const uVal = uSnap.exists() ? (uSnap.val() || {}) : {};
-      const curBal = Number(uVal.balance || 0);
-      const nextBal = Number((curBal + amt).toFixed(2));
-      await update(ref(db, `users/${uid}`), { balance: nextBal });
-
-      const day = pkDay();
-      const dSnap = await get(ref(db, `daily_earnings/${day}/${uid}`));
-      const dVal = dSnap.exists() ? (dSnap.val() || {}) : {};
-      const nextDaily = Number((Number(dVal.amount || 0) + amt).toFixed(2));
-      await set(ref(db, `daily_earnings/${day}/${uid}`), {
-        name: uVal.name || uVal.username || uVal.email || "Member",
-        amount: nextDaily
+      await runTransaction(ref(db, `users/${uid}/balance`), bal => {
+        return Number(((Number(bal || 0)) + amt).toFixed(4));
       });
-
-      const txRef = push(ref(db, `transactions/${uid}`));
-      await set(txRef, {
-        type: "credit",
-        title: label || "Reward Approved",
+      const earnRef = push(ref(db, `user_earnings/${uid}`));
+      await set(earnRef, {
+        source: sourceLabel,
         amount: amt,
-        status: "Approved",
         timestamp: new Date().toISOString()
       });
     }
 
-    function extractProofImage(obj) {
-      return obj?.screenshotUrl || obj?.screenshot || obj?.image || obj?.proofUrl || "";
+    // Tabs
+    document.querySelectorAll('#tabBar .tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#tabBar .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('main > section[id^="tab-"]').forEach(sec => sec.classList.add('hidden'));
+        $(`tab-${tab}`).classList.remove('hidden');
+      };
+    });
+
+    // 1. USERS (10 BY 10)
+    $('userSearchInput').addEventListener('input', () => {
+      usersPage = 1;
+      renderUsers();
+    });
+    $('prevUsersPage').onclick = () => {
+      if (usersPage > 1) {
+        usersPage--;
+        renderUsers();
+      }
+    };
+    $('nextUsersPage').onclick = () => {
+      usersPage++;
+      renderUsers();
+    };
+
+    function getUserPhone(u) {
+      return u.phone || u.mobile || u.phoneNumber || u.contact || u.number || 'N/A';
     }
 
-    // ---------------- 0. FIREBASE CLEANER (APPROVED & REJECTED ONLY) ----------------
-    window.onCleanerPresetChange = function() {
-      const preset = document.getElementById('cleaner-preset').value;
-      if (preset !== 'custom') {
-        document.getElementById('cleaner-path').value = preset;
-      }
-      cleanerMatchedKeys = [];
-      document.getElementById('cleaner-delete-btn').disabled = true;
-    };
-
-    window.scanFirebaseCleaner = async function() {
-      const path = document.getElementById('cleaner-path').value.trim().replace(/^\/+|\/+$/g, '');
-      const ageDays = Number(document.getElementById('cleaner-age').value);
-      const delApproved = document.getElementById('cleaner-chk-approved').checked;
-      const delRejected = document.getElementById('cleaner-chk-rejected').checked;
-
-      if (!path) {
-        showToast("Firebase path enter karein!", "error");
-        return;
-      }
-      if (!delApproved && !delRejected) {
-        showToast("Kam az kam Approved ya Rejected select karein!", "error");
-        return;
-      }
-
-      const scanBtn = document.getElementById('cleaner-scan-btn');
-      const delBtn = document.getElementById('cleaner-delete-btn');
-      scanBtn.disabled = true;
-      scanBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Scanning...`;
-      cleanerMatchedKeys = [];
-      cleanerScannedPath = path;
-
-      try {
-        const snap = await get(ref(db, path));
-        const box = document.getElementById('cleaner-report-box');
-        const logEl = document.getElementById('cleaner-log');
-        box.classList.remove('hidden');
-
-        if (!snap.exists()) {
-          document.getElementById('cleaner-stat-total').innerText = "0";
-          document.getElementById('cleaner-stat-safe').innerText = "0";
-          document.getElementById('cleaner-stat-del').innerText = "0";
-          logEl.innerText = `"${path}" mein koi data nahi mila.`;
-          delBtn.disabled = true;
-          return;
-        }
-
-        const data = snap.val() || {};
-        const keys = Object.keys(data);
-        const now = Date.now();
-        const cutoffMs = ageDays > 0 ? now - ageDays * 86400000 : Infinity;
-
-        let safeCount = 0;
-        const preview = [];
-
-        keys.forEach((key) => {
-          const item = data[key] || {};
-          const st = String(item.status || "").trim().toLowerCase();
-
-          // Pending is NEVER deleted
-          if (st === "pending" || st === "") {
-            safeCount++;
-            return;
-          }
-
-          const matchesStatus = (delApproved && st === "approved") || (delRejected && st === "rejected");
-          if (!matchesStatus) {
-            safeCount++;
-            return;
-          }
-
-          if (ageDays > 0) {
-            const ts = getItemTimeMs(item);
-            if (Number.isNaN(ts) || ts > cutoffMs) {
-              safeCount++;
-              return;
-            }
-          }
-
-          cleanerMatchedKeys.push(key);
-          if (preview.length < 20) {
-            preview.push(`- ${key} [${st}]`);
-          }
+    function renderUsers() {
+      const q = ($('userSearchInput').value || '').trim().toLowerCase();
+      const filtered = Object.entries(state.users || {})
+        .filter(([, v]) => v && typeof v === 'object')
+        .map(([uid, v]) => ({ uid, ...v }))
+        .filter(u => {
+          if (!q) return true;
+          const name = String(u.name || u.username || '').toLowerCase();
+          const phone = String(getUserPhone(u)).toLowerCase();
+          const email = String(u.email || '').toLowerCase();
+          return name.includes(q) || phone.includes(q) || email.includes(q) || u.uid.toLowerCase().includes(q);
         });
 
-        document.getElementById('cleaner-stat-total').innerText = String(keys.length);
-        document.getElementById('cleaner-stat-safe').innerText = String(safeCount);
-        document.getElementById('cleaner-stat-del').innerText = String(cleanerMatchedKeys.length);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / USERS_PER_PAGE));
+      if (usersPage > totalPages) usersPage = totalPages;
 
-        if (cleanerMatchedKeys.length > 0) {
-          delBtn.disabled = false;
-          logEl.innerText = `Delete ke liye ${cleanerMatchedKeys.length} records mile (Pending safe):\n` +
-            preview.join("\n") +
-            (cleanerMatchedKeys.length > 20 ? `\n... aur ${cleanerMatchedKeys.length - 20} records` : "");
-        } else {
-          delBtn.disabled = true;
-          logEl.innerText = "Koi matching Approved/Rejected record nahi mila.";
-        }
-      } catch (err) {
-        console.error(err);
-        showToast("Scan error: " + err.message, "error");
-      } finally {
-        scanBtn.disabled = false;
-        scanBtn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> Scan Matched Records`;
-      }
-    };
+      const startIdx = (usersPage - 1) * USERS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + USERS_PER_PAGE);
 
-    window.executeFirebaseCleaner = async function() {
-      if (!cleanerMatchedKeys.length || !cleanerScannedPath) return;
-      const ok = confirm(`Kya aap "${cleanerScannedPath}" se ${cleanerMatchedKeys.length} Approved/Rejected records permanently delete karna chahte hain? Pending records delete nahi honge.`);
-      if (!ok) return;
+      $('usersPageInfo').textContent = `Page ${usersPage} of ${totalPages} (Showing ${pageItems.length} of ${filtered.length} users • 10 per page)`;
+      $('prevUsersPage').disabled = usersPage <= 1;
+      $('nextUsersPage').disabled = usersPage >= totalPages;
 
-      const delBtn = document.getElementById('cleaner-delete-btn');
-      delBtn.disabled = true;
-      delBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Deleting...`;
-
-      try {
-        const updates = {};
-        cleanerMatchedKeys.forEach((key) => {
-          updates[`${cleanerScannedPath}/${key}`] = null;
-        });
-        await update(ref(db), updates);
-        showToast(`${cleanerMatchedKeys.length} records Firebase se clean ho gaye!`, "success");
-        document.getElementById('cleaner-log').innerText = `Clean complete: ${cleanerMatchedKeys.length} records delete ho chuke hain.`;
-        cleanerMatchedKeys = [];
-      } catch (err) {
-        console.error(err);
-        showToast("Delete error: " + err.message, "error");
-      } finally {
-        delBtn.innerHTML = `<i class="fa-solid fa-trash-can"></i> Delete From Firebase Now`;
-      }
-    };
-
-    // ---------------- 1. OFFER TASKS & USER OFFER TASK SUBMISSIONS ----------------
-    window.setOfferTaskFilter = function(key) {
-      currentOfferTaskFilter = key;
-      document.querySelectorAll('.ot-filter-btn').forEach(btn => {
-        const active = btn.getAttribute('data-ot-filter') === key;
-        btn.className = active
-          ? "ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-sabii-gold text-white"
-          : "ot-filter-btn px-3 py-1.5 rounded-xl font-bold bg-stone-100 text-stone-700";
-      });
-      renderOfferTasksAdmin();
-    };
-
-    window.saveOfferTask = async function(e) {
-      e.preventDefault();
-      const offerKey = document.getElementById('ot-offer-key').value;
-      const category = document.getElementById('ot-category').value;
-      const title = document.getElementById('ot-title').value.trim();
-      const link = document.getElementById('ot-link').value.trim();
-      const description = document.getElementById('ot-desc').value.trim();
-
-      if (!title || !description) {
-        showToast("Title aur instructions likhein.", "error");
+      if (!pageItems.length) {
+        $('usersList').innerHTML = '<p class="text-xs muted text-center py-6">No users found.</p>';
         return;
       }
 
-      const meta = OFFER_META[offerKey] || OFFER_META.free;
-      const btn = document.getElementById('ot-save-btn');
-      btn.disabled = true;
-      btn.innerText = "Publishing...";
-
-      try {
-        const newRef = push(ref(db, "admin/offerTasks"));
-        await set(newRef, {
-          id: newRef.key,
-          offerKey,
-          offerName: meta.name,
-          category,
-          title,
-          link,
-          description,
-          reward: meta.dailyReward,
-          active: true,
-          timestamp: new Date().toISOString()
-        });
-        showToast(`${meta.name} task publish ho gaya!`, "success");
-        document.getElementById('offer-task-form').reset();
-        document.getElementById('ot-offer-key').value = offerKey;
-      } catch (err) {
-        console.error(err);
-        showToast("Task publish karne mein masla aya.", "error");
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "Publish Offer Task to Dashboard";
-      }
-    };
-
-    window.deleteOfferTask = async function(taskId) {
-      if (!confirm("Kya aap yeh offer task delete karna chahte hain?")) return;
-      await remove(ref(db, `admin/offerTasks/${taskId}`));
-      showToast("Offer task delete ho gaya.", "success");
-    };
-
-    window.reviewOfferTaskSub = async function(subId, decision) {
-      const item = offerTaskSubsMap[subId];
-      if (!item) return;
-
-      const meta = OFFER_META[item.offerKey] || OFFER_META.free;
-      const rewardAmt = Number(item.reward || meta.dailyReward || 0);
-
-      if (decision === "Approved" && !item.rewarded && item.uid) {
-        await addBalanceToUser(item.uid, rewardAmt, `${meta.name} Task: ${item.title || "Task"}`);
-      }
-
-      const patch = {
-        status: decision,
-        rewarded: decision === "Approved" ? true : Boolean(item.rewarded),
-        reviewedAt: new Date().toISOString()
-      };
-
-      await update(ref(db, `admin/offerTaskSubmissions/${subId}`), patch);
-      if (item.uid) {
-        await update(ref(db, `user_offer_task_submissions/${item.uid}/${subId}`), patch);
-      }
-
-      showToast(decision === "Approved" ? `Task approve ho gaya (+${money(rewardAmt)})!` : "Task reject kar diya gaya.", "success");
-    };
-
-    window.deleteOfferTaskSub = async function(subId) {
-      if (!confirm("Kya aap is offer task submission ko Firebase se permanently delete karna chahte hain?")) return;
-      const item = offerTaskSubsMap[subId];
-      await remove(ref(db, `admin/offerTaskSubmissions/${subId}`));
-      if (item?.uid) {
-        await remove(ref(db, `user_offer_task_submissions/${item.uid}/${subId}`));
-      }
-      showToast("Offer task submission delete ho gayi.", "success");
-    };
-
-    function renderOfferTasksAdmin() {
-      const list = document.getElementById('admin-offer-tasks-list');
-      const entries = Object.entries(offerTasksMap).filter(([, t]) =>
-        currentOfferTaskFilter === "all" || (t.offerKey || "free") === currentOfferTaskFilter
-      );
-      document.getElementById('offer-task-count').innerText = `${entries.length} Tasks`;
-
-      if (!entries.length) {
-        list.innerHTML = `<p class="text-center py-4 text-xs text-stone-400">Is filter ke mutabiq koi offer task nahi hai.</p>`;
-        return;
-      }
-
-      list.innerHTML = entries.reverse().map(([id, t]) => {
-        const meta = OFFER_META[t.offerKey] || OFFER_META.free;
+      $('usersList').innerHTML = pageItems.map((u, i) => {
+        const isBlocked = Boolean(u.blocked);
+        const uName = u.name || u.username || u.displayName || 'Member';
+        const uPhone = getUserPhone(u);
         return `
-          <div class="rounded-2xl border border-stone-200 bg-stone-50/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-            <div class="space-y-1">
+          <div class="p-3.5 rounded-2xl bg-stone-50 border ${isBlocked ? 'border-red-300 bg-red-50/40' : 'border-amber-200/80'} flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+            <div class="space-y-0.5">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sabii-gold/15 text-sabii-darkgold">${esc(t.offerName || meta.name)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-200 text-stone-700">${esc(t.category || "Custom Task")}</span>
-                <span class="font-bold text-stone-800">${esc(t.title || "Untitled Task")}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">#${startIdx + i + 1}</span>
+                <b class="text-stone-900 text-sm">${esc(uName)}</b>
+                <span class="px-2 py-0.5 rounded-full bg-white border border-stone-200 text-stone-700 text-[10px] font-bold"><i class="fa-solid fa-phone mr-1 text-amber-700"></i>${esc(uPhone)}</span>
+                ${isBlocked
+                  ? '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-bold">BLOCKED</span>'
+                  : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">ACTIVE</span>'}
               </div>
-              <p class="text-stone-600 text-[11px]">${esc(t.description || "")}</p>
-              ${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" class="text-[11px] text-blue-600 underline break-all">${esc(t.link)}</a>` : ""}
+              <p class="text-[11px] text-emerald-700 font-bold">Balance: ${money(u.balance || 0)} • <span class="text-stone-500 font-normal">Email: ${esc(u.email || '-')} • UID: ${esc(u.uid)}</span></p>
             </div>
-            <button type="button" onclick="deleteOfferTask('${escJs(id)}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold text-[11px] shrink-0 transition">
-              <i class="fa-solid fa-trash mr-1"></i> Delete
-            </button>
+
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <input type="number" step="0.1" placeholder="+/- Rs" data-delta-uid="${esc(u.uid)}" class="inp !w-24 !py-1.5">
+              <button data-delta-btn="${esc(u.uid)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">+/- Add</button>
+              <button data-edit-bal-uid="${esc(u.uid)}" data-edit-bal-val="${esc(u.balance || 0)}" data-edit-bal-name="${esc(uName)}" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white text-[11px] font-bold"><i class="fa-solid fa-pen mr-1"></i>Edit</button>
+              <button data-toggle-block="${esc(u.uid)}" data-blocked="${isBlocked ? '1' : '0'}" class="px-2.5 py-1.5 rounded-lg ${isBlocked ? 'bg-emerald-700' : 'bg-red-600'} text-white text-[11px] font-bold">
+                <i class="fa-solid ${isBlocked ? 'fa-unlock' : 'fa-ban'} mr-1"></i>${isBlocked ? 'Unblock' : 'Block'}
+              </button>
+              <button data-reset-locks="${esc(u.uid)}" class="px-2.5 py-1.5 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold">Reset Locks</button>
+            </div>
           </div>
         `;
-      }).join("");
+      }).join('');
+
+      document.querySelectorAll('[data-delta-btn]').forEach(btn => {
+        btn.onclick = async () => {
+          const uid = btn.dataset.deltaBtn;
+          const inp = document.querySelector(`[data-delta-uid="${uid}"]`);
+          const delta = parseFloat(inp?.value || '0');
+          if (isNaN(delta) || delta === 0) return toast('Enter a non-zero +/- amount.');
+          await runTransaction(ref(db, `users/${uid}/balance`), bal => Number(((Number(bal || 0)) + delta).toFixed(4)));
+          inp.value = '';
+          toast('Balance adjusted.');
+        };
+      });
+
+      document.querySelectorAll('[data-edit-bal-uid]').forEach(btn => {
+        btn.onclick = () => {
+          $('editBalUid').value = btn.dataset.editBalUid;
+          $('editBalExactInput').value = btn.dataset.editBalVal;
+          $('editBalUserInfo').textContent = `User: ${btn.dataset.editBalName} (${btn.dataset.editBalUid})`;
+          $('editBalModal').classList.remove('hidden');
+        };
+      });
+
+      document.querySelectorAll('[data-toggle-block]').forEach(btn => {
+        btn.onclick = async () => {
+          const uid = btn.dataset.toggleBlock;
+          const currentlyBlocked = btn.dataset.blocked === '1';
+          await update(ref(db, `users/${uid}`), { blocked: !currentlyBlocked });
+          toast(currentlyBlocked ? 'User unblocked.' : 'User blocked.');
+        };
+      });
+
+      document.querySelectorAll('[data-reset-locks]').forEach(btn => {
+        btn.onclick = async () => {
+          const uid = btn.dataset.resetLocks;
+          await Promise.all([
+            remove(ref(db, `click_ads_locks/${uid}`)).catch(() => {}),
+            remove(ref(db, `islamic_ads_locks/${uid}`)).catch(() => {}),
+            remove(ref(db, `vip_ads_locks/${uid}`)).catch(() => {}),
+            remove(ref(db, `users/${uid}/simpleAds`)).catch(() => {})
+          ]);
+          toast('All 24h ad locks reset for user.');
+        };
+      });
     }
 
-    function renderOfferTaskSubsAdmin() {
-      const box = document.getElementById('admin-offer-submissions-list');
-      const entries = Object.entries(offerTaskSubsMap);
-      document.getElementById('offer-sub-count').innerText = `${entries.length} Submissions`;
+    // 2. WITHDRAWALS
+    $('filterWithdrawStatus').addEventListener('change', renderWithdrawals);
+
+    function renderWithdrawals() {
+      const filter = $('filterWithdrawStatus').value;
+      const entries = Object.entries(state.withdrawals || {})
+        .filter(([, v]) => v && typeof v === 'object')
+        .map(([id, v]) => ({ id, ...v }))
+        .filter(item => filter === 'all' || item.status === filter)
+        .reverse();
 
       if (!entries.length) {
-        box.innerHTML = `<p class="text-center py-6 text-xs text-stone-400">Abhi koi user offer task submission nahi aayi.</p>`;
+        $('withdrawalsList').innerHTML = '<p class="text-xs muted text-center py-5">No withdrawal records found.</p>';
         return;
       }
 
-      box.innerHTML = entries.reverse().map(([id, item]) => {
-        const imgSrc = extractProofImage(item);
-        const storeKey = `ot_${id}`;
-        if (imgSrc) lightboxImagesStore[storeKey] = imgSrc;
-        const meta = OFFER_META[item.offerKey] || OFFER_META.free;
-        const rewardAmt = Number(item.reward || meta.dailyReward || 0);
-
+      $('withdrawalsList').innerHTML = entries.map(w => {
+        const uName = state.users[w.uid]?.name || w.accountName || 'User';
         return `
-          <div class="rounded-2xl border border-stone-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
-            <div class="flex items-start gap-3">
-              ${imgSrc ? `
-                <img src="${esc(imgSrc)}" onclick="openImageLightbox('${escJs(storeKey)}', '${escJs(item.title || "Offer Task Proof")}')" alt="Proof" class="w-16 h-16 rounded-xl object-cover border border-stone-200 cursor-pointer shrink-0">
-              ` : ""}
-              <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-bold text-stone-800">${esc(item.title || "Offer Task")}</span>
-                  ${statusBadgeHtml(item.status)}
-                  <span class="text-[11px] font-bold text-sabii-darkgold">${money(rewardAmt)}</span>
-                </div>
-                <p class="text-[11px] text-stone-500">User: ${esc(item.userEmail || item.uid || "Unknown")}</p>
-                ${item.proofText ? `<p class="text-[11px] text-stone-700 bg-stone-50 p-2 rounded-lg border border-stone-100">${esc(item.proofText)}</p>` : ""}
+          <div class="p-3.5 rounded-2xl bg-stone-50 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <strong class="text-stone-900">${esc(w.accountName || uName)}</strong>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">${esc(w.method || 'Wallet')}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${w.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (w.status === 'Rejected' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800')}">${esc(w.status || 'Pending')}</span>
               </div>
+              <p class="text-stone-600">Account: <b>${esc(w.accountNumber || '-')}</b> • Amount: <b class="text-emerald-700">${money(w.amount)}</b></p>
+              <p class="text-[10px] muted">UID: ${esc(w.uid || '-')} • Gmail Sent: ${esc(w.gmailSentCount ?? 0)} | Approved: ${esc(w.gmailApprovedCount ?? 0)}</p>
             </div>
-            <div class="flex items-center gap-2 flex-wrap shrink-0">
-              <button type="button" onclick="reviewOfferTaskSub('${escJs(id)}', 'Approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Approve</button>
-              <button type="button" onclick="reviewOfferTaskSub('${escJs(id)}', 'Rejected')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px]">Reject</button>
-              <button type="button" onclick="deleteOfferTaskSub('${escJs(id)}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold text-[11px] transition">
-                <i class="fa-solid fa-trash mr-1"></i> Delete
-              </button>
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+              <button data-w-approve="${esc(w.id)}" data-w-uid="${esc(w.uid || '')}" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Approve</button>
+              <button data-w-reject="${esc(w.id)}" data-w-uid="${esc(w.uid || '')}" data-w-amt="${esc(w.amount || 0)}" class="px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold">Reject</button>
+              <button data-w-del="${esc(w.id)}" data-w-uid="${esc(w.uid || '')}" class="px-2.5 py-1.5 rounded-xl bg-stone-200 text-stone-800 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
             </div>
           </div>
         `;
-      }).join("");
-    }
+      }).join('');
 
-    // ---------------- 2. PROMOTION ORDERS ----------------
-    window.reviewPromotionOrder = async function(orderId, decision) {
-      const item = promotionOrdersMap[orderId];
-      if (!item) return;
-      const patch = { status: decision, reviewedAt: new Date().toISOString() };
-      await update(ref(db, `admin/promotionOrders/${orderId}`), patch);
-      if (item.uid) {
-        await update(ref(db, `user_promotions/${item.uid}/${orderId}`), patch);
-      }
-      showToast(`Promotion order ${decision}.`, "success");
-    };
+      document.querySelectorAll('[data-w-approve]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.wApprove;
+          const uid = b.dataset.wUid;
+          await update(ref(db, `admin/withdrawals/${id}`), { status: 'Approved', reviewedAt: new Date().toISOString() });
+          if (uid) await update(ref(db, `user_withdrawals/${uid}/${id}`), { status: 'Approved' }).catch(() => {});
+          toast('Withdrawal approved.');
+        };
+      });
 
-    window.deletePromotionOrder = async function(orderId) {
-      if (!confirm("Kya aap is promotion order ko Firebase se permanently delete karna chahte hain?")) return;
-      const item = promotionOrdersMap[orderId];
-      await remove(ref(db, `admin/promotionOrders/${orderId}`));
-      if (item?.uid) {
-        await remove(ref(db, `user_promotions/${item.uid}/${orderId}`));
-      }
-      showToast("Promotion order delete ho gaya.", "success");
-    };
-
-    function renderPromotionOrders() {
-      const box = document.getElementById('admin-promotion-orders-list');
-      const entries = Object.entries(promotionOrdersMap);
-      document.getElementById('promotion-sub-count').innerText = `${entries.length} Orders`;
-
-      if (!entries.length) {
-        box.innerHTML = `<p class="text-center py-6 text-xs text-stone-400">Koi promotion order mojood nahi hai.</p>`;
-        return;
-      }
-
-      box.innerHTML = entries.reverse().map(([id, item]) => {
-        const imgSrc = extractProofImage(item);
-        const storeKey = `promo_${id}`;
-        if (imgSrc) lightboxImagesStore[storeKey] = imgSrc;
-        return `
-          <div class="rounded-2xl border border-stone-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
-            <div class="flex items-start gap-3">
-              ${imgSrc ? `<img src="${esc(imgSrc)}" onclick="openImageLightbox('${escJs(storeKey)}', 'Promotion Payment Proof')" alt="Payment Proof" class="w-16 h-16 rounded-xl object-cover border border-stone-200 cursor-pointer shrink-0">` : ""}
-              <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-bold text-stone-800">${esc(item.platform || item.type || "Promotion")}</span>
-                  ${statusBadgeHtml(item.status)}
-                  ${item.amount ? `<span class="text-[11px] font-bold text-emerald-700">${money(item.amount)}</span>` : ""}
-                </div>
-                ${item.link ? `<a href="${esc(item.link)}" target="_blank" rel="noopener" class="text-[11px] text-blue-600 underline break-all block">${esc(item.link)}</a>` : ""}
-                <p class="text-[11px] text-stone-500">User: ${esc(item.userEmail || item.uid || "Unknown")}</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 flex-wrap shrink-0">
-              <button type="button" onclick="reviewPromotionOrder('${escJs(id)}', 'Approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Approve</button>
-              <button type="button" onclick="reviewPromotionOrder('${escJs(id)}', 'Rejected')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px]">Reject</button>
-              <button type="button" onclick="deletePromotionOrder('${escJs(id)}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold text-[11px] transition">
-                <i class="fa-solid fa-trash mr-1"></i> Delete
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // ---------------- 3. VIP ADS SCREENSHOTS (1 BY 1 + DELETE) ----------------
-    window.stepVipProof = function(delta) {
-      const keys = Object.keys(vipSubsMap);
-      if (!keys.length) return;
-      vipQueueIndex = (vipQueueIndex + delta + keys.length) % keys.length;
-      renderVipOneByOne();
-    };
-
-    window.reviewVipProof = async function(subId, decision) {
-      const item = vipSubsMap[subId];
-      if (!item) return;
-
-      const rewardAmt = Number(item.reward || item.amount || 5);
-      if (decision === "Approved" && !item.rewarded && item.uid) {
-        await addBalanceToUser(item.uid, rewardAmt, "VIP Ad Proof Approved");
-      }
-
-      const patch = {
-        status: decision,
-        rewarded: decision === "Approved" ? true : Boolean(item.rewarded),
-        reviewedAt: new Date().toISOString()
-      };
-
-      await update(ref(db, `admin/vipAdsProofs/${subId}`), patch);
-      if (item.uid) {
-        await update(ref(db, `user_vip_ads_proofs/${item.uid}/${subId}`), patch);
-      }
-
-      showToast(decision === "Approved" ? `VIP Ad approve ho gaya (+${money(rewardAmt)})!` : "VIP Ad proof reject ho gaya.", "success");
-    };
-
-    window.deleteVipProof = async function(subId) {
-      if (!confirm("Kya aap is VIP ad proof ko Firebase se permanently delete karna chahte hain?")) return;
-      const item = vipSubsMap[subId];
-      await remove(ref(db, `admin/vipAdsProofs/${subId}`));
-      if (item?.uid) {
-        await remove(ref(db, `user_vip_ads_proofs/${item.uid}/${subId}`));
-      }
-      showToast("VIP ad proof Firebase se delete ho gaya.", "success");
-    };
-
-    function renderVipOneByOne() {
-      const box = document.getElementById('vip-one-by-one-box');
-      const keys = Object.keys(vipSubsMap);
-      const pendingCount = keys.filter(k => String(vipSubsMap[k]?.status || "Pending").toLowerCase() === "pending").length;
-
-      document.getElementById('vip-pending-badge').innerText = `${pendingCount} Pending`;
-      document.getElementById('vip-queue-counter').innerText = keys.length ? `${Math.min(vipQueueIndex + 1, keys.length)} / ${keys.length}` : "0 / 0";
-      document.getElementById('vip-prev-btn').disabled = keys.length <= 1;
-      document.getElementById('vip-next-btn').disabled = keys.length <= 1;
-
-      if (!keys.length) {
-        box.innerHTML = `<p class="text-center py-8 text-xs text-stone-400">Koi VIP ad proof mojood nahi hai.</p>`;
-        return;
-      }
-
-      if (vipQueueIndex >= keys.length) vipQueueIndex = 0;
-      const subId = keys[vipQueueIndex];
-      const item = vipSubsMap[subId] || {};
-      const imgSrc = extractProofImage(item);
-      const storeKey = `vip_${subId}`;
-      if (imgSrc) lightboxImagesStore[storeKey] = imgSrc;
-      const rewardAmt = Number(item.reward || item.amount || 5);
-
-      box.innerHTML = `
-        <div class="flex flex-col md:flex-row items-center justify-between gap-5 text-xs">
-          <div class="w-full md:w-52 h-44 rounded-2xl bg-stone-900 border border-stone-200 flex items-center justify-center overflow-hidden shrink-0">
-            ${imgSrc
-              ? `<img src="${esc(imgSrc)}" onclick="openImageLightbox('${escJs(storeKey)}', 'VIP Ad Screenshot')" alt="VIP Proof" class="w-full h-full object-contain cursor-pointer">`
-              : `<span class="text-stone-400 text-[11px]">No Screenshot</span>`
+      document.querySelectorAll('[data-w-reject]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.wReject;
+          const uid = b.dataset.wUid;
+          const amt = Number(b.dataset.wAmt || 0);
+          await update(ref(db, `admin/withdrawals/${id}`), { status: 'Rejected', reviewedAt: new Date().toISOString() });
+          if (uid) {
+            await update(ref(db, `user_withdrawals/${uid}/${id}`), { status: 'Rejected' }).catch(() => {});
+            const snap = await get(ref(db, `user_withdrawals/${uid}/${id}/refunded`));
+            if (!snap.exists() || !snap.val()) {
+              await creditUserBalance(uid, amt, `Withdraw Rejected Refund (${id})`);
+              await update(ref(db, `user_withdrawals/${uid}/${id}`), { refunded: true }).catch(() => {});
+              await update(ref(db, `admin/withdrawals/${id}`), { refunded: true }).catch(() => {});
             }
-          </div>
-          <div class="flex-grow space-y-2 w-full">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-bold text-sm text-stone-800">VIP Ad Proof #${esc(subId.slice(-6))}</span>
-              ${statusBadgeHtml(item.status)}
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sabii-gold/15 text-sabii-darkgold">Reward: ${money(rewardAmt)}</span>
-            </div>
-            <p class="text-[11px] text-stone-500">User: <span class="font-semibold text-stone-700">${esc(item.userEmail || item.uid || "Unknown")}</span></p>
-            ${item.timestamp ? `<p class="text-[10px] text-stone-400">${esc(new Date(item.timestamp).toLocaleString())}</p>` : ""}
+          }
+          toast('Withdrawal rejected.');
+        };
+      });
 
-            <div class="flex items-center gap-2 flex-wrap pt-2">
-              <button type="button" onclick="reviewVipProof('${escJs(subId)}', 'Approved')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5">
-                <i class="fa-solid fa-check"></i> Approve
-              </button>
-              <button type="button" onclick="reviewVipProof('${escJs(subId)}', 'Rejected')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center gap-1.5">
-                <i class="fa-solid fa-xmark"></i> Reject
-              </button>
-              <button type="button" onclick="deleteVipProof('${escJs(subId)}')" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs flex items-center gap-1.5 ml-auto transition">
-                <i class="fa-solid fa-trash-can"></i> Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
+      document.querySelectorAll('[data-w-del]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.wDel;
+          const uid = b.dataset.wUid;
+          await remove(ref(db, `admin/withdrawals/${id}`));
+          if (uid) await remove(ref(db, `user_withdrawals/${uid}/${id}`)).catch(() => {});
+          toast('Withdrawal record deleted.');
+        };
+      });
     }
 
-    // ---------------- 4. ISLAMIC ADS SCREENSHOTS (+ DELETE) ----------------
-    window.reviewIslamicProof = async function(subId, decision) {
-      const item = islamicSubsMap[subId];
-      if (!item) return;
-      const rewardAmt = Number(item.reward || item.amount || 3);
+    // 3. GMAIL SELLING
+    function renderGmails() {
+      const list = Object.entries(state.gmails || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('gmailsList').innerHTML = list.length ? list.map(g => `
+        <div class="p-3.5 rounded-2xl bg-stone-50 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <b class="text-stone-900">${esc(g.email || '-')}</b>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-stone-800 font-mono text-[11px]">Pass: ${esc(g.password || '-')}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${g.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (g.status === 'Rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800')}">${esc(g.status || 'Pending')}</span>
+            </div>
+            <p class="text-[11px] text-stone-600">By: <b>${esc(g.submitterName || 'Member')}</b> (${esc(g.submitterEmail || '-')}) • Reward: <b class="text-emerald-700">Rs ${esc(g.reward || 40)}</b></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <button data-gm-app="${esc(g.id)}" data-gm-uid="${esc(g.uid || '')}" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Approve</button>
+            <button data-gm-rej="${esc(g.id)}" data-gm-uid="${esc(g.uid || '')}" class="px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold">Reject</button>
+            <button data-gm-del="${esc(g.id)}" data-gm-uid="${esc(g.uid || '')}" class="px-2.5 py-1.5 rounded-xl bg-stone-200 text-stone-800 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs muted text-center py-5">No Gmail submissions.</p>';
 
-      if (decision === "Approved" && !item.rewarded && item.uid) {
-        await addBalanceToUser(item.uid, rewardAmt, "Islamic Ad Proof Approved");
-      }
+      document.querySelectorAll('[data-gm-app]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.gmApp;
+          const uid = b.dataset.gmUid;
+          await update(ref(db, `admin/gmailSubmissions/${id}`), { status: 'Approved' });
+          if (uid) await update(ref(db, `user_gmail_submissions/${uid}/${id}`), { status: 'Approved' }).catch(() => {});
+          toast('Gmail approved!');
+        };
+      });
 
-      const patch = {
-        status: decision,
-        rewarded: decision === "Approved" ? true : Boolean(item.rewarded),
-        reviewedAt: new Date().toISOString()
-      };
+      document.querySelectorAll('[data-gm-rej]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.gmRej;
+          const uid = b.dataset.gmUid;
+          await update(ref(db, `admin/gmailSubmissions/${id}`), { status: 'Rejected' });
+          if (uid) await update(ref(db, `user_gmail_submissions/${uid}/${id}`), { status: 'Rejected' }).catch(() => {});
+          toast('Gmail rejected.');
+        };
+      });
 
-      await update(ref(db, `admin/islamicAdsProofs/${subId}`), patch);
-      if (item.uid) {
-        await update(ref(db, `user_islamic_ads_proofs/${item.uid}/${subId}`), patch);
-      }
+      document.querySelectorAll('[data-gm-del]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.gmDel;
+          const uid = b.dataset.gmUid;
+          await remove(ref(db, `admin/gmailSubmissions/${id}`));
+          if (uid) await remove(ref(db, `user_gmail_submissions/${uid}/${id}`)).catch(() => {});
+          toast('Gmail submission deleted.');
+        };
+      });
+    }
 
-      showToast(decision === "Approved" ? `Islamic Ad approve (+${money(rewardAmt)})!` : "Islamic Ad reject ho gaya.", "success");
+    // 4. TASKS & PROOFS
+    $('createTaskForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const cat = $('newTaskCat').value;
+      const name = $('newTaskName').value.trim();
+      const reward = Number($('newTaskReward').value);
+      const link = $('newTaskLink').value.trim();
+      const description = $('newTaskDesc').value.trim();
+      if (!name || !link || isNaN(reward)) return toast('Fill task name, reward and link.');
+
+      const tRef = push(ref(db, 'admin/tasks'));
+      await set(tRef, {
+        id: tRef.key,
+        category: cat,
+        name,
+        reward,
+        link,
+        description,
+        createdAt: new Date().toISOString()
+      });
+      $('createTaskForm').reset();
+      toast('New task published!');
     };
 
-    window.deleteIslamicProof = async function(subId) {
-      if (!confirm("Kya aap is Islamic ad proof ko Firebase se permanently delete karna chahte hain?")) return;
-      const item = islamicSubsMap[subId];
-      await remove(ref(db, `admin/islamicAdsProofs/${subId}`));
-      if (item?.uid) {
-        await remove(ref(db, `user_islamic_ads_proofs/${item.uid}/${subId}`));
-      }
-      showToast("Islamic ad proof delete ho gaya.", "success");
+    function renderSimpleTasks() {
+      const tasks = Object.entries(state.tasks || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('activeTasksList').innerHTML = tasks.length ? tasks.map(t => `
+        <div class="p-3 rounded-xl bg-stone-50 border border-amber-200/70 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">${esc(t.category)}</span>
+            <b class="text-stone-800 ml-1">${esc(t.name)}</b>
+            <p class="text-[10px] text-emerald-700 font-bold">Reward: Rs ${esc(t.reward)}</p>
+            ${t.description ? `<p class="text-[10px] text-stone-600">${esc(t.description)}</p>` : ''}
+            <a href="${esc(t.link)}" target="_blank" rel="noopener" class="text-[10px] text-sky-700 underline truncate block">${esc(t.link)}</a>
+          </div>
+          <button data-del-task="${esc(t.id)}" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-bold shrink-0"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('') : '<p class="text-xs muted text-center py-4">No tasks created yet.</p>';
+
+      document.querySelectorAll('[data-del-task]').forEach(btn => {
+        btn.onclick = async () => {
+          await remove(ref(db, `admin/tasks/${btn.dataset.delTask}`));
+          toast('Task deleted.');
+        };
+      });
+
+      const subs = Object.entries(state.taskSubmissions || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('taskSubmissionsList').innerHTML = subs.length ? subs.map(s => `
+        <div class="p-3 rounded-xl bg-stone-50 border border-amber-200/70 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <b class="text-stone-800">${esc(s.taskName || 'Task')}</b>
+              <span class="text-[10px] muted block">UID: ${esc(s.uid)} • Reward: Rs ${esc(s.reward)}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (s.status === 'Rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800')}">${esc(s.status || 'Pending')}</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            ${s.photo ? `<button data-view-img="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-image mr-1"></i>View Proof</button>` : ''}
+            <button data-ts-app="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve</button>
+            <button data-ts-rej="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">Reject</button>
+            <button data-ts-del="${esc(s.id)}" data-ts-uid="${esc(s.uid || '')}" class="px-2 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs muted text-center py-4">No task submissions yet.</p>';
+
+      document.querySelectorAll('[data-view-img]').forEach(b => {
+        b.onclick = () => {
+          const item = state.taskSubmissions[b.dataset.viewImg];
+          openImgModal(item?.photo, `Task Proof: ${item?.taskName || ''}`);
+        };
+      });
+
+      document.querySelectorAll('[data-ts-app]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.tsApp;
+          const item = state.taskSubmissions[id];
+          if (!item) return;
+          await update(ref(db, `admin/taskSubmissions/${id}`), { status: 'Approved' });
+          if (item.uid) await update(ref(db, `user_task_submissions/${item.uid}/${id}`), { status: 'Approved' }).catch(() => {});
+          if (!item.rewardCredited && item.uid) {
+            await creditUserBalance(item.uid, item.reward || 0.10, `Task Reward (${item.taskName})`);
+            await update(ref(db, `admin/taskSubmissions/${id}`), { rewardCredited: true });
+            await update(ref(db, `user_task_submissions/${item.uid}/${id}`), { rewardCredited: true }).catch(() => {});
+          }
+          toast('Task approved & reward credited.');
+        };
+      });
+
+      document.querySelectorAll('[data-ts-rej]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.tsRej;
+          const item = state.taskSubmissions[id];
+          await update(ref(db, `admin/taskSubmissions/${id}`), { status: 'Rejected' });
+          if (item?.uid) await update(ref(db, `user_task_submissions/${item.uid}/${id}`), { status: 'Rejected' }).catch(() => {});
+          toast('Task rejected.');
+        };
+      });
+
+      document.querySelectorAll('[data-ts-del]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.tsDel;
+          const uid = b.dataset.tsUid;
+          await remove(ref(db, `admin/taskSubmissions/${id}`));
+          if (uid) await remove(ref(db, `user_task_submissions/${uid}/${id}`)).catch(() => {});
+          toast('Task submission deleted.');
+        };
+      });
+    }
+
+    // 5. VIP ADS & ISLAMIC ADS
+    function renderVipAndIslamic() {
+      const vipArr = Object.entries(state.vip || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('vipList').innerHTML = vipArr.length ? vipArr.map(item => `
+        <div class="p-3 rounded-xl bg-stone-50 border border-purple-200/80 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <b class="text-stone-900">VIP Ad #${esc(item.adNumber || '')}</b> • <span class="text-purple-800 font-bold">Rs ${esc(item.rewardAmount || 1)}</span>
+              <span class="block text-[10px] muted">User: ${esc(item.userName || item.uid)}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (item.status === 'Rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800')}">${esc(item.status || 'Pending')}</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            ${item.screenshotUrl ? `<button data-vip-img="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-image mr-1"></i>Screenshot</button>` : ''}
+            <button data-vip-app="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve</button>
+            <button data-vip-rej="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">Reject</button>
+            <button data-vip-del="${esc(item.id)}" data-vip-uid="${esc(item.uid || '')}" class="px-2 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs muted text-center py-4">No VIP ad screenshots.</p>';
+
+      document.querySelectorAll('[data-vip-img]').forEach(b => {
+        b.onclick = () => {
+          const item = state.vip[b.dataset.vipImg];
+          openImgModal(item?.screenshotUrl, `VIP Ad #${item?.adNumber || ''} Proof`);
+        };
+      });
+      document.querySelectorAll('[data-vip-app]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.vipApp;
+          const item = state.vip[id];
+          if (!item) return;
+          await update(ref(db, `admin/vipAdSubmissions/${id}`), { status: 'Approved' });
+          if (item.uid) {
+            await update(ref(db, `user_vip_submissions/${item.uid}/${id}`), { status: 'Approved' }).catch(() => {});
+            if (!item.rewarded) {
+              await creditUserBalance(item.uid, item.rewardAmount || 1, `VIP Ad #${item.adNumber}`);
+              await update(ref(db, `admin/vipAdSubmissions/${id}`), { rewarded: true });
+            }
+          }
+          toast('VIP Ad approved & Rs 1.00 credited.');
+        };
+      });
+      document.querySelectorAll('[data-vip-rej]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.vipRej;
+          const item = state.vip[id];
+          await update(ref(db, `admin/vipAdSubmissions/${id}`), { status: 'Rejected' });
+          if (item?.uid) await update(ref(db, `user_vip_submissions/${item.uid}/${id}`), { status: 'Rejected' }).catch(() => {});
+          toast('VIP Ad rejected.');
+        };
+      });
+      document.querySelectorAll('[data-vip-del]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.vipDel;
+          const uid = b.dataset.vipUid;
+          await remove(ref(db, `admin/vipAdSubmissions/${id}`));
+          if (uid) await remove(ref(db, `user_vip_submissions/${uid}/${id}`)).catch(() => {});
+          toast('VIP submission deleted.');
+        };
+      });
+
+      const islArr = Object.entries(state.islamic || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('islamicList').innerHTML = islArr.length ? islArr.map(item => `
+        <div class="p-3 rounded-xl bg-stone-50 border border-emerald-200/80 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <b class="text-stone-900">Islamic Reel #${esc(item.reelNumber || '')}</b> • <span class="text-emerald-800 font-bold">Rs ${esc(item.rewardAmount || 1.5)}</span>
+              <span class="block text-[10px] muted">User: ${esc(item.userName || item.uid)} • Watch: ${esc(item.watchDurationSec || 60)}s</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (item.status === 'Rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800')}">${esc(item.status || 'Pending')}</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            ${item.screenshotUrl ? `<button data-is-img="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-image mr-1"></i>Screenshot</button>` : ''}
+            <button data-is-app="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve</button>
+            <button data-is-rej="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">Reject</button>
+            <button data-is-del="${esc(item.id)}" data-is-uid="${esc(item.uid || '')}" class="px-2 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs muted text-center py-4">No Islamic ad screenshots.</p>';
+
+      document.querySelectorAll('[data-is-img]').forEach(b => {
+        b.onclick = () => {
+          const item = state.islamic[b.dataset.isImg];
+          openImgModal(item?.screenshotUrl, `Islamic Reel #${item?.reelNumber || ''} Proof`);
+        };
+      });
+      document.querySelectorAll('[data-is-app]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.isApp;
+          const item = state.islamic[id];
+          if (!item) return;
+          await update(ref(db, `admin/islamicAdSubmissions/${id}`), { status: 'Approved' });
+          if (item.uid) {
+            await update(ref(db, `user_islamic_submissions/${item.uid}/${id}`), { status: 'Approved' }).catch(() => {});
+            if (!item.rewarded) {
+              await creditUserBalance(item.uid, item.rewardAmount || 1.5, `Islamic Reel #${item.reelNumber}`);
+              await update(ref(db, `admin/islamicAdSubmissions/${id}`), { rewarded: true });
+            }
+          }
+          toast('Islamic Ad approved & Rs 1.50 credited.');
+        };
+      });
+      document.querySelectorAll('[data-is-rej]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.isRej;
+          const item = state.islamic[id];
+          await update(ref(db, `admin/islamicAdSubmissions/${id}`), { status: 'Rejected' });
+          if (item?.uid) await update(ref(db, `user_islamic_submissions/${item.uid}/${id}`), { status: 'Rejected' }).catch(() => {});
+          toast('Islamic Ad rejected.');
+        };
+      });
+      document.querySelectorAll('[data-is-del]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.isDel;
+          const uid = b.dataset.isUid;
+          await remove(ref(db, `admin/islamicAdSubmissions/${id}`));
+          if (uid) await remove(ref(db, `user_islamic_submissions/${uid}/${id}`)).catch(() => {});
+          toast('Islamic submission deleted.');
+        };
+      });
+    }
+
+    // 6. REVIEW WORK
+    $('createReviewTaskForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const platform = $('newRevPlatform').value;
+      const title = $('newRevTitle').value.trim();
+      const customPrice = parseFloat($('newRevPrice').value);
+      const link = $('newRevLink').value.trim();
+      const guide = $('newRevGuide').value.trim();
+      const price = !isNaN(customPrice) && customPrice > 0 ? customPrice : (platform === 'chrome' ? 15 : 6);
+
+      const rRef = push(ref(db, 'review_tasks'));
+      await set(rRef, {
+        platform,
+        title,
+        price,
+        link,
+        guide,
+        createdAt: new Date().toISOString()
+      });
+      $('createReviewTaskForm').reset();
+      toast('Review task added!');
     };
 
-    function renderIslamicSubs() {
-      const box = document.getElementById('islamic-submissions-list');
-      const entries = Object.entries(islamicSubsMap);
-      document.getElementById('islamic-sub-count').innerText = `${entries.length} Submissions`;
+    function renderReviewSection() {
+      const rTasks = Object.entries(state.reviewTasks || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('reviewTasksList').innerHTML = rTasks.length ? rTasks.map(t => `
+        <div class="p-3 rounded-xl bg-stone-50 border border-amber-200/70 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <b class="text-stone-800">${esc(t.title)}</b> <span class="text-[10px] text-amber-800 font-bold">(Rs ${esc(t.price)} • ${esc(t.platform)})</span>
+            ${t.guide ? `<p class="text-[10px] text-stone-600">${esc(t.guide)}</p>` : ''}
+            <a href="${esc(t.link)}" target="_blank" rel="noopener" class="text-[10px] text-sky-700 underline truncate block">${esc(t.link)}</a>
+          </div>
+          <button data-del-rev="${esc(t.id)}" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-bold shrink-0"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('') : '<p class="text-xs muted text-center py-4">No review tasks.</p>';
 
-      if (!entries.length) {
-        box.innerHTML = `<p class="text-center py-6 text-xs text-stone-400">Koi Islamic ad proof mojood nahi hai.</p>`;
-        return;
-      }
+      document.querySelectorAll('[data-del-rev]').forEach(btn => {
+        btn.onclick = async () => {
+          await remove(ref(db, `review_tasks/${btn.dataset.delRev}`));
+          toast('Review task removed.');
+        };
+      });
 
-      box.innerHTML = entries.reverse().map(([id, item]) => {
-        const imgSrc = extractProofImage(item);
-        const storeKey = `isl_${id}`;
-        if (imgSrc) lightboxImagesStore[storeKey] = imgSrc;
-        const rewardAmt = Number(item.reward || item.amount || 3);
+      const rSubs = Object.entries(state.reviewSubmissions || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('reviewSubmissionsList').innerHTML = rSubs.length ? rSubs.map(s => `
+        <div class="p-3 rounded-xl bg-stone-50 border border-amber-200/70 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <b class="text-stone-800">${esc(s.taskTitle || 'Review')}</b> • <span class="text-emerald-700 font-bold">Rs ${esc(s.price || 0)}</span>
+              <span class="block text-[10px] muted">User: ${esc(s.userName || s.uid)} • Review Name: ${esc(s.reviewerName || '-')}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : (s.status === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800')}">${esc(s.status || 'pending')}</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            ${s.screenshot ? `<button data-rev-img="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-image mr-1"></i>Proof</button>` : ''}
+            <button data-rev-app="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve</button>
+            <button data-rev-rej="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">Reject</button>
+            <button data-rev-del="${esc(s.id)}" class="px-2 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs muted text-center py-4">No review submissions.</p>';
 
+      document.querySelectorAll('[data-rev-img]').forEach(b => {
+        b.onclick = () => {
+          const item = state.reviewSubmissions[b.dataset.revImg];
+          openImgModal(item?.screenshot, `Review Proof: ${item?.taskTitle || ''}`);
+        };
+      });
+      document.querySelectorAll('[data-rev-app]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.revApp;
+          const item = state.reviewSubmissions[id];
+          if (!item) return;
+          await update(ref(db, `review_submissions/${id}`), { status: 'approved' });
+          if (!item.rewarded && item.uid) {
+            await creditUserBalance(item.uid, item.price || 0, `Review Work (${item.taskTitle})`);
+            await update(ref(db, `review_submissions/${id}`), { rewarded: true });
+          }
+          toast('Review approved.');
+        };
+      });
+      document.querySelectorAll('[data-rev-rej]').forEach(b => {
+        b.onclick = async () => {
+          await update(ref(db, `review_submissions/${b.dataset.revRej}`), { status: 'rejected' });
+          toast('Review rejected.');
+        };
+      });
+      document.querySelectorAll('[data-rev-del]').forEach(b => {
+        b.onclick = async () => {
+          await remove(ref(db, `review_submissions/${b.dataset.revDel}`));
+          toast('Review submission deleted.');
+        };
+      });
+    }
+
+    // 7. PROMOTIONS
+    function renderPromotions() {
+      const list = Object.entries(state.promotions || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('promotionsList').innerHTML = list.length ? list.map(p => `
+        <div class="p-3.5 rounded-2xl bg-stone-50 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <b class="text-stone-900">${esc(p.title || 'Promotion')}</b>
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">${esc(p.promoTypeLabel || p.promoType)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (p.status === 'Rejected' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800')}">${esc(p.status || 'Pending')}</span>
+            </div>
+            <p class="text-stone-600">Target: <b>${esc(p.targetQuantity)} ${esc(p.unitLabel || '')}</b> • Paid: <b class="text-emerald-700">Rs ${esc(p.amount)}</b> (${esc(p.paymentMethod || '')})</p>
+            <a href="${esc(p.link || '#')}" target="_blank" rel="noopener" class="text-[10px] text-sky-700 underline truncate block">Link: ${esc(p.link || '')}</a>
+            <p class="text-[10px] muted">Sender: ${esc(p.senderInfo || '-')} • TRX: ${esc(p.trxId || '-')}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            ${p.screenshot ? `<button data-pr-img="${esc(p.id)}" class="px-2.5 py-1.5 rounded-xl bg-stone-200 text-stone-800 text-xs font-bold"><i class="fa-solid fa-image mr-1"></i>Screenshot</button>` : ''}
+            <button data-pr-app="${esc(p.id)}" data-pr-uid="${esc(p.uid || '')}" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Approve</button>
+            <button data-pr-rej="${esc(p.id)}" data-pr-uid="${esc(p.uid || '')}" class="px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold">Reject</button>
+            <button data-pr-del="${esc(p.id)}" data-pr-uid="${esc(p.uid || '')}" class="px-2.5 py-1.5 rounded-xl bg-stone-200 text-stone-800 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs muted text-center py-5">No promotion orders yet.</p>';
+
+      document.querySelectorAll('[data-pr-img]').forEach(b => {
+        b.onclick = () => {
+          const item = state.promotions[b.dataset.prImg];
+          openImgModal(item?.screenshot, `EasyPaisa Proof: ${item?.title || ''}`);
+        };
+      });
+      document.querySelectorAll('[data-pr-app]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.prApp;
+          const uid = b.dataset.prUid;
+          await update(ref(db, `admin/promotionOrders/${id}`), { status: 'Approved' });
+          if (uid) await update(ref(db, `user_promotions/${uid}/${id}`), { status: 'Approved' }).catch(() => {});
+          toast('Promotion approved.');
+        };
+      });
+      document.querySelectorAll('[data-pr-rej]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.prRej;
+          const uid = b.dataset.prUid;
+          await update(ref(db, `admin/promotionOrders/${id}`), { status: 'Rejected' });
+          if (uid) await update(ref(db, `user_promotions/${uid}/${id}`), { status: 'Rejected' }).catch(() => {});
+          toast('Promotion rejected.');
+        };
+      });
+      document.querySelectorAll('[data-pr-del]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.prDel;
+          const uid = b.dataset.prUid;
+          await remove(ref(db, `admin/promotionOrders/${id}`));
+          if (uid) await remove(ref(db, `user_promotions/${uid}/${id}`)).catch(() => {});
+          toast('Promotion deleted.');
+        };
+      });
+    }
+
+    // 8. LEADERBOARD & RONALDO CHANNEL
+    function renderLeaderboardAndChannel() {
+      const today = pkDay();
+      const dayMap = state.dailyEarnings?.[today] || {};
+      const rows = Object.entries(dayMap)
+        .filter(([, v]) => v && typeof v === 'object')
+        .map(([uid, v]) => ({ uid, name: v.name || state.users[uid]?.name || 'Member', amount: Number(v.amount || 0) }))
+        .sort((a, b) => b.amount - a.amount);
+
+      $('leaderboardList').innerHTML = rows.length ? rows.map((r, idx) => `
+        <div class="p-2.5 rounded-xl bg-stone-50 border border-amber-200/70 flex items-center justify-between text-xs">
+          <div>
+            <span class="font-bold gold">#${idx + 1}</span>
+            <b class="text-stone-800 ml-1">${esc(r.name)}</b>
+            <span class="block text-[10px] text-emerald-700 font-bold">${money(r.amount)}</span>
+          </div>
+          <button data-set-win-uid="${esc(r.uid)}" data-set-win-name="${esc(r.name)}" data-set-win-amt="${r.amount}" class="px-2.5 py-1 rounded-lg btn text-[11px] font-bold">Set Winner</button>
+        </div>
+      `).join('') : '<p class="text-xs muted text-center py-4">No daily earnings today.</p>';
+
+      document.querySelectorAll('[data-set-win-uid]').forEach(b => {
+        b.onclick = async () => {
+          await set(ref(db, `leaderboard_winner/${today}`), {
+            uid: b.dataset.setWinUid,
+            name: b.dataset.setWinName,
+            amount: Number(b.dataset.setWinAmt || 0),
+            updatedAt: new Date().toISOString()
+          });
+          toast(`Today's winner set to ${b.dataset.setWinName}!`);
+        };
+      });
+
+      const chList = Object.entries(state.channelSubs || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('channelSubsList').innerHTML = chList.length ? chList.map(c => {
+        const chLink = c.channelLink || c.link || c.url || '';
         return `
-          <div class="rounded-2xl border border-stone-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
-            <div class="flex items-start gap-3">
-              ${imgSrc ? `<img src="${esc(imgSrc)}" onclick="openImageLightbox('${escJs(storeKey)}', 'Islamic Ad Proof')" alt="Islamic Proof" class="w-16 h-16 rounded-xl object-cover border border-stone-200 cursor-pointer shrink-0">` : ""}
-              <div class="space-y-1">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-bold text-stone-800">Islamic Ad #${esc(id.slice(-6))}</span>
-                  ${statusBadgeHtml(item.status)}
-                  <span class="text-[11px] font-bold text-emerald-700">${money(rewardAmt)}</span>
-                </div>
-                <p class="text-[11px] text-stone-500">User: ${esc(item.userEmail || item.uid || "Unknown")}</p>
-              </div>
+          <div class="p-2.5 rounded-xl bg-stone-50 border border-amber-200/70 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <b class="text-stone-800">${esc(c.userName || c.name || c.uid || 'User')}</b>
+              ${chLink
+                ? `<a href="${esc(chLink)}" target="_blank" rel="noopener" class="text-[11px] text-sky-700 underline truncate block">${esc(chLink)}</a>`
+                : `<p class="text-[11px] text-stone-600 truncate">${esc(JSON.stringify(c))}</p>`}
             </div>
-            <div class="flex items-center gap-2 flex-wrap shrink-0">
-              <button type="button" onclick="reviewIslamicProof('${escJs(id)}', 'Approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Approve</button>
-              <button type="button" onclick="reviewIslamicProof('${escJs(id)}', 'Rejected')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px]">Reject</button>
-              <button type="button" onclick="deleteIslamicProof('${escJs(id)}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold text-[11px] transition">
-                <i class="fa-solid fa-trash mr-1"></i> Delete
-              </button>
-            </div>
+            <button data-del-ch="${esc(c.id)}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-[11px] font-bold shrink-0"><i class="fa-solid fa-trash"></i></button>
           </div>
         `;
-      }).join("");
+      }).join('') : '<p class="text-xs muted text-center py-4">No channel submissions.</p>';
+
+      document.querySelectorAll('[data-del-ch]').forEach(b => {
+        b.onclick = async () => {
+          await remove(ref(db, `admin/ronaldoChannelSubmissions/${b.dataset.delCh}`));
+          toast('Channel submission deleted.');
+        };
+      });
     }
 
-    // ---------------- 5. RONALDO CHANNEL SUBMISSIONS (+ DELETE) ----------------
-    window.reviewRonaldoSub = async function(subId, decision) {
-      const item = ronaldoSubsMap[subId];
-      if (!item) return;
-      const patch = { status: decision, reviewedAt: new Date().toISOString() };
-      await update(ref(db, `admin/ronaldoSubmissions/${subId}`), patch);
-      if (item.uid) {
-        await update(ref(db, `user_ronaldo_submissions/${item.uid}/${subId}`), patch);
-      }
-      showToast(`Ronaldo submission ${decision}.`, "success");
-    };
+    function startAdminListeners() {
+      $('accessGuard').classList.add('hidden');
+      $('adminMain').classList.remove('hidden');
 
-    window.deleteRonaldoSub = async function(subId) {
-      if (!confirm("Kya aap is Ronaldo channel submission ko Firebase se delete karna chahte hain?")) return;
-      const item = ronaldoSubsMap[subId];
-      await remove(ref(db, `admin/ronaldoSubmissions/${subId}`));
-      if (item?.uid) {
-        await remove(ref(db, `user_ronaldo_submissions/${item.uid}/${subId}`));
-      }
-      showToast("Ronaldo submission delete ho gayi.", "success");
-    };
+      onValue(ref(db, 'users'), s => { state.users = s.val() || {}; updateKPIs(); renderUsers(); renderLeaderboardAndChannel(); });
+      onValue(ref(db, 'admin/withdrawals'), s => { state.withdrawals = s.val() || {}; updateKPIs(); renderWithdrawals(); });
+      onValue(ref(db, 'admin/tasks'), s => { state.tasks = s.val() || {}; renderSimpleTasks(); });
+      onValue(ref(db, 'admin/taskSubmissions'), s => { state.taskSubmissions = s.val() || {}; updateKPIs(); renderSimpleTasks(); });
+      onValue(ref(db, 'review_tasks'), s => { state.reviewTasks = s.val() || {}; renderReviewSection(); });
+      onValue(ref(db, 'review_submissions'), s => { state.reviewSubmissions = s.val() || {}; updateKPIs(); renderReviewSection(); });
+      onValue(ref(db, 'admin/promotionOrders'), s => { state.promotions = s.val() || {}; updateKPIs(); renderPromotions(); });
+      onValue(ref(db, 'admin/gmailSubmissions'), s => { state.gmails = s.val() || {}; updateKPIs(); renderGmails(); });
+      onValue(ref(db, 'admin/islamicAdSubmissions'), s => { state.islamic = s.val() || {}; updateKPIs(); renderVipAndIslamic(); });
+      onValue(ref(db, 'admin/vipAdSubmissions'), s => { state.vip = s.val() || {}; updateKPIs(); renderVipAndIslamic(); });
+      onValue(ref(db, 'daily_earnings'), s => { state.dailyEarnings = s.val() || {}; renderLeaderboardAndChannel(); });
+      onValue(ref(db, 'admin/ronaldoChannelSubmissions'), s => { state.channelSubs = s.val() || {}; renderLeaderboardAndChannel(); });
+    }
 
-    function renderRonaldoSubs() {
-      const box = document.getElementById('ronaldo-submissions-list');
-      const entries = Object.entries(ronaldoSubsMap);
-      document.getElementById('ronaldo-sub-count').innerText = `${entries.length} Submissions`;
-
-      if (!entries.length) {
-        box.innerHTML = `<p class="text-center py-6 text-xs text-stone-400">Koi Ronaldo channel submission nahi aayi.</p>`;
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        $('guardMsg').textContent = 'Please log in first to access the Admin Panel.';
+        $('goLoginLink').classList.remove('hidden');
         return;
       }
 
-      box.innerHTML = entries.reverse().map(([id, item]) => `
-        <div class="rounded-2xl border border-stone-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-bold text-stone-800">${esc(item.email || "No Email")}</span>
-              ${statusBadgeHtml(item.status)}
-            </div>
-            <p class="text-[11px] text-stone-600 font-mono">Password: ${esc(item.password || "-")}</p>
-            <p class="text-[11px] text-stone-400">User: ${esc(item.userEmail || item.uid || "Unknown")}</p>
-          </div>
-          <div class="flex items-center gap-2 flex-wrap shrink-0">
-            <button type="button" onclick="reviewRonaldoSub('${escJs(id)}', 'Approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Approve</button>
-            <button type="button" onclick="reviewRonaldoSub('${escJs(id)}', 'Rejected')" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-[11px]">Reject</button>
-            <button type="button" onclick="deleteRonaldoSub('${escJs(id)}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold text-[11px] transition">
-              <i class="fa-solid fa-trash mr-1"></i> Delete
-            </button>
-          </div>
-        </div>
-      `).join("");
-    }
+      $('adminBadge').textContent = user.email || user.uid;
 
-    // ---------------- REALTIME LISTENERS ----------------
-    onValue(ref(db, "admin/offerTasks"), (snap) => {
-      offerTasksMap = snap.exists() ? (snap.val() || {}) : {};
-      renderOfferTasksAdmin();
-    });
+      let isAdmin = ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+      if (!isAdmin) {
+        try {
+          const admSnap = await get(ref(db, `admins/${user.uid}`));
+          if (admSnap.exists() && admSnap.val()) isAdmin = true;
+        } catch (_) {}
+      }
 
-    onValue(ref(db, "admin/offerTaskSubmissions"), (snap) => {
-      offerTaskSubsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderOfferTaskSubsAdmin();
-    });
-
-    onValue(ref(db, "admin/promotionOrders"), (snap) => {
-      promotionOrdersMap = snap.exists() ? (snap.val() || {}) : {};
-      renderPromotionOrders();
-    });
-
-    onValue(ref(db, "admin/vipAdsProofs"), (snap) => {
-      vipSubsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderVipOneByOne();
-    });
-
-    onValue(ref(db, "admin/islamicAdsProofs"), (snap) => {
-      islamicSubsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderIslamicSubs();
-    });
-
-    onValue(ref(db, "admin/ronaldoSubmissions"), (snap) => {
-      ronaldoSubsMap = snap.exists() ? (snap.val() || {}) : {};
-      renderRonaldoSubs();
+      if (isAdmin || sessionStorage.getItem('sabii_admin_unlocked') === '1') {
+        startAdminListeners();
+      } else {
+        $('guardMsg').textContent = `Logged in as ${user.email || user.uid}. Enter admin passkey or add UID under admins/${user.uid} in Firebase.`;
+        $('adminKeyBox').classList.remove('hidden');
+        $('unlockAdminBtn').onclick = () => {
+          if ($('adminPasskeyInput').value.trim() === ADMIN_PASSKEY) {
+            sessionStorage.setItem('sabii_admin_unlocked', '1');
+            startAdminListeners();
+          } else {
+            toast('Invalid admin passkey.');
+          }
+        };
+      }
     });
   </script>
 </body>
