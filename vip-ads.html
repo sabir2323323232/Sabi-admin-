@@ -1,288 +1,339 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sabii - Admin VIP Click Ads Proof</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sabii: {
-              gold: '#C5A059',
-              lightgold: '#E5D3B3',
-              darkgold: '#A37F38',
-              accent: '#D4AF37',
-              bg: '#FAF9F6',
-            }
-          },
-          fontFamily: {
-            brand: ['Cormorant Garamond', 'serif'],
-            sans: ['Montserrat', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    body {
-      background-color: #FAF9F6;
-      font-family: 'Montserrat', sans-serif;
-      min-height: 100vh;
-    }
-    .sabii-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(197, 160, 89, 0.25);
-      box-shadow: 0 10px 30px rgba(197, 160, 89, 0.06);
-    }
-    .sabii-gold-text {
-      background: linear-gradient(135deg, #A37F38 0%, #C5A059 50%, #D4AF37 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .vip-header {
-      background: linear-gradient(135deg, #1C1917 0%, #44403C 50%, #1C1917 100%);
-      border-bottom: 2px solid #D4AF37;
-      color: #FFFFFF;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sabii - VIP Ads Admin (Approve / Reject / Delete)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.hidden{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#faf7f1;color:#292524;overflow-x:hidden}
+.gold{color:#a37f38}
+.card{background:#fff;border:1px solid #e8d9bb;border-radius:18px;box-shadow:0 5px 18px #a37f3810}
+.btn{background:linear-gradient(120deg,#c5a059,#a37f38);color:#fff;transition:opacity .2s,transform .15s}
+.btn:hover:not(:disabled){opacity:.95;transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.muted{color:#78716c}
+.vip-banner{background:linear-gradient(135deg,#2e1065,#4c1d95 55%,#7e22ce);color:#fff;border:1.5px solid #d8b4fe;border-radius:18px}
+</style>
 </head>
-<body class="flex flex-col min-h-screen text-stone-800">
+<body class="min-h-screen pb-10">
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+<!-- Toast -->
+<div id="toast" class="hidden fixed top-20 right-4 z-[95] bg-stone-900 text-amber-100 border border-purple-400/50 px-4 py-3 rounded-xl text-xs font-semibold max-w-sm shadow-xl"></div>
 
-  <!-- Image Modal Viewer -->
-  <div id="image-modal" class="fixed inset-0 z-50 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center hidden p-4" onclick="closeImageModal()">
-    <div class="relative max-w-xl w-full bg-white rounded-3xl p-4 shadow-2xl text-center" onclick="event.stopPropagation()">
-      <button onclick="closeImageModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center font-bold">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <h3 class="font-bold text-sm text-stone-800 mb-3">VIP Ad Screenshot Proof</h3>
-      <img id="modal-img" src="" alt="VIP Proof" class="max-h-[70vh] w-auto mx-auto rounded-xl border border-sabii-gold/30">
-    </div>
+<!-- Screenshot Modal -->
+<div id="proofModal" class="hidden fixed inset-0 z-[90] bg-black/80 flex items-center justify-center p-4" onclick="closeProofModal()">
+ <div class="bg-white rounded-2xl p-4 max-w-xl w-full space-y-3 shadow-2xl" onclick="event.stopPropagation()">
+  <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+   <span id="proofModalTitle" class="text-xs font-bold text-stone-800">VIP Ad Screenshot</span>
+   <button type="button" onclick="closeProofModal()" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">Close</button>
+  </div>
+  <img id="proofModalImg" src="" alt="VIP Screenshot" class="w-full max-h-[75vh] object-contain rounded-xl bg-stone-100">
+ </div>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-amber-200">
+ <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+  <div class="flex items-center gap-2">
+   <span class="w-10 h-10 rounded-xl btn flex items-center justify-center text-lg font-bold">S</span>
+   <div>
+    <b class="text-lg gold leading-none block">VIP Ads Admin</b>
+    <small class="text-[9px] muted uppercase tracking-wider">Approve • Reject • Delete</small>
+   </div>
+  </div>
+  <div class="flex items-center gap-2">
+   <a href="vip-ads.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-purple-50 border border-purple-200 text-purple-900 text-xs font-bold flex items-center gap-1.5">
+    <i class="fa-solid fa-crown"></i> VIP Ads Page
+   </a>
+   <a href="admin.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5">
+    <i class="fa-solid fa-gauge"></i> Master Admin
+   </a>
+  </div>
+ </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+ <!-- Hero -->
+ <section class="vip-banner p-4 flex items-center justify-between gap-3">
+  <div>
+   <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-purple-100 text-[10px] font-bold">
+    <i class="fa-solid fa-crown text-yellow-300"></i> VIP Submissions Control
+   </span>
+   <h1 class="text-base sm:text-lg font-bold mt-1">VIP Ads Screenshot Approval Panel</h1>
+   <p class="text-[11px] text-purple-100/90">Har approved VIP ad par user ke wallet mein <strong>Rs 1.00</strong> credit hota hai. Reject ya Delete bhi kar sakte hain.</p>
+  </div>
+  <i class="fa-solid fa-shield-halved text-3xl text-yellow-300 shrink-0"></i>
+ </section>
+
+ <!-- Stats -->
+ <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Total Submissions</span>
+   <strong id="stTotal" class="text-base font-bold text-stone-800">0</strong>
+  </div>
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Pending</span>
+   <strong id="stPending" class="text-base font-bold text-amber-700">0</strong>
+  </div>
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Approved</span>
+   <strong id="stApproved" class="text-base font-bold text-emerald-700">0</strong>
+  </div>
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Rejected</span>
+   <strong id="stRejected" class="text-base font-bold text-rose-700">0</strong>
+  </div>
+ </div>
+
+ <!-- Filter & List -->
+ <section class="card p-4 sm:p-5 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
+   <h2 class="text-sm sm:text-base font-bold text-stone-800">VIP Ad Submissions</h2>
+   <div class="flex items-center gap-2 flex-wrap">
+    <input type="text" id="searchInput" placeholder="Search user, ad # or UID..." class="px-3 py-1.5 rounded-xl border border-amber-200 text-xs">
+    <select id="statusFilter" class="px-3 py-1.5 rounded-xl border border-amber-200 text-xs font-bold bg-white">
+     <option value="all" selected>All Status</option>
+     <option value="Pending">Pending</option>
+     <option value="Approved">Approved</option>
+     <option value="Rejected">Rejected</option>
+    </select>
+   </div>
   </div>
 
-  <!-- Top Header -->
-  <header class="vip-header sticky top-0 z-40 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-brand font-bold text-xl">
-          S
-        </div>
-        <div>
-          <h1 class="font-brand text-xl font-bold text-amber-300 leading-none">VIP Click Ads Proof Control</h1>
-          <span class="text-[9px] text-stone-300 uppercase tracking-widest">Master Admin Panel</span>
-        </div>
-      </div>
-      <a href="admin-dashboard.html" class="py-2 px-3.5 rounded-xl bg-stone-800 border border-amber-400/30 text-amber-300 hover:bg-stone-700 transition text-xs font-bold flex items-center gap-2">
-        <i class="fa-solid fa-arrow-left"></i> Dashboard
-      </a>
+  <div id="vipSubList" class="space-y-3">
+   <p class="text-xs muted text-center py-6">Loading VIP submissions...</p>
+  </div>
+ </section>
+
+</main>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+import {
+ getDatabase,
+ ref,
+ onValue,
+ set,
+ push,
+ update,
+ remove,
+ runTransaction
+} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
+
+const firebaseConfig = {
+ apiKey: 'AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4',
+ authDomain: 'sabi-3ea84.firebaseapp.com',
+ databaseURL: 'https://sabi-3ea84-default-rtdb.firebaseio.com',
+ projectId: 'sabi-3ea84',
+ storageBucket: 'sabi-3ea84.firebasestorage.app',
+ messagingSenderId: '124632688151',
+ appId: '1:124632688151:web:b4804b0cc7f301d30d9e52'
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+const money = n => 'Rs ' + Number(n || 0).toLocaleString('en-PK', {
+ minimumFractionDigits: 2,
+ maximumFractionDigits: 2
+});
+
+function toast(msg) {
+ const el = $('toast');
+ el.textContent = msg;
+ el.classList.remove('hidden');
+ clearTimeout(window._vipToast);
+ window._vipToast = setTimeout(() => el.classList.add('hidden'), 3800);
+}
+
+window.openProofModal = (src, title = 'VIP Ad Screenshot') => {
+ if (!src) return toast('No screenshot attached.');
+ $('proofModalImg').src = src;
+ $('proofModalTitle').textContent = title;
+ $('proofModal').classList.remove('hidden');
+};
+window.closeProofModal = () => {
+ $('proofModal').classList.add('hidden');
+ $('proofModalImg').src = '';
+};
+
+let submissionsMap = {};
+
+async function creditReward(uid, amount, label) {
+ const amt = Number(amount || 1.00);
+ if (!uid || amt <= 0) return;
+ await runTransaction(ref(db, `users/${uid}/balance`), bal => {
+  return Number(((Number(bal || 0)) + amt).toFixed(4));
+ });
+ const earnRef = push(ref(db, `user_earnings/${uid}`));
+ await set(earnRef, {
+  source: label,
+  amount: amt,
+  timestamp: new Date().toISOString()
+ });
+}
+
+function renderList() {
+ const all = Object.entries(submissionsMap || {})
+  .filter(([, v]) => v && typeof v === 'object')
+  .map(([id, v]) => ({ id, ...v }))
+  .sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+
+ const pendingCount = all.filter(x => String(x.status || 'Pending').toLowerCase() === 'pending').length;
+ const approvedCount = all.filter(x => String(x.status || '').toLowerCase() === 'approved').length;
+ const rejectedCount = all.filter(x => String(x.status || '').toLowerCase() === 'rejected').length;
+
+ $('stTotal').textContent = String(all.length);
+ $('stPending').textContent = String(pendingCount);
+ $('stApproved').textContent = String(approvedCount);
+ $('stRejected').textContent = String(rejectedCount);
+
+ const q = ($('searchInput').value || '').trim().toLowerCase();
+ const stFilter = $('statusFilter').value;
+
+ const filtered = all.filter(item => {
+  const st = String(item.status || 'Pending');
+  if (stFilter !== 'all' && st.toLowerCase() !== stFilter.toLowerCase()) return false;
+  if (!q) return true;
+  const hay = `${item.userName || ''} ${item.userEmail || ''} ${item.uid || ''} ${item.adNumber || ''} ${item.adId || ''}`.toLowerCase();
+  return hay.includes(q);
+ });
+
+ if (!filtered.length) {
+  $('vipSubList').innerHTML = '<p class="text-xs muted text-center py-6">No matching VIP submissions found.</p>';
+  return;
+ }
+
+ $('vipSubList').innerHTML = filtered.map(item => {
+  const st = String(item.status || 'Pending');
+  const lower = st.toLowerCase();
+  const badgeCls = lower === 'approved'
+   ? 'bg-emerald-100 text-emerald-800'
+   : (lower === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
+
+  return `
+   <div class="p-3.5 rounded-2xl bg-stone-50 border border-purple-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+    <div class="space-y-1">
+     <div class="flex items-center gap-2 flex-wrap">
+      <b class="text-stone-900 text-sm"><i class="fa-solid fa-crown text-purple-700 mr-1"></i>VIP Ad #${esc(item.adNumber ?? '')}</b>
+      <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 text-[10px] font-bold">${money(item.rewardAmount || 1.00)}</span>
+      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${esc(st)}</span>
+      ${item.rewarded ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">Credited</span>' : ''}
+     </div>
+     <p class="text-stone-700">User: <b>${esc(item.userName || 'Member')}</b> • <span class="text-[11px] muted">${esc(item.userEmail || item.uid || '')}</span></p>
+     <p class="text-[10px] muted">${item.timestamp ? new Date(item.timestamp).toLocaleString() : ''} • UID: ${esc(item.uid || '-')}</p>
     </div>
-  </header>
 
-  <!-- Main Content Area -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-    
-    <div class="sabii-card rounded-3xl p-6 bg-white space-y-4 shadow-sm">
-      <div class="flex items-center justify-between border-b border-sabii-gold/20 pb-3">
-        <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-          <i class="fa-solid fa-crown text-amber-500"></i> VIP Ad Submissions & Proofs
-        </h2>
-        <span id="proof-count" class="text-[10px] text-amber-700 font-bold bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">Loading...</span>
-      </div>
-
-      <!-- Table Container -->
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="border-b border-stone-200 text-stone-400 uppercase text-[10px]">
-              <th class="py-3 px-3">Screenshot</th>
-              <th class="py-3 px-3">Ad Info</th>
-              <th class="py-3 px-3">User UID</th>
-              <th class="py-3 px-3">Status</th>
-              <th class="py-3 px-3 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="proof-table-body">
-            <tr>
-              <td colspan="5" class="text-center py-12 text-stone-400 text-xs">
-                <i class="fa-solid fa-spinner fa-spin text-amber-500 text-xl mb-2"></i>
-                <p>Loading VIP submissions...</p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <div class="flex items-center gap-2 flex-wrap shrink-0">
+     ${item.screenshotUrl
+       ? `<button type="button" data-view-id="${esc(item.id)}" class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-950 font-bold flex items-center gap-1"><i class="fa-solid fa-image"></i> View Proof</button>`
+       : `<span class="text-[10px] muted px-2">No Image</span>`}
+     <button type="button" data-approve-id="${esc(item.id)}" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-1"><i class="fa-solid fa-check"></i> Approve</button>
+     <button type="button" data-reject-id="${esc(item.id)}" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold flex items-center gap-1"><i class="fa-solid fa-xmark"></i> Reject</button>
+     <button type="button" data-delete-id="${esc(item.id)}" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold flex items-center gap-1"><i class="fa-solid fa-trash"></i> Delete</button>
     </div>
+   </div>
+  `;
+ }).join('');
 
-  </main>
+ document.querySelectorAll('[data-view-id]').forEach(btn => {
+  btn.onclick = () => {
+   const rec = submissionsMap[btn.dataset.viewId];
+   openProofModal(rec?.screenshotUrl, `VIP Ad #${rec?.adNumber || ''} — ${rec?.userName || 'User'}`);
+  };
+ });
 
-  <!-- Footer -->
-  <footer class="p-3 text-center border-t border-stone-100 bg-white text-[10px] text-stone-400 shadow-inner">
-    &copy; Sabii Application. Master Admin Panel.
-  </footer>
-
-  <!-- Firebase Logic & Scripts -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, onValue, update, get, remove, set, push } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
-      authDomain: "sabi-3ea84.firebaseapp.com",
-      projectId: "sabi-3ea84",
-      storageBucket: "sabi-3ea84.firebasestorage.app",
-      messagingSenderId: "124632688151",
-      appId: "1:124632688151:web:b4804b0cc7f301d30d9e52",
-      measurementId: "G-837LHT24Y3"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-
-    window.showToast = function(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const bgColor = type === 'success' ? 'bg-stone-900 border-sabii-gold text-sabii-lightgold' : 'bg-red-900 border-red-500 text-white';
-      toast.className = `p-3.5 rounded-xl border ${bgColor} shadow-xl text-xs font-semibold flex items-center justify-between gap-3`;
-      toast.innerHTML = `<span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 4000);
-    };
-
-    window.openImageModal = function(url) {
-      document.getElementById('modal-img').src = url;
-      document.getElementById('image-modal').classList.remove('hidden');
-    };
-
-    window.closeImageModal = function() {
-      document.getElementById('image-modal').classList.add('hidden');
-    };
-
-    // Fetch Submissions from `admin/vipAdSubmissions`
-    const submissionsRef = ref(db, 'admin/vipAdSubmissions');
-    onValue(submissionsRef, (snapshot) => {
-      const tbody = document.getElementById('proof-table-body');
-      const countEl = document.getElementById('proof-count');
-      tbody.innerHTML = "";
-
-      if (!snapshot.exists()) {
-        countEl.innerText = "0 Submissions";
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-12 text-stone-400 text-xs">Koi VIP ad proof mojood nahi hai.</td></tr>`;
-        return;
-      }
-
-      let count = 0;
-      snapshot.forEach((childSnap) => {
-        count++;
-        const item = childSnap.val();
-        const key = childSnap.key;
-        const uid = item.uid;
-        const adKey = item.adId || `vip_ad_${item.adNumber}`;
-
-        let statusClass = "bg-amber-100 text-amber-800";
-        if (item.status === 'Approved') statusClass = "bg-emerald-100 text-emerald-800";
-        else if (item.status === 'Rejected') statusClass = "bg-red-100 text-red-800";
-
-        const tr = document.createElement('tr');
-        tr.className = "border-b border-stone-100 hover:bg-stone-50 transition";
-        tr.innerHTML = `
-          <td class="py-3 px-3">
-            <img src="${item.photo || 'https://via.placeholder.com/150'}" alt="Proof" class="w-12 h-12 rounded-xl object-cover border border-amber-400/40 cursor-pointer hover:scale-105 transition" onclick="openImageModal('${item.photo}')">
-          </td>
-          <td class="py-3 px-3">
-            <span class="font-bold text-stone-800 block">VIP Ad #${item.adNumber || 'N/A'}</span>
-            <span class="text-[10px] text-stone-400">${new Date(item.timestamp || Date.now()).toLocaleDateString()}</span>
-          </td>
-          <td class="py-3 px-3">
-            <span class="text-stone-700">UID: ${uid ? uid.substring(0, 10) + '...' : 'N/A'}</span>
-          </td>
-          <td class="py-3 px-3">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${statusClass}">
-              ${item.status || 'Pending'}
-            </span>
-          </td>
-          <td class="py-3 px-3 text-right space-x-1">
-            <button onclick="handleVipStatus('${key}', '${uid}', '${adKey}', 'Approved', ${item.rewardCredited || false})" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold transition">
-              Approve
-            </button>
-            <button onclick="handleVipStatus('${key}', '${uid}', '${adKey}', 'Rejected', true)" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold transition">
-              Reject
-            </button>
-            <button onclick="deleteVipSubmission('${key}', '${uid}', '${adKey}')" class="px-2 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold transition">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-      countEl.innerText = `${count} Submissions`;
+ document.querySelectorAll('[data-approve-id]').forEach(btn => {
+  btn.onclick = async () => {
+   const id = btn.dataset.approveId;
+   const rec = submissionsMap[id];
+   if (!rec) return;
+   btn.disabled = true;
+   try {
+    await update(ref(db, `admin/vipAdSubmissions/${id}`), {
+     status: 'Approved',
+     reviewedAt: new Date().toISOString()
     });
+    if (rec.uid) {
+     await update(ref(db, `user_vip_submissions/${rec.uid}/${id}`), {
+      status: 'Approved'
+     }).catch(() => {});
+     if (!rec.rewarded) {
+      await creditReward(rec.uid, rec.rewardAmount || 1.00, `VIP Ad #${rec.adNumber}`);
+      await update(ref(db, `admin/vipAdSubmissions/${id}`), { rewarded: true });
+     }
+    }
+    toast(`VIP Ad #${rec.adNumber} approved & Rs ${Number(rec.rewardAmount || 1).toFixed(2)} credited!`);
+   } catch (err) {
+    toast('Approve error: ' + err.message);
+   } finally {
+    btn.disabled = false;
+   }
+  };
+ });
 
-    // Approve / Reject Handler & Credit Rs 0.20
-    window.handleVipStatus = async function(key, uid, adKey, status, alreadyCredited) {
-      try {
-        await update(ref(db, `admin/vipAdSubmissions/${key}`), { status: status });
-        if (uid && adKey) {
-          await update(ref(db, `user_vip_submissions/${uid}/${adKey}`), { status: status });
-        }
+ document.querySelectorAll('[data-reject-id]').forEach(btn => {
+  btn.onclick = async () => {
+   const id = btn.dataset.rejectId;
+   const rec = submissionsMap[id];
+   if (!rec) return;
+   btn.disabled = true;
+   try {
+    await update(ref(db, `admin/vipAdSubmissions/${id}`), {
+     status: 'Rejected',
+     reviewedAt: new Date().toISOString()
+    });
+    if (rec.uid) {
+     await update(ref(db, `user_vip_submissions/${rec.uid}/${id}`), {
+      status: 'Rejected'
+     }).catch(() => {});
+    }
+    toast(`VIP Ad #${rec.adNumber} rejected.`);
+   } catch (err) {
+    toast('Reject error: ' + err.message);
+   } finally {
+    btn.disabled = false;
+   }
+  };
+ });
 
-        // If Approved and reward not yet credited, add Rs 0.20 to user balance
-        if (status === 'Approved' && !alreadyCredited && uid) {
-          const userRef = ref(db, `users/${uid}`);
-          const userSnap = await get(userRef);
-          if (userSnap.exists()) {
-            const oldBal = parseFloat(userSnap.val().balance || 0);
-            const newBal = parseFloat((oldBal + 0.20).toFixed(2));
-            await update(userRef, { balance: newBal });
+ document.querySelectorAll('[data-delete-id]').forEach(btn => {
+  btn.onclick = async () => {
+   const id = btn.dataset.deleteId;
+   const rec = submissionsMap[id];
+   if (!rec) return;
+   btn.disabled = true;
+   try {
+    await remove(ref(db, `admin/vipAdSubmissions/${id}`));
+    if (rec.uid) {
+     await remove(ref(db, `user_vip_submissions/${rec.uid}/${id}`)).catch(() => {});
+    }
+    toast(`VIP Ad #${rec.adNumber} submission deleted.`);
+   } catch (err) {
+    toast('Delete error: ' + err.message);
+   } finally {
+    btn.disabled = false;
+   }
+  };
+ });
+}
 
-            const earnRef = push(ref(db, `user_earnings/${uid}`));
-            await set(earnRef, {
-              source: `VIP Ad Reward`,
-              amount: 0.20,
-              timestamp: new Date().toISOString()
-            });
-          }
+$('searchInput').addEventListener('input', renderList);
+$('statusFilter').addEventListener('change', renderList);
 
-          await update(ref(db, `admin/vipAdSubmissions/${key}`), { rewardCredited: true });
-          await update(ref(db, `user_vip_submissions/${uid}/${adKey}`), { rewardCredited: true });
-        }
-
-        showToast(`VIP submission successfully ${status.toLowerCase()} kar di gayi!`, "success");
-      } catch (err) {
-        console.error(err);
-        showToast("Status update karne me masla aya!", "error");
-      }
-    };
-
-    // Delete Submission
-    window.deleteVipSubmission = async function(key, uid, adKey) {
-      if (confirm("Kya aap is submission ko delete karna chahte hain?")) {
-        try {
-          await remove(ref(db, `admin/vipAdSubmissions/${key}`));
-          if (uid && adKey) {
-            await remove(ref(db, `user_vip_submissions/${uid}/${adKey}`));
-          }
-          showToast("Submission delete kar di gayi!", "success");
-        } catch (err) {
-          console.error(err);
-          showToast("Delete karne me masla aya!", "error");
-        }
-      }
-    };
-  </script>
+onValue(ref(db, 'admin/vipAdSubmissions'), snap => {
+ submissionsMap = snap.exists() ? (snap.val() || {}) : {};
+ renderList();
+});
+</script>
 </body>
 </html>
