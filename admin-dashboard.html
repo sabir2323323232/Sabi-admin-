@@ -99,7 +99,7 @@
   <!-- Main Admin Workspace -->
   <main id="adminMain" class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
 
-    <!-- All Site Pages Quick Launch Bar (Sab New Tab Mein Open Honge) -->
+    <!-- All Site Pages Quick Launch Bar -->
     <section class="card p-3 space-y-2">
       <div class="flex items-center justify-between">
         <span class="text-[10px] font-bold uppercase tracking-wider text-stone-600">
@@ -158,6 +158,7 @@
       <button type="button" data-tab="reviews" class="tab-btn"><i class="fa-solid fa-star mr-1"></i>Review Work</button>
       <button type="button" data-tab="promotions" class="tab-btn"><i class="fa-solid fa-bullhorn mr-1"></i>Promotions</button>
       <button type="button" data-tab="leaderboard" class="tab-btn"><i class="fa-solid fa-trophy mr-1"></i>Leaderboard & Ronaldo</button>
+      <button type="button" data-tab="cleaner" class="tab-btn"><i class="fa-solid fa-broom mr-1"></i>Screenshot Cleaner</button>
     </div>
 
     <!-- TAB 1: USERS (10 BY 10) -->
@@ -290,14 +291,91 @@
     </section>
 
     <!-- TAB 8: LEADERBOARD & RONALDO CHANNEL -->
-    <section id="tab-leaderboard" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div class="card p-4 space-y-3">
-        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Today's Leaderboard & Winner</h2>
-        <div id="leaderboardList" class="space-y-2 max-h-[450px] overflow-y-auto"></div>
+    <section id="tab-leaderboard" class="hidden space-y-4">
+      <!-- Active Dashboard Winner Banner -->
+      <div id="currentWinnerBanner" class="card p-4 border-2 border-amber-400 bg-amber-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-bold uppercase">Dashboard Live Winner</span>
+          <p id="currentWinnerText" class="text-sm font-bold text-stone-900 mt-1">Loading winner...</p>
+        </div>
+        <span id="currentWinnerDay" class="text-[11px] font-bold muted"></span>
       </div>
-      <div class="card p-4 space-y-3">
-        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Ronaldo Channel Submissions (View / Delete)</h2>
-        <div id="channelSubsList" class="space-y-2 max-h-[450px] overflow-y-auto"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="card p-4 space-y-3">
+          <div class="border-b border-amber-100 pb-2">
+            <h2 class="text-sm sm:text-base font-bold text-stone-800">Leaderboard Winner Select & Add Balance</h2>
+            <p class="text-[11px] muted">Kisi bhi user ko Winner select karein (Dashboard par wahi show hoga) aur bonus balance bhi add karein.</p>
+          </div>
+          <div id="leaderboardList" class="space-y-2.5 max-h-[480px] overflow-y-auto"></div>
+        </div>
+        <div class="card p-4 space-y-3">
+          <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Ronaldo Channel Submissions (View / Delete)</h2>
+          <div id="channelSubsList" class="space-y-2 max-h-[480px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 9: SCREENSHOT CLEANER (VIP, ISLAMIC, TASK, REVIEW) -->
+    <section id="tab-cleaner" class="hidden card p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-100 pb-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-stone-800">Old Screenshots Cleaner (VIP, Islamic, Task, Review)</h2>
+          <p class="text-[11px] muted">Firebase se purane screenshots delete karein taake database fast aur clean rahe.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="cleanerAgeSelect" class="inp !w-auto text-xs font-bold">
+            <option value="all" selected>All Screenshots (Any Age)</option>
+            <option value="1">Older than 1 Day</option>
+            <option value="3">Older than 3 Days</option>
+            <option value="7">Older than 7 Days</option>
+          </select>
+          <button type="button" id="cleanAllOldBtn" class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">
+            <i class="fa-solid fa-broom mr-1"></i>Clean All Old Screenshots
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-purple-50/50 border border-purple-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <b class="text-purple-900">VIP Ads Screenshots</b>
+            <span id="countVipShots" class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 text-[10px] font-bold">0</span>
+          </div>
+          <p class="text-[11px] muted">Path: <code>admin/vipAdSubmissions</code></p>
+          <button type="button" data-clean-cat="vip" class="w-full py-1.5 rounded-xl bg-purple-700 text-white text-[11px] font-bold">Clean VIP Screenshots</button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <b class="text-emerald-900">Islamic Ads Screenshots</b>
+            <span id="countIslamicShots" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-bold">0</span>
+          </div>
+          <p class="text-[11px] muted">Path: <code>admin/islamicAdSubmissions</code></p>
+          <button type="button" data-clean-cat="islamic" class="w-full py-1.5 rounded-xl bg-emerald-700 text-white text-[11px] font-bold">Clean Islamic Screenshots</button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-sky-50/50 border border-sky-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <b class="text-sky-900">Task Screenshots</b>
+            <span id="countTaskShots" class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-bold">0</span>
+          </div>
+          <p class="text-[11px] muted">Path: <code>admin/taskSubmissions</code></p>
+          <button type="button" data-clean-cat="task" class="w-full py-1.5 rounded-xl bg-sky-700 text-white text-[11px] font-bold">Clean Task Screenshots</button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <b class="text-amber-950">Review Screenshots</b>
+            <span id="countReviewShots" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 text-[10px] font-bold">0</span>
+          </div>
+          <p class="text-[11px] muted">Path: <code>review_submissions</code></p>
+          <button type="button" data-clean-cat="review" class="w-full py-1.5 rounded-xl bg-amber-700 text-white text-[11px] font-bold">Clean Review Screenshots</button>
+        </div>
+      </div>
+
+      <div id="cleanerLog" class="p-3 rounded-xl bg-stone-900 text-amber-100 text-[11px] font-mono max-h-40 overflow-y-auto">
+        Ready. Select age filter and clean VIP, Islamic, Task, or Review screenshots from Firebase.
       </div>
     </section>
 
@@ -352,6 +430,13 @@
       window._adminToast = setTimeout(() => el.classList.add('hidden'), 4000);
     }
 
+    function logCleaner(msg) {
+      const box = $('cleanerLog');
+      if (!box) return;
+      const time = new Date().toLocaleTimeString();
+      box.innerHTML = `<div>[${esc(time)}] ${esc(msg)}</div>` + box.innerHTML;
+    }
+
     window.openImgModal = (src, title = 'Proof Screenshot') => {
       if (!src) return toast('No screenshot image attached.');
       $('imgModalSrc').src = src;
@@ -389,7 +474,9 @@
       islamic: {},
       vip: {},
       dailyEarnings: {},
-      channelSubs: {}
+      channelSubs: {},
+      winnerByDay: {},
+      currentWinner: null
     };
 
     function updateKPIs() {
@@ -1075,35 +1162,81 @@
       });
     }
 
-    // 8. LEADERBOARD & RONALDO CHANNEL
+    // 8. LEADERBOARD (SELECT WINNER + ADD BALANCE) & RONALDO CHANNEL
     function renderLeaderboardAndChannel() {
       const today = pkDay();
+      const activeWin = state.winnerByDay?.[today] || state.currentWinner || null;
+      $('currentWinnerDay').textContent = `Date: ${today}`;
+      if (activeWin && activeWin.name) {
+        $('currentWinnerText').innerHTML = `<i class="fa-solid fa-crown text-amber-600 mr-1"></i>${esc(activeWin.name)} <span class="text-xs font-normal muted">(${esc(activeWin.uid || '')}) • Earnings: ${money(activeWin.amount || 0)}</span>`;
+      } else {
+        $('currentWinnerText').textContent = 'No winner selected yet for today.';
+      }
+
       const dayMap = state.dailyEarnings?.[today] || {};
       const rows = Object.entries(dayMap)
         .filter(([, v]) => v && typeof v === 'object')
-        .map(([uid, v]) => ({ uid, name: v.name || state.users[uid]?.name || 'Member', amount: Number(v.amount || 0) }))
+        .map(([uid, v]) => ({
+          uid,
+          name: v.name || state.users[uid]?.name || 'Member',
+          amount: Number(v.amount || 0),
+          walletBal: Number(state.users[uid]?.balance || 0)
+        }))
         .sort((a, b) => b.amount - a.amount);
 
-      $('leaderboardList').innerHTML = rows.length ? rows.map((r, idx) => `
-        <div class="p-2.5 rounded-xl bg-stone-50 border border-amber-200/70 flex items-center justify-between text-xs">
-          <div>
-            <span class="font-bold gold">#${idx + 1}</span>
-            <b class="text-stone-800 ml-1">${esc(r.name)}</b>
-            <span class="block text-[10px] text-emerald-700 font-bold">${money(r.amount)}</span>
+      $('leaderboardList').innerHTML = rows.length ? rows.map((r, idx) => {
+        const isCurrentWin = activeWin && activeWin.uid === r.uid;
+        return `
+          <div class="p-3 rounded-xl ${isCurrentWin ? 'bg-amber-50 border-2 border-amber-400' : 'bg-stone-50 border border-amber-200/70'} space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="font-bold gold">#${idx + 1}</span>
+                <b class="text-stone-900 ml-1">${esc(r.name)}</b>
+                ${isCurrentWin ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-bold">WINNER ON DASHBOARD</span>' : ''}
+                <span class="block text-[10px] text-emerald-700 font-bold">Today Earned: ${money(r.amount)} • Wallet Balance: ${money(r.walletBal)}</span>
+              </div>
+              <button data-set-win-uid="${esc(r.uid)}" data-set-win-name="${esc(r.name)}" data-set-win-amt="${r.amount}" class="px-2.5 py-1.5 rounded-lg btn text-[11px] font-bold shrink-0">
+                <i class="fa-solid fa-crown mr-1"></i>Set Winner
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5 pt-1 border-t border-amber-100">
+              <input type="number" step="0.1" min="0.1" placeholder="Bonus Rs (e.g. 50)" data-win-bonus-uid="${esc(r.uid)}" class="inp !py-1 !text-[11px] flex-1">
+              <button data-add-win-bal="${esc(r.uid)}" data-win-user-name="${esc(r.name)}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shrink-0">
+                <i class="fa-solid fa-plus mr-1"></i>Add Balance
+              </button>
+            </div>
           </div>
-          <button data-set-win-uid="${esc(r.uid)}" data-set-win-name="${esc(r.name)}" data-set-win-amt="${r.amount}" class="px-2.5 py-1 rounded-lg btn text-[11px] font-bold">Set Winner</button>
-        </div>
-      `).join('') : '<p class="text-xs muted text-center py-4">No daily earnings today.</p>';
+        `;
+      }).join('') : '<p class="text-xs muted text-center py-4">No daily earnings today.</p>';
 
       document.querySelectorAll('[data-set-win-uid]').forEach(b => {
         b.onclick = async () => {
-          await set(ref(db, `leaderboard_winner/${today}`), {
+          const payload = {
             uid: b.dataset.setWinUid,
             name: b.dataset.setWinName,
             amount: Number(b.dataset.setWinAmt || 0),
+            date: today,
             updatedAt: new Date().toISOString()
-          });
-          toast(`Today's winner set to ${b.dataset.setWinName}!`);
+          };
+          await Promise.all([
+            set(ref(db, `leaderboard_winner/${today}`), payload),
+            set(ref(db, 'leaderboard_winner/current'), payload),
+            set(ref(db, 'admin/leaderboardWinner'), payload)
+          ]);
+          toast(`Dashboard winner set to ${b.dataset.setWinName}!`);
+        };
+      });
+
+      document.querySelectorAll('[data-add-win-bal]').forEach(b => {
+        b.onclick = async () => {
+          const uid = b.dataset.addWinBal;
+          const uName = b.dataset.winUserName;
+          const inp = document.querySelector(`[data-win-bonus-uid="${uid}"]`);
+          const bonus = parseFloat(inp?.value || '0');
+          if (!uid || isNaN(bonus) || bonus <= 0) return toast('Enter valid bonus amount (> 0).');
+          await creditUserBalance(uid, bonus, `Leaderboard Winner Bonus (${today})`);
+          inp.value = '';
+          toast(`Rs ${bonus} added to ${uName}'s balance!`);
         };
       });
 
@@ -1131,20 +1264,125 @@
       });
     }
 
+    // 9. SCREENSHOT CLEANER (VIP, ISLAMIC, TASK, REVIEW)
+    function isOldEnough(item, minDays) {
+      if (minDays === 'all') return true;
+      const days = Number(minDays || 0);
+      if (!days) return true;
+      const rawDate = item?.createdAt || item?.submittedAt || item?.timestamp || item?.date;
+      if (!rawDate) return false;
+      const ts = new Date(rawDate).getTime();
+      if (isNaN(ts)) return false;
+      const ageMs = Date.now() - ts;
+      return ageMs >= days * 24 * 60 * 60 * 1000;
+    }
+
+    function updateCleanerCounts() {
+      const vipShots = Object.values(state.vip || {}).filter(v => v && v.screenshotUrl).length;
+      const islShots = Object.values(state.islamic || {}).filter(v => v && v.screenshotUrl).length;
+      const taskShots = Object.values(state.taskSubmissions || {}).filter(v => v && v.photo).length;
+      const revShots = Object.values(state.reviewSubmissions || {}).filter(v => v && v.screenshot).length;
+
+      if ($('countVipShots')) $('countVipShots').textContent = String(vipShots);
+      if ($('countIslamicShots')) $('countIslamicShots').textContent = String(islShots);
+      if ($('countTaskShots')) $('countTaskShots').textContent = String(taskShots);
+      if ($('countReviewShots')) $('countReviewShots').textContent = String(revShots);
+    }
+
+    async function cleanCategoryScreenshots(category, minDays) {
+      let deletedCount = 0;
+
+      if (category === 'vip') {
+        const entries = Object.entries(state.vip || {});
+        for (const [id, item] of entries) {
+          if (item && item.screenshotUrl && isOldEnough(item, minDays)) {
+            await remove(ref(db, `admin/vipAdSubmissions/${id}/screenshotUrl`)).catch(() => {});
+            if (item.uid) {
+              await remove(ref(db, `user_vip_submissions/${item.uid}/${id}/screenshotUrl`)).catch(() => {});
+            }
+            deletedCount++;
+          }
+        }
+        logCleaner(`VIP Ads: ${deletedCount} screenshot(s) removed from Firebase.`);
+      } else if (category === 'islamic') {
+        const entries = Object.entries(state.islamic || {});
+        for (const [id, item] of entries) {
+          if (item && item.screenshotUrl && isOldEnough(item, minDays)) {
+            await remove(ref(db, `admin/islamicAdSubmissions/${id}/screenshotUrl`)).catch(() => {});
+            if (item.uid) {
+              await remove(ref(db, `user_islamic_submissions/${item.uid}/${id}/screenshotUrl`)).catch(() => {});
+            }
+            deletedCount++;
+          }
+        }
+        logCleaner(`Islamic Ads: ${deletedCount} screenshot(s) removed from Firebase.`);
+      } else if (category === 'task') {
+        const entries = Object.entries(state.taskSubmissions || {});
+        for (const [id, item] of entries) {
+          if (item && item.photo && isOldEnough(item, minDays)) {
+            await remove(ref(db, `admin/taskSubmissions/${id}/photo`)).catch(() => {});
+            if (item.uid) {
+              await remove(ref(db, `user_task_submissions/${item.uid}/${id}/photo`)).catch(() => {});
+            }
+            deletedCount++;
+          }
+        }
+        logCleaner(`Task Submissions: ${deletedCount} screenshot(s) removed from Firebase.`);
+      } else if (category === 'review') {
+        const entries = Object.entries(state.reviewSubmissions || {});
+        for (const [id, item] of entries) {
+          if (item && item.screenshot && isOldEnough(item, minDays)) {
+            await remove(ref(db, `review_submissions/${id}/screenshot`)).catch(() => {});
+            deletedCount++;
+          }
+        }
+        logCleaner(`Review Submissions: ${deletedCount} screenshot(s) removed from Firebase.`);
+      }
+
+      return deletedCount;
+    }
+
+    document.querySelectorAll('[data-clean-cat]').forEach(btn => {
+      btn.onclick = async () => {
+        const cat = btn.dataset.cleanCat;
+        const minDays = $('cleanerAgeSelect').value;
+        const count = await cleanCategoryScreenshots(cat, minDays);
+        toast(`Cleaned ${count} ${cat} screenshot(s).`);
+      };
+    });
+
+    $('cleanAllOldBtn').onclick = async () => {
+      const minDays = $('cleanerAgeSelect').value;
+      const [c1, c2, c3, c4] = await Promise.all([
+        cleanCategoryScreenshots('vip', minDays),
+        cleanCategoryScreenshots('islamic', minDays),
+        cleanCategoryScreenshots('task', minDays),
+        cleanCategoryScreenshots('review', minDays)
+      ]);
+      const total = c1 + c2 + c3 + c4;
+      toast(`Total ${total} old screenshot(s) cleaned from Firebase!`);
+    };
+
     function startAdminListeners() {
       $('adminMain').classList.remove('hidden');
 
       onValue(ref(db, 'users'), s => { state.users = s.val() || {}; updateKPIs(); renderUsers(); renderLeaderboardAndChannel(); });
       onValue(ref(db, 'admin/withdrawals'), s => { state.withdrawals = s.val() || {}; updateKPIs(); renderWithdrawals(); });
       onValue(ref(db, 'admin/tasks'), s => { state.tasks = s.val() || {}; renderSimpleTasks(); });
-      onValue(ref(db, 'admin/taskSubmissions'), s => { state.taskSubmissions = s.val() || {}; updateKPIs(); renderSimpleTasks(); });
+      onValue(ref(db, 'admin/taskSubmissions'), s => { state.taskSubmissions = s.val() || {}; updateKPIs(); renderSimpleTasks(); updateCleanerCounts(); });
       onValue(ref(db, 'review_tasks'), s => { state.reviewTasks = s.val() || {}; renderReviewSection(); });
-      onValue(ref(db, 'review_submissions'), s => { state.reviewSubmissions = s.val() || {}; updateKPIs(); renderReviewSection(); });
+      onValue(ref(db, 'review_submissions'), s => { state.reviewSubmissions = s.val() || {}; updateKPIs(); renderReviewSection(); updateCleanerCounts(); });
       onValue(ref(db, 'admin/promotionOrders'), s => { state.promotions = s.val() || {}; updateKPIs(); renderPromotions(); });
       onValue(ref(db, 'admin/gmailSubmissions'), s => { state.gmails = s.val() || {}; updateKPIs(); renderGmails(); });
-      onValue(ref(db, 'admin/islamicAdSubmissions'), s => { state.islamic = s.val() || {}; updateKPIs(); renderVipAndIslamic(); });
-      onValue(ref(db, 'admin/vipAdSubmissions'), s => { state.vip = s.val() || {}; updateKPIs(); renderVipAndIslamic(); });
+      onValue(ref(db, 'admin/islamicAdSubmissions'), s => { state.islamic = s.val() || {}; updateKPIs(); renderVipAndIslamic(); updateCleanerCounts(); });
+      onValue(ref(db, 'admin/vipAdSubmissions'), s => { state.vip = s.val() || {}; updateKPIs(); renderVipAndIslamic(); updateCleanerCounts(); });
       onValue(ref(db, 'daily_earnings'), s => { state.dailyEarnings = s.val() || {}; renderLeaderboardAndChannel(); });
+      onValue(ref(db, 'leaderboard_winner'), s => {
+        const val = s.val() || {};
+        state.winnerByDay = val;
+        state.currentWinner = val.current || null;
+        renderLeaderboardAndChannel();
+      });
       onValue(ref(db, 'admin/ronaldoChannelSubmissions'), s => { state.channelSubs = s.val() || {}; renderLeaderboardAndChannel(); });
     }
 
