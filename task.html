@@ -3,97 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sabii - Leaderboard Admin</title>
+<title>Sabii - Leaderboard Admin (1st, 2nd & 3rd)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
 .hidden{display:none!important}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#faf7f1;color:#292524;overflow-x:hidden}
-.gold{color:#a37f38}
-.card{background:#fff;border:1px solid #e8d9bb;border-radius:18px;box-shadow:0 5px 18px #a37f3810}
-.btn{background:linear-gradient(120deg,#c5a059,#a37f38);color:#fff;transition:opacity .2s,transform .15s}
-.btn:hover:not(:disabled){opacity:.95;transform:translateY(-1px)}
-.muted{color:#78716c}
-.inp{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #e5d3b3;background:#fff;font-size:12px;color:#292524}
-.inp:focus{outline:none;border-color:#a37f38;box-shadow:0 0 0 3px #c5a05922}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#f8fafc;color:#1f2937;overflow-x:hidden}
+.brand-accent{color:#1d4ed8}
+.card{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.btn{background:#1a73e8;color:#ffffff;transition:background-color .15s,transform .15s}
+.btn:hover:not(:disabled){background:#1558b0;transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.muted{color:#6b7280}
+.inp{width:100%;border:1px solid #d1d5db;border-radius:12px;padding:9px 12px;font-size:12px;background:#fff;color:#111827}
+.inp:focus{outline:none;border-color:#1a73e8;box-shadow:0 0 0 3px rgba(26,115,232,.14)}
+.podium-card{border-radius:16px;padding:12px;border:1px solid #e5e7eb;background:#fff}
+.podium-1{border-color:#f59e0b;background:linear-gradient(180deg,#fffbeb,#ffffff 80%)}
+.podium-2{border-color:#94a3b8;background:linear-gradient(180deg,#f8fafc,#ffffff 80%)}
+.podium-3{border-color:#fb923c;background:linear-gradient(180deg,#fff7ed,#ffffff 80%)}
 </style>
 </head>
 <body class="min-h-screen pb-10">
 
-<div id="toast" class="hidden fixed top-20 right-4 z-[95] bg-stone-900 text-amber-100 border border-amber-500/50 px-4 py-3 rounded-xl text-xs font-semibold max-w-sm shadow-xl"></div>
+<div id="toast" class="hidden fixed top-20 right-4 z-[95] bg-gray-900 text-white px-4 py-3 rounded-xl text-xs font-semibold max-w-sm shadow-xl"></div>
 
-<header class="sticky top-0 z-40 bg-white border-b border-amber-200">
- <div class="max-w-5xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
-  <div class="flex items-center gap-2">
-   <span class="w-10 h-10 rounded-xl btn flex items-center justify-center text-lg font-bold"><i class="fa-solid fa-trophy"></i></span>
+<header class="sticky top-0 z-40 bg-white border-b border-gray-200">
+ <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+  <div class="flex items-center gap-2.5">
+   <span class="w-10 h-10 rounded-xl btn flex items-center justify-center text-base font-bold">
+    <i class="fa-solid fa-trophy"></i>
+   </span>
    <div>
-    <b class="text-lg gold leading-none block">Leaderboard Admin</b>
-    <small class="text-[9px] muted uppercase tracking-wider">Manual Name &amp; Price + Auto Top</small>
+    <b class="text-base sm:text-lg brand-accent leading-none block">Leaderboard Admin</b>
+    <small class="text-[10px] muted">1st, 2nd &amp; 3rd Winners • Screen + Leaderboard</small>
    </div>
   </div>
   <div class="flex items-center gap-2">
-   <a href="dashboard.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5">
+   <a href="dashboard.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold flex items-center gap-1.5">
     <i class="fa-solid fa-up-right-from-square"></i> Dashboard
    </a>
-   <a href="admin.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-stone-100 border border-stone-200 text-stone-800 text-xs font-bold">
+   <a href="admin.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-gray-100 border border-gray-200 text-gray-800 text-xs font-bold">
     Master Admin
    </a>
   </div>
  </div>
 </header>
 
-<main class="max-w-5xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+<main class="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4">
 
- <!-- Manual Name + Price Form + Auto Top #1 Button -->
- <section class="card p-4 sm:p-5 space-y-3">
-  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-2.5">
+ <!-- 1st, 2nd & 3rd Manual Name + Price Form + Auto Top 3 -->
+ <section class="card p-4 sm:p-5 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
    <div>
-    <h1 class="text-sm sm:text-base font-bold text-stone-800">Leaderboard Winner Set Karein (Name + Price)</h1>
-    <p class="text-[11px] muted">Jo Name aur Price yahan save karenge, wo foran Dashboard ke Leaderboard box mein show hoga.</p>
+    <h1 class="text-sm sm:text-base font-bold text-gray-900">1st, 2nd Aur 3rd Winner Set Karein (Name + Price)</h1>
+    <p class="text-[11px] muted">Teeno positions ke naam aur price set karein — yeh leaderboard list (#1, #2, #3) aur screen dono par show honge.</p>
    </div>
-   <button type="button" id="autoSelectTopBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
-    <i class="fa-solid fa-wand-magic-sparkles"></i> Auto Select #1 Earner
-   </button>
+   <div class="flex items-center gap-2 flex-wrap">
+    <button type="button" id="autoTop3Btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
+     <i class="fa-solid fa-wand-magic-sparkles"></i> Auto Fill Top 3
+    </button>
+    <button type="button" id="clearTop3Btn" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-bold">
+     <i class="fa-solid fa-trash mr-1"></i> Clear
+    </button>
+   </div>
   </div>
 
-  <form id="manualWinnerForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-   <div>
-    <label for="winnerNameInput" class="block text-[11px] font-bold text-stone-700 mb-1">User Name</label>
-    <input id="winnerNameInput" type="text" required placeholder="e.g. Ali Raza" class="inp">
+  <form id="top3Form" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+   <!-- 1st Winner -->
+   <div class="podium-card podium-1 space-y-2.5">
+    <div class="flex items-center justify-between">
+     <span class="text-xs font-bold text-amber-800"><i class="fa-solid fa-medal text-amber-500 mr-1"></i>1st Winner (First)</span>
+     <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">Rank #1</span>
+    </div>
+    <input id="rank1Name" type="text" required placeholder="1st Winner Name" class="inp">
+    <input id="rank1Price" type="number" step="0.01" min="0" required placeholder="1st Price / Amount (Rs)" class="inp">
+    <input id="rank1Prize" type="text" placeholder="1st Prize Note (optional, e.g. Rs 500 Bonus)" class="inp">
    </div>
-   <div>
-    <label for="winnerPriceInput" class="block text-[11px] font-bold text-stone-700 mb-1">Price / Kamai (Rs)</label>
-    <input id="winnerPriceInput" type="number" step="0.01" min="0" required placeholder="e.g. 250.00" class="inp">
+
+   <!-- 2nd Winner -->
+   <div class="podium-card podium-2 space-y-2.5">
+    <div class="flex items-center justify-between">
+     <span class="text-xs font-bold text-slate-800"><i class="fa-solid fa-medal text-slate-400 mr-1"></i>2nd Winner (Second)</span>
+     <span class="text-[10px] font-bold bg-slate-200 text-slate-800 px-2 py-0.5 rounded-full">Rank #2</span>
+    </div>
+    <input id="rank2Name" type="text" placeholder="2nd Winner Name" class="inp">
+    <input id="rank2Price" type="number" step="0.01" min="0" placeholder="2nd Price / Amount (Rs)" class="inp">
+    <input id="rank2Prize" type="text" placeholder="2nd Prize Note (optional)" class="inp">
    </div>
-   <div class="flex items-end gap-2">
-    <button type="submit" id="saveWinnerBtn" class="flex-1 py-2.5 px-4 rounded-xl btn text-xs font-bold">
-     <i class="fa-solid fa-crown mr-1"></i> Show On Dashboard
-    </button>
-    <button type="button" id="clearWinnerBtn" class="px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold" title="Clear Winner">
-     <i class="fa-solid fa-trash"></i>
-    </button>
+
+   <!-- 3rd Winner -->
+   <div class="podium-card podium-3 space-y-2.5">
+    <div class="flex items-center justify-between">
+     <span class="text-xs font-bold text-orange-900"><i class="fa-solid fa-medal text-orange-500 mr-1"></i>3rd Winner (Third)</span>
+     <span class="text-[10px] font-bold bg-orange-100 text-orange-900 px-2 py-0.5 rounded-full">Rank #3</span>
+    </div>
+    <input id="rank3Name" type="text" placeholder="3rd Winner Name" class="inp">
+    <input id="rank3Price" type="number" step="0.01" min="0" placeholder="3rd Price / Amount (Rs)" class="inp">
+    <input id="rank3Prize" type="text" placeholder="3rd Prize Note (optional)" class="inp">
    </div>
+
+   <button type="submit" id="saveTop3Btn" class="btn rounded-xl py-3 px-4 text-xs font-bold md:col-span-3">
+    <i class="fa-solid fa-trophy mr-1.5"></i> Save &amp; Show 1st, 2nd, 3rd On Leaderboard &amp; Screen
+   </button>
   </form>
 
-  <!-- Current Live Winner Preview -->
-  <div id="currentWinnerBox" class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-center justify-between text-xs">
-   <div>
-    <span class="text-[10px] font-bold uppercase text-amber-800 block">Live Dashboard Winner</span>
-    <b id="liveWinnerText" class="text-sm text-stone-900">Abhi koi winner set nahi hai</b>
+  <!-- Live Screen Preview (1st, 2nd, 3rd) -->
+  <div class="space-y-2 pt-1">
+   <span class="text-[10px] font-bold uppercase tracking-wider text-gray-600 block">Live Screen &amp; Leaderboard Preview (1st • 2nd • 3rd)</span>
+   <div id="liveTop3Preview" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+    <div class="p-3 rounded-xl bg-gray-50 border border-gray-200 muted text-center">Loading live winners...</div>
    </div>
-   <span class="px-2.5 py-1 rounded-full bg-amber-200/70 text-amber-950 text-[10px] font-bold">Real-time</span>
   </div>
  </section>
 
- <!-- Today's Users List (1-Click Select) -->
+ <!-- Today's Users List (Quick Assign to 1st, 2nd, or 3rd) -->
  <section class="card p-4 sm:p-5 space-y-3">
-  <div class="border-b border-amber-100 pb-2.5 flex items-center justify-between">
-   <h2 class="text-sm font-bold text-stone-800">Today's Earners List (Click "Select" To Show On Dashboard)</h2>
-   <span id="todayDateLabel" class="text-[10px] muted font-bold"></span>
+  <div class="border-b border-gray-100 pb-2.5 flex items-center justify-between">
+   <div>
+    <h2 class="text-sm font-bold text-gray-900">Aaj Ki Users / Earners List (1st, 2nd Ya 3rd Par Set Karein)</h2>
+    <p class="text-[11px] muted">Kisi bhi user ko 1st, 2nd ya 3rd slot mein bhar kar "Save &amp; Show" dabayein</p>
+   </div>
+   <span id="todayDateBadge" class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full"></span>
   </div>
-  <div id="earnersList" class="space-y-2 max-h-96 overflow-y-auto">
-   <p class="text-xs muted text-center py-5">Loading today's leaderboard...</p>
+
+  <div id="earnersQuickList" class="space-y-2 max-h-96 overflow-y-auto">
+   <p class="text-xs muted text-center py-5">Loading today's list...</p>
   </div>
  </section>
 
@@ -101,7 +136,7 @@ body{margin:0;font-family:Arial,sans-serif;background:#faf7f1;color:#292524;over
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
-import { getDatabase, ref, onValue, set, remove } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
+import { getDatabase, ref, onValue, set, update, remove } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
 
 const firebaseConfig = {
  apiKey: 'AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4',
@@ -120,129 +155,202 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[c]));
-const money = n => 'Rs ' + Number(n || 0).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = n => 'Rs ' + Number(n || 0).toLocaleString('en-PK', {
+ minimumFractionDigits: 2,
+ maximumFractionDigits: 2
+});
 const pkDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
 
 function toast(msg) {
  const el = $('toast');
  el.textContent = msg;
  el.classList.remove('hidden');
- clearTimeout(window._lbToast);
- window._lbToast = setTimeout(() => el.classList.add('hidden'), 3500);
+ clearTimeout(window._top3Toast);
+ window._top3Toast = setTimeout(() => el.classList.add('hidden'), 3800);
 }
 
 const today = pkDay();
-$('todayDateLabel').textContent = `Date: ${today}`;
+$('todayDateBadge').textContent = `Date: ${today}`;
 
 let dailyMap = {};
 let usersMap = {};
 let sortedEarners = [];
 
-async function publishWinner({ uid = '', name, amount, mode = 'manual' }) {
- const cleanName = String(name || '').trim();
- const numAmt = Number(amount || 0);
- if (!cleanName) return toast('Please enter user name.');
- if (!Number.isFinite(numAmt) || numAmt < 0) return toast('Please enter valid price.');
-
- await set(ref(db, `leaderboard_winner/${today}`), {
-  uid,
-  name: cleanName,
-  amount: Number(numAmt.toFixed(2)),
-  price: Number(numAmt.toFixed(2)),
-  mode,
-  updatedAt: new Date().toISOString()
+function getFormWinners() {
+ const entries = [1, 2, 3].map(rank => {
+  const name = ($(`rank${rank}Name`).value || '').trim();
+  const rawPrice = parseFloat($(`rank${rank}Price`).value);
+  const price = Number.isFinite(rawPrice) && rawPrice >= 0 ? Number(rawPrice.toFixed(2)) : 0;
+  const prize = ($(`rank${rank}Prize`).value || '').trim() || (price > 0 ? `${money(price)} Prize` : '');
+  return { rank, name, price, amount: price, prize };
  });
- toast(`Dashboard par show ho raha hai: ${cleanName} (${money(numAmt)})`);
+ return entries.filter(x => x.name.length > 0);
 }
 
-$('manualWinnerForm').onsubmit = async e => {
+async function saveTop3ToFirebase(winners, mode = 'manual') {
+ if (!winners.length || !winners[0].name) {
+  toast('Kam az kam 1st Winner ka name zaroori hai.');
+  return;
+ }
+
+ const nowIso = new Date().toISOString();
+ const top1 = winners[0];
+
+ // 1. Screen / Winner banner path: leaderboard_winner/{today}
+ await set(ref(db, `leaderboard_winner/${today}`), {
+  uid: `winner_rank_1`,
+  name: top1.name,
+  amount: top1.price,
+  price: top1.price,
+  prize: top1.prize || `${money(top1.price)} 1st Winner`,
+  top3: winners,
+  mode,
+  updatedAt: nowIso
+ });
+
+ // 2. Leaderboard list path: daily_earnings/{today} -> 1st, 2nd, 3rd slots top par
+ const dailyUpdates = {};
+ // Assigned amounts slightly separated if equal so sort order (#1, #2, #3) stays exact on leaderboard
+ const baseBoost = [1000000, 500000, 100000];
+ winners.forEach((w, idx) => {
+  const key = `leaderboard_top_${idx + 1}`;
+  const sortScore = Number((w.price + (baseBoost[idx] || 0)).toFixed(2));
+  dailyUpdates[key] = {
+   uid: key,
+   name: w.name,
+   amount: sortScore,
+   displayPrice: w.price,
+   rank: idx + 1,
+   prize: w.prize || '',
+   updatedAt: nowIso
+  };
+ });
+
+ await update(ref(db, `daily_earnings/${today}`), dailyUpdates);
+ toast(`1st (${top1.name} — ${money(top1.price)}) aur Top ${winners.length} leaderboard + screen par live ho gaye!`);
+}
+
+$('top3Form').onsubmit = async e => {
  e.preventDefault();
- await publishWinner({
-  name: $('winnerNameInput').value.trim(),
-  amount: Number($('winnerPriceInput').value),
-  mode: 'manual'
- });
+ const btn = $('saveTop3Btn');
+ btn.disabled = true;
+ try {
+  await saveTop3ToFirebase(getFormWinners(), 'manual');
+ } finally {
+  btn.disabled = false;
+ }
 };
 
-$('clearWinnerBtn').onclick = async () => {
+$('clearTop3Btn').onclick = async () => {
  await remove(ref(db, `leaderboard_winner/${today}`));
- $('winnerNameInput').value = '';
- $('winnerPriceInput').value = '';
- toast('Leaderboard winner cleared.');
-};
-
-$('autoSelectTopBtn').onclick = async () => {
- if (!sortedEarners.length) return toast('Aaj ki earnings list empty hai.');
- const top = sortedEarners[0];
- $('winnerNameInput').value = top.name;
- $('winnerPriceInput').value = top.amount;
- await publishWinner({
-  uid: top.uid,
-  name: top.name,
-  amount: top.amount,
-  mode: 'auto'
+ await Promise.all([1, 2, 3].map(r => remove(ref(db, `daily_earnings/${today}/leaderboard_top_${r}`)).catch(() => {})));
+ [1, 2, 3].forEach(r => {
+  $(`rank${r}Name`).value = '';
+  $(`rank${r}Price`).value = '';
+  $(`rank${r}Prize`).value = '';
  });
+ toast('1st, 2nd, 3rd winners clear kar diye gaye.');
 };
 
-function renderEarners() {
+$('autoTop3Btn').onclick = async () => {
+ if (!sortedEarners.length) {
+  toast('Aaj ki earnings list empty hai.');
+  return;
+ }
+ const pick = sortedEarners.slice(0, 3);
+ pick.forEach((item, i) => {
+  const r = i + 1;
+  $(`rank${r}Name`).value = item.name;
+  $(`rank${r}Price`).value = item.displayPrice ?? item.amount;
+  $(`rank${r}Prize`).value = `${money(item.displayPrice ?? item.amount)} Rank #${r}`;
+ });
+ await saveTop3ToFirebase(getFormWinners(), 'auto');
+};
+
+function renderLivePreview(winObj) {
+ const top3Arr = Array.isArray(winObj?.top3) && winObj.top3.length
+  ? winObj.top3
+  : (winObj?.name ? [{ rank: 1, name: winObj.name, price: winObj.amount ?? winObj.price ?? 0, prize: winObj.prize || '' }] : []);
+
+ if (!top3Arr.length) {
+  $('liveTop3Preview').innerHTML = '<div class="p-3 rounded-xl bg-gray-50 border border-gray-200 muted text-center sm:col-span-3">Abhi koi winner set nahi hai.</div>';
+  return;
+ }
+
+ const labels = ['1st Winner', '2nd Winner', '3rd Winner'];
+ $('liveTop3Preview').innerHTML = [0, 1, 2].map(idx => {
+  const item = top3Arr[idx];
+  if (!item || !item.name) {
+   return `<div class="p-3 rounded-xl bg-gray-50 border border-dashed border-gray-200 muted text-center">${labels[idx]}: Not Set</div>`;
+  }
+  return `
+   <div class="p-3 rounded-xl bg-blue-50/50 border border-blue-200 space-y-0.5">
+    <span class="text-[10px] font-bold uppercase text-blue-800 block">${labels[idx]}</span>
+    <b class="text-sm text-gray-900 block">${esc(item.name)}</b>
+    <span class="text-xs font-bold text-emerald-700 block">${money(item.price ?? item.amount ?? 0)}</span>
+    ${item.prize ? `<span class="text-[10px] muted block">${esc(item.prize)}</span>` : ''}
+   </div>
+  `;
+ }).join('');
+}
+
+function renderEarnersList() {
  const dayObj = dailyMap[today] || {};
  sortedEarners = Object.entries(dayObj)
   .filter(([, v]) => v && typeof v === 'object')
   .map(([uid, v]) => ({
    uid,
    name: v.name || usersMap[uid]?.name || 'Member',
-   amount: Number(v.amount || 0)
+   amount: Number(v.amount || 0),
+   displayPrice: v.displayPrice !== undefined ? Number(v.displayPrice) : Number(v.amount || 0)
   }))
   .sort((a, b) => b.amount - a.amount);
 
  if (!sortedEarners.length) {
-  $('earnersList').innerHTML = '<p class="text-xs muted text-center py-5">Aaj koi earning record nahi mila. Upar Name aur Price likh kar direct show kar sakte hain.</p>';
+  $('earnersQuickList').innerHTML = '<p class="text-xs muted text-center py-5">Aaj koi user record nahi mila. Upar 1st, 2nd, 3rd ka name aur price likh kar direct show kar sakte hain.</p>';
   return;
  }
 
- $('earnersList').innerHTML = sortedEarners.map((r, idx) => `
-  <div class="p-3 rounded-xl bg-stone-50 border border-amber-200/80 flex items-center justify-between gap-2 text-xs">
+ $('earnersQuickList').innerHTML = sortedEarners.map((r, idx) => `
+  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
    <div>
-    <span class="font-bold gold">#${idx + 1}</span>
-    <b class="text-stone-900 ml-1">${esc(r.name)}</b>
-    <span class="block text-[11px] font-bold text-emerald-700">${money(r.amount)}</span>
+    <span class="font-bold text-amber-600">#${idx + 1}</span>
+    <b class="text-gray-900 ml-1">${esc(r.name)}</b>
+    <span class="block text-[11px] font-bold text-emerald-700">${money(r.displayPrice)}</span>
    </div>
-   <button type="button" data-pick-name="${esc(r.name)}" data-pick-amt="${esc(r.amount)}" data-pick-uid="${esc(r.uid)}" class="px-3 py-1.5 rounded-xl btn text-[11px] font-bold">
-    Select Winner
-   </button>
+   <div class="flex items-center gap-1.5 flex-wrap">
+    <button type="button" data-assign-rank="1" data-u-name="${esc(r.name)}" data-u-price="${esc(r.displayPrice)}" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold">Set 1st</button>
+    <button type="button" data-assign-rank="2" data-u-name="${esc(r.name)}" data-u-price="${esc(r.displayPrice)}" class="px-2.5 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-700 text-white text-[11px] font-bold">Set 2nd</button>
+    <button type="button" data-assign-rank="3" data-u-name="${esc(r.name)}" data-u-price="${esc(r.displayPrice)}" class="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold">Set 3rd</button>
+   </div>
   </div>
  `).join('');
 
- document.querySelectorAll('[data-pick-name]').forEach(btn => {
-  btn.onclick = async () => {
-   const pickedName = btn.dataset.pickName;
-   const pickedAmt = Number(btn.dataset.pickAmt || 0);
-   const pickedUid = btn.dataset.pickUid || '';
-   $('winnerNameInput').value = pickedName;
-   $('winnerPriceInput').value = pickedAmt;
-   await publishWinner({ uid: pickedUid, name: pickedName, amount: pickedAmt, mode: 'selected' });
+ document.querySelectorAll('[data-assign-rank]').forEach(btn => {
+  btn.onclick = () => {
+   const r = btn.dataset.assignRank;
+   const uName = btn.dataset.uName;
+   const uPrice = btn.dataset.uPrice;
+   $(`rank${r}Name`).value = uName;
+   $(`rank${r}Price`).value = uPrice;
+   $(`rank${r}Prize`).value = `${money(uPrice)} Winner #${r}`;
+   toast(`${uName} ko Rank #${r} form mein set kiya gaya — "Save & Show" dabayein.`);
   };
  });
 }
 
 onValue(ref(db, 'users'), snap => {
  usersMap = snap.exists() ? (snap.val() || {}) : {};
- renderEarners();
+ renderEarnersList();
 });
 
 onValue(ref(db, 'daily_earnings'), snap => {
  dailyMap = snap.exists() ? (snap.val() || {}) : {};
- renderEarners();
+ renderEarnersList();
 });
 
 onValue(ref(db, `leaderboard_winner/${today}`), snap => {
- const win = snap.val();
- if (!win || !win.name) {
-  $('liveWinnerText').textContent = 'Abhi koi winner set nahi hai';
-  return;
- }
- const amt = Number(win.amount ?? win.price ?? 0);
- $('liveWinnerText').textContent = `${win.name} — ${money(amt)} (${win.mode || 'live'})`;
+ renderLivePreview(snap.val());
 });
 </script>
 </body>
