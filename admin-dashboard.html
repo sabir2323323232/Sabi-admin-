@@ -1,4 +1,3 @@
-Verification / passkey check aur #accessGuard HTML block hata diya gaya hai—ab page load hotay hi startAdminListeners() chal kar #adminMain direct open hoga.
 <!doctype html>
 <html lang="en">
 <head>
@@ -84,12 +83,12 @@ Verification / passkey check aur #accessGuard HTML block hata diya gaya hai—ab
         <span class="w-10 h-10 rounded-xl btn flex items-center justify-center text-lg font-bold">S</span>
         <div>
           <b class="text-lg gold leading-none block">Sabii Admin</b>
-          <small class="text-[9px] muted uppercase tracking-wider">Master Control Center</small>
+          <small class="text-[9px] muted uppercase tracking-wider">Direct Control Center</small>
         </div>
       </a>
 
       <div class="flex items-center gap-2">
-        <span id="adminBadge" class="inline-block px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">Direct Admin</span>
+        <span class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">Direct Open</span>
         <a href="dashboard.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5">
           <i class="fa-solid fa-arrow-up-right-from-square"></i> Dashboard (New Tab)
         </a>
@@ -306,7 +305,6 @@ Verification / passkey check aur #accessGuard HTML block hata diya gaya hai—ab
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
-    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
     import {
       getDatabase,
       ref,
@@ -330,7 +328,6 @@ Verification / passkey check aur #accessGuard HTML block hata diya gaya hai—ab
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getDatabase(app);
 
     const USERS_PER_PAGE = 10;
@@ -750,7 +747,7 @@ Verification / passkey check aur #accessGuard HTML block hata diya gaya hai—ab
             ${s.photo ? `<button data-view-img="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-image mr-1"></i>View Proof</button>` : ''}
             <button data-ts-app="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve</button>
             <button data-ts-rej="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">Reject</button>
-            <button data-ts-del="${esc(s.id)}" data-ts-uid="${esc(s.uid || '')}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+            <button data-ts-del="${esc(s.id)}" data-ts-uid="${esc(s.uid || '')}" class="px-2 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>
       `).join('') : '<p class="text-xs muted text-center py-4">No task submissions yet.</p>';
@@ -979,7 +976,7 @@ Verification / passkey check aur #accessGuard HTML block hata diya gaya hai—ab
             ${s.screenshot ? `<button data-rev-img="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-image mr-1"></i>Proof</button>` : ''}
             <button data-rev-app="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve</button>
             <button data-rev-rej="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">Reject</button>
-            <button data-rev-del="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+            <button data-rev-del="${esc(s.id)}" class="px-2 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>
       `).join('') : '<p class="text-xs muted text-center py-4">No review submissions.</p>';
@@ -1132,31 +1129,19 @@ Verification / passkey check aur #accessGuard HTML block hata diya gaya hai—ab
       });
     }
 
-    function startAdminListeners() {
-      $('adminMain').classList.remove('hidden');
-
-      onValue(ref(db, 'users'), s => { state.users = s.val() || {}; updateKPIs(); renderUsers(); renderLeaderboardAndChannel(); });
-      onValue(ref(db, 'admin/withdrawals'), s => { state.withdrawals = s.val() || {}; updateKPIs(); renderWithdrawals(); });
-      onValue(ref(db, 'admin/tasks'), s => { state.tasks = s.val() || {}; renderSimpleTasks(); });
-      onValue(ref(db, 'admin/taskSubmissions'), s => { state.taskSubmissions = s.val() || {}; updateKPIs(); renderSimpleTasks(); });
-      onValue(ref(db, 'review_tasks'), s => { state.reviewTasks = s.val() || {}; renderReviewSection(); });
-      onValue(ref(db, 'review_submissions'), s => { state.reviewSubmissions = s.val() || {}; updateKPIs(); renderReviewSection(); });
-      onValue(ref(db, 'admin/promotionOrders'), s => { state.promotions = s.val() || {}; updateKPIs(); renderPromotions(); });
-      onValue(ref(db, 'admin/gmailSubmissions'), s => { state.gmails = s.val() || {}; updateKPIs(); renderGmails(); });
-      onValue(ref(db, 'admin/islamicAdSubmissions'), s => { state.islamic = s.val() || {}; updateKPIs(); renderVipAndIslamic(); });
-      onValue(ref(db, 'admin/vipAdSubmissions'), s => { state.vip = s.val() || {}; updateKPIs(); renderVipAndIslamic(); });
-      onValue(ref(db, 'daily_earnings'), s => { state.dailyEarnings = s.val() || {}; renderLeaderboardAndChannel(); });
-      onValue(ref(db, 'admin/ronaldoChannelSubmissions'), s => { state.channelSubs = s.val() || {}; renderLeaderboardAndChannel(); });
-    }
-
-    onAuthStateChanged(auth, (user) => {
-      if (user && $('adminBadge')) {
-        $('adminBadge').textContent = user.email || user.uid;
-      }
-    });
-
-    startAdminListeners();
+    // Direct start without verification
+    onValue(ref(db, 'users'), s => { state.users = s.val() || {}; updateKPIs(); renderUsers(); renderLeaderboardAndChannel(); });
+    onValue(ref(db, 'admin/withdrawals'), s => { state.withdrawals = s.val() || {}; updateKPIs(); renderWithdrawals(); });
+    onValue(ref(db, 'admin/tasks'), s => { state.tasks = s.val() || {}; renderSimpleTasks(); });
+    onValue(ref(db, 'admin/taskSubmissions'), s => { state.taskSubmissions = s.val() || {}; updateKPIs(); renderSimpleTasks(); });
+    onValue(ref(db, 'review_tasks'), s => { state.reviewTasks = s.val() || {}; renderReviewSection(); });
+    onValue(ref(db, 'review_submissions'), s => { state.reviewSubmissions = s.val() || {}; updateKPIs(); renderReviewSection(); });
+    onValue(ref(db, 'admin/promotionOrders'), s => { state.promotions = s.val() || {}; updateKPIs(); renderPromotions(); });
+    onValue(ref(db, 'admin/gmailSubmissions'), s => { state.gmails = s.val() || {}; updateKPIs(); renderGmails(); });
+    onValue(ref(db, 'admin/islamicAdSubmissions'), s => { state.islamic = s.val() || {}; updateKPIs(); renderVipAndIslamic(); });
+    onValue(ref(db, 'admin/vipAdSubmissions'), s => { state.vip = s.val() || {}; updateKPIs(); renderVipAndIslamic(); });
+    onValue(ref(db, 'daily_earnings'), s => { state.dailyEarnings = s.val() || {}; renderLeaderboardAndChannel(); });
+    onValue(ref(db, 'admin/ronaldoChannelSubmissions'), s => { state.channelSubs = s.val() || {}; renderLeaderboardAndChannel(); });
   </script>
 </body>
 </html>
-
