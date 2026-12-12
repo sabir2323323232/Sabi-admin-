@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sabii - Review Work Admin (Approve / Reject / Delete)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.hidden{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#f8fafc;color:#1f2937;overflow-x:hidden}
+.card{background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.btn{background:#1a73e8;color:#ffffff;transition:background-color .15s,transform .15s}
+.btn:hover:not(:disabled){background:#1558b0;transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.muted{color:#6b7280}
+.inp{width:100%;border:1px solid #d1d5db;border-radius:12px;padding:10px 12px;font-size:12px;background:#fff;color:#111827}
+.inp:focus{outline:none;border-color:#1a73e8;box-shadow:0 0 0 3px rgba(26,115,232,.14)}
+</style>
+</head>
+<body class="min-h-screen pb-10">
+
+<!-- Toast -->
+<div id="toast" class="hidden fixed top-20 right-4 z-[95] bg-gray-900 text-white px-4 py-3 rounded-xl text-xs font-semibold max-w-sm shadow-xl"></div>
+
+<!-- Screenshot Modal -->
+<div id="proofModal" class="hidden fixed inset-0 z-[90] bg-black/75 flex items-center justify-center p-4" onclick="closeProofModal()">
+ <div class="bg-white rounded-2xl p-4 max-w-xl w-full space-y-3 shadow-2xl" onclick="event.stopPropagation()">
+  <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+   <span id="proofModalTitle" class="text-xs font-bold text-gray-800">Review Screenshot</span>
+   <button type="button" onclick="closeProofModal()" class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold">Close</button>
+  </div>
+  <img id="proofModalImg" src="" alt="Review Screenshot" class="w-full max-h-[75vh] object-contain rounded-xl bg-gray-50">
+ </div>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white border-b border-gray-200">
+ <div class="max-w-6xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+  <div class="flex items-center gap-2.5">
+   <span class="w-10 h-10 rounded-xl btn flex items-center justify-center text-base font-bold">
+    <i class="fa-solid fa-star"></i>
+   </span>
+   <div>
+    <b class="text-base sm:text-lg text-blue-700 leading-none block">Review Work Admin</b>
+    <small class="text-[10px] muted">Tasks • Approve • Reject • Delete</small>
+   </div>
+  </div>
+  <div class="flex items-center gap-2">
+   <a href="review.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold flex items-center gap-1.5">
+    <i class="fa-solid fa-up-right-from-square"></i> Review Page
+   </a>
+   <a href="admin.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5">
+    <i class="fa-solid fa-gauge"></i> Master Admin
+   </a>
+  </div>
+ </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+ <!-- Stats -->
+ <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Active Review Tasks</span>
+   <strong id="stTasks" class="text-base font-bold text-blue-700">0</strong>
+  </div>
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Pending Reviews</span>
+   <strong id="stPending" class="text-base font-bold text-amber-700">0</strong>
+  </div>
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Approved Reviews</span>
+   <strong id="stApproved" class="text-base font-bold text-emerald-700">0</strong>
+  </div>
+  <div class="card p-3 text-center">
+   <span class="block text-[10px] muted">Rejected Reviews</span>
+   <strong id="stRejected" class="text-base font-bold text-rose-700">0</strong>
+  </div>
+ </div>
+
+ <!-- Create New Review Task -->
+ <section class="card p-4 sm:p-5 space-y-3">
+  <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
+   <div>
+    <h2 class="text-sm sm:text-base font-bold text-gray-900">Naya Review Task Lagayein</h2>
+    <p class="text-[11px] muted">Play Store (Rs 6) ya Chrome Review (Rs 15) publish karein</p>
+   </div>
+   <span class="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">review_tasks</span>
+  </div>
+
+  <form id="createReviewTaskForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+   <div>
+    <label for="revType" class="block text-[11px] font-bold text-gray-700 mb-1">Review Type</label>
+    <select id="revType" class="inp">
+     <option value="playstore">Play Store Review (Rs 6)</option>
+     <option value="chrome">Chrome Review (Rs 15)</option>
+    </select>
+   </div>
+   <div>
+    <label for="revPrice" class="block text-[11px] font-bold text-gray-700 mb-1">Price Per Review (Rs)</label>
+    <input id="revPrice" type="number" min="1" step="0.5" value="6" required class="inp">
+   </div>
+   <div>
+    <label for="revLink" class="block text-[11px] font-bold text-gray-700 mb-1">App / Extension Link</label>
+    <input id="revLink" type="url" required placeholder="https://play.google.com/store/apps/..." class="inp">
+   </div>
+   <div>
+    <label for="revCount" class="block text-[11px] font-bold text-gray-700 mb-1">Kitne Reviews Chahiye? (Limit)</label>
+    <input id="revCount" type="number" min="1" step="1" required placeholder="e.g. 50" class="inp">
+   </div>
+   <div class="sm:col-span-2">
+    <label for="revDesc" class="block text-[11px] font-bold text-gray-700 mb-1">Description / Instructions</label>
+    <textarea id="revDesc" rows="2" required placeholder="5-star rating, review text guidelines, etc..." class="inp"></textarea>
+   </div>
+   <button type="submit" id="publishBtn" class="btn rounded-xl py-2.5 px-4 text-xs font-bold sm:col-span-2">
+    <i class="fa-solid fa-plus mr-1"></i> Publish Review Task
+   </button>
+  </form>
+ </section>
+
+ <!-- Published Review Tasks -->
+ <section class="card p-4 sm:p-5 space-y-3">
+  <div class="border-b border-gray-100 pb-2.5">
+   <h2 class="text-sm sm:text-base font-bold text-gray-900">Published Review Tasks (Pause / Delete)</h2>
+  </div>
+  <div id="tasksAdminList" class="space-y-2.5">
+   <p class="text-xs muted text-center py-4">Loading review tasks...</p>
+  </div>
+ </section>
+
+ <!-- User Submissions Queue -->
+ <section class="card p-4 sm:p-5 space-y-3">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-2.5">
+   <div>
+    <h2 class="text-sm sm:text-base font-bold text-gray-900">User Review Submissions (View / Approve / Reject / Delete)</h2>
+    <p class="text-[11px] muted">User ka screenshot check karke Approve, Reject ya Delete karein</p>
+   </div>
+   <div class="flex items-center gap-2 flex-wrap">
+    <input id="subSearch" type="text" placeholder="Search user or reviewer name..." class="px-3 py-1.5 rounded-xl border border-gray-300 text-xs">
+    <select id="subFilter" class="px-3 py-1.5 rounded-xl border border-gray-300 text-xs font-bold bg-white">
+     <option value="all" selected>All Status</option>
+     <option value="pending">Pending</option>
+     <option value="approved">Approved</option>
+     <option value="rejected">Rejected</option>
+    </select>
+   </div>
+  </div>
+  <div id="submissionsAdminList" class="space-y-2.5">
+   <p class="text-xs muted text-center py-5">Loading submissions...</p>
+  </div>
+ </section>
+
+</main>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+import {
+ getDatabase,
+ ref,
+ push,
+ set,
+ update,
+ remove,
+ onValue,
+ runTransaction
+} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
+
+const firebaseConfig = {
+ apiKey: 'AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4',
+ authDomain: 'sabi-3ea84.firebaseapp.com',
+ databaseURL: 'https://sabi-3ea84-default-rtdb.firebaseio.com',
+ projectId: 'sabi-3ea84',
+ storageBucket: 'sabi-3ea84.firebasestorage.app',
+ messagingSenderId: '124632688151',
+ appId: '1:124632688151:web:b4804b0cc7f301d30d9e52'
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const $ = id => document.getElementById(id);
+const money = n => 'Rs ' + Number(n || 0).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+
+function toast(msg) {
+ const el = $('toast');
+ el.textContent = msg;
+ el.classList.remove('hidden');
+ clearTimeout(window._revToast);
+ window._revToast = setTimeout(() => el.classList.add('hidden'), 3800);
+}
+
+window.openProofModal = (src, title = 'Review Screenshot') => {
+ if (!src) return toast('No screenshot attached.');
+ $('proofModalImg').src = src;
+ $('proofModalTitle').textContent = title;
+ $('proofModal').classList.remove('hidden');
+};
+window.closeProofModal = () => {
+ $('proofModal').classList.add('hidden');
+ $('proofModalImg').src = '';
+};
+
+let allTasks = {};
+let allSubmissions = {};
+
+$('revType').addEventListener('change', e => {
+ $('revPrice').value = e.target.value === 'chrome' ? '15' : '6';
+});
+
+$('createReviewTaskForm').onsubmit = async e => {
+ e.preventDefault();
+ const type = $('revType').value;
+ const price = Number($('revPrice').value);
+ const link = $('revLink').value.trim();
+ const totalNeeded = parseInt($('revCount').value, 10);
+ const description = $('revDesc').value.trim();
+
+ if (!link || !description || !Number.isFinite(price) || price <= 0 || !Number.isInteger(totalNeeded) || totalNeeded <= 0) {
+  toast('Tamam fields sahi tarah bharein.');
+  return;
+ }
+
+ const btn = $('publishBtn');
+ btn.disabled = true;
+ try {
+  const tRef = push(ref(db, 'review_tasks'));
+  await set(tRef, {
+   id: tRef.key,
+   type,
+   typeLabel: type === 'chrome' ? 'Chrome Review' : 'Play Store Review',
+   price,
+   link,
+   totalNeeded,
+   description,
+   active: true,
+   createdAt: new Date().toISOString()
+  });
+  $('createReviewTaskForm').reset();
+  $('revType').value = 'playstore';
+  $('revPrice').value = '6';
+  toast('Naya review task publish ho gaya!');
+ } catch (err) {
+  toast('Publish error: ' + err.message);
+ } finally {
+  btn.disabled = false;
+ }
+};
+
+function renderTasks() {
+ const list = Object.values(allTasks || {}).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+ $('stTasks').textContent = String(list.filter(t => t.active !== false).length);
+
+ if (!list.length) {
+  $('tasksAdminList').innerHTML = '<p class="text-xs muted text-center py-4">No review tasks yet.</p>';
+  return;
+ }
+
+ $('tasksAdminList').innerHTML = list.map(t => `
+  <div class="p-3 rounded-xl bg-gray-50 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+   <div class="space-y-0.5 min-w-0">
+    <div class="flex items-center gap-2 flex-wrap">
+     <b class="text-gray-900">${esc(t.typeLabel || t.type)}</b>
+     <span class="text-emerald-700 font-bold">${money(t.price)}</span>
+     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.active === false ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${t.active === false ? 'Paused' : 'Active'}</span>
+     <span class="text-[10px] muted">Limit: ${esc(t.totalNeeded || 0)}</span>
+    </div>
+    <p class="text-gray-700">${esc(t.description || '')}</p>
+    <a href="${esc(t.link || '#')}" target="_blank" rel="noopener" class="text-[10px] text-blue-700 underline truncate block">${esc(t.link || '')}</a>
+   </div>
+   <div class="flex items-center gap-2 shrink-0">
+    <button type="button" data-toggle-t="${esc(t.id)}" class="px-2.5 py-1.5 rounded-lg bg-white border border-gray-300 text-[11px] font-bold text-gray-800">${t.active === false ? 'Activate' : 'Pause'}</button>
+    <button type="button" data-del-t="${esc(t.id)}" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-[11px] font-bold"><i class="fa-solid fa-trash"></i> Delete</button>
+   </div>
+  </div>
+ `).join('');
+
+ document.querySelectorAll('[data-toggle-t]').forEach(btn => {
+  btn.onclick = async () => {
+   const id = btn.dataset.toggleT;
+   const cur = allTasks[id];
+   if (!cur) return;
+   await update(ref(db, `review_tasks/${id}`), { active: cur.active === false });
+   toast('Task status updated.');
+  };
+ });
+
+ document.querySelectorAll('[data-del-t]').forEach(btn => {
+  btn.onclick = async () => {
+   await remove(ref(db, `review_tasks/${btn.dataset.delT}`));
+   toast('Review task deleted.');
+  };
+ });
+}
+
+function renderSubmissions() {
+ const subs = Object.values(allSubmissions || {}).sort((a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0));
+
+ const pending = subs.filter(s => String(s.status || 'pending').toLowerCase() === 'pending').length;
+ const approved = subs.filter(s => String(s.status || '').toLowerCase() === 'approved').length;
+ const rejected = subs.filter(s => String(s.status || '').toLowerCase() === 'rejected').length;
+
+ $('stPending').textContent = String(pending);
+ $('stApproved').textContent = String(approved);
+ $('stRejected').textContent = String(rejected);
+
+ const q = ($('subSearch').value || '').trim().toLowerCase();
+ const stFilter = $('subFilter').value;
+
+ const filtered = subs.filter(s => {
+  const st = String(s.status || 'pending').toLowerCase();
+  if (stFilter !== 'all' && st !== stFilter) return false;
+  if (!q) return true;
+  const hay = `${s.userName || ''} ${s.reviewerName || ''} ${s.taskTypeLabel || ''} ${s.uid || ''}`.toLowerCase();
+  return hay.includes(q);
+ });
+
+ if (!filtered.length) {
+  $('submissionsAdminList').innerHTML = '<p class="text-xs muted text-center py-5">No matching review submissions found.</p>';
+  return;
+ }
+
+ $('submissionsAdminList').innerHTML = filtered.map(s => {
+  const st = String(s.status || 'pending').toLowerCase();
+  const badge = st === 'approved'
+   ? 'bg-emerald-100 text-emerald-800'
+   : (st === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
+
+  return `
+   <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+    <div class="space-y-0.5">
+     <div class="flex items-center gap-2 flex-wrap">
+      <b class="text-gray-900">${esc(s.userName || 'Member')}</b>
+      <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-800 text-[10px] font-bold">${esc(s.taskTypeLabel || 'Review')}</span>
+      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${badge}">${esc(s.status || 'pending')}</span>
+     </div>
+     <p class="text-gray-700">Reviewer Name: <b>${esc(s.reviewerName || '-')}</b> • Reward: <b class="text-emerald-700">${money(s.reward || 0)}</b></p>
+     <p class="text-[10px] muted">${s.submittedAt ? new Date(s.submittedAt).toLocaleString() : ''} • UID: ${esc(s.uid || '-')}</p>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap shrink-0">
+     ${s.screenshot
+       ? `<button type="button" data-view-s="${esc(s.id)}" class="px-3 py-1.5 rounded-lg bg-white border border-gray-300 text-[11px] font-bold text-gray-800"><i class="fa-solid fa-image mr-1"></i>View Proof</button>`
+       : ''}
+     <button type="button" data-app-s="${esc(s.id)}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">Approve</button>
+     <button type="button" data-rej-s="${esc(s.id)}" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold">Reject</button>
+     <button type="button" data-del-s="${esc(s.id)}" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold"><i class="fa-solid fa-trash"></i> Delete</button>
+    </div>
+   </div>
+  `;
+ }).join('');
+
+ document.querySelectorAll('[data-view-s]').forEach(btn => {
+  btn.onclick = () => {
+   const s = allSubmissions[btn.dataset.viewS];
+   openProofModal(s?.screenshot, `${s?.taskTypeLabel || 'Review'} — ${s?.reviewerName || s?.userName || ''}`);
+  };
+ });
+
+ document.querySelectorAll('[data-app-s]').forEach(btn => {
+  btn.onclick = async () => {
+   const id = btn.dataset.appS;
+   const s = allSubmissions[id];
+   if (!s) return;
+   btn.disabled = true;
+   try {
+    await update(ref(db, `review_submissions/${id}`), {
+     status: 'approved',
+     reviewedAt: new Date().toISOString()
+    });
+    if (!s.rewarded && s.uid) {
+     await runTransaction(ref(db, `users/${s.uid}/balance`), cur => Number(((Number(cur || 0)) + Number(s.reward || 0)).toFixed(4)));
+     await set(push(ref(db, `user_earnings/${s.uid}`)), {
+      source: s.taskTypeLabel || 'Review Work',
+      amount: Number(s.reward || 0),
+      timestamp: new Date().toISOString()
+     });
+     await update(ref(db, `review_submissions/${id}`), { rewarded: true });
+    }
+    toast(`Approved! ${money(s.reward)} balance mein add ho gaye.`);
+   } catch (err) {
+    toast('Approve error: ' + err.message);
+   } finally {
+    btn.disabled = false;
+   }
+  };
+ });
+
+ document.querySelectorAll('[data-rej-s]').forEach(btn => {
+  btn.onclick = async () => {
+   const id = btn.dataset.rejS;
+   await update(ref(db, `review_submissions/${id}`), {
+    status: 'rejected',
+    reviewedAt: new Date().toISOString()
+   });
+   toast('Review submission rejected.');
+  };
+ });
+
+ document.querySelectorAll('[data-del-s]').forEach(btn => {
+  btn.onclick = async () => {
+   const id = btn.dataset.delS;
+   await remove(ref(db, `review_submissions/${id}`));
+   toast('Review submission deleted.');
+  };
+ });
+}
+
+$('subSearch').addEventListener('input', renderSubmissions);
+$('subFilter').addEventListener('change', renderSubmissions);
+
+onValue(ref(db, 'review_tasks'), snap => {
+ allTasks = snap.exists() ? (snap.val() || {}) : {};
+ renderTasks();
+});
+
+onValue(ref(db, 'review_submissions'), snap => {
+ allSubmissions = snap.exists() ? (snap.val() || {}) : {};
+ renderSubmissions();
+});
+</script>
+</body>
+</html>
