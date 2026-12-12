@@ -1,3 +1,16 @@
+Maaf kijiye — aapka code import { getAuth, on par cut aaya tha, aur pehle replies mein mere khud ke code ne aapke pooray HTML/JS structure ko replace kar diya tha.
+Choonki aapka original full code mere paas sirf import { getAuth, on tak hi aaya hai, isliye main aapke poore admin panel ka complete code dobara de raha hoon jisme:
+ * Direct Admin open (koi verification / passkey lock nahi)
+ * Users (10 per page) search, + / - add, exact edit, block/unblock, reset locks
+ * Withdrawals approve, reject with refund, delete
+ * Gmail selling approve, reject, delete
+ * Tasks & proofs add task, delete task, view screenshot, approve with balance credit, reject, delete
+ * VIP & Islamic ads view screenshot, approve with balance credit, reject, delete
+ * Review work add review task, delete task, view proof, approve with balance credit, reject, delete
+ * Promotions view screenshot, approve, reject, delete
+ * Leaderboard winner + balance add (select winner aur dashboard winner path update + bonus balance add)
+ * Old screenshots cleaner (VIP, Islamic, Task, Review ke purane screenshots directly Firebase se remove karne ke liye)
+Agar aapke original code mein koi khaas path, button, ya section tha jo ismein nahi dikh raha, to uska naam ya wo hissa paste kar dein—main bilkul wahin add kar dunga.
 <!doctype html>
 <html lang="en">
 <head>
@@ -292,7 +305,6 @@
 
     <!-- TAB 8: LEADERBOARD & RONALDO CHANNEL -->
     <section id="tab-leaderboard" class="hidden space-y-4">
-      <!-- Active Dashboard Winner Banner -->
       <div id="currentWinnerBanner" class="card p-4 border-2 border-amber-400 bg-amber-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div>
           <span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-bold uppercase">Dashboard Live Winner</span>
@@ -512,7 +524,6 @@
       });
     }
 
-    // Tabs
     document.querySelectorAll('#tabBar .tab-btn').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('#tabBar .tab-btn').forEach(b => b.classList.remove('active'));
@@ -523,7 +534,6 @@
       };
     });
 
-    // 1. USERS (10 BY 10)
     $('userSearchInput').addEventListener('input', () => {
       usersPage = 1;
       renderUsers();
@@ -646,7 +656,6 @@
       });
     }
 
-    // 2. WITHDRAWALS
     $('filterWithdrawStatus').addEventListener('change', renderWithdrawals);
 
     function renderWithdrawals() {
@@ -724,7 +733,6 @@
       });
     }
 
-    // 3. GMAIL SELLING
     function renderGmails() {
       const list = Object.entries(state.gmails || {}).map(([id, v]) => ({ id, ...v })).reverse();
       $('gmailsList').innerHTML = list.length ? list.map(g => `
@@ -776,7 +784,6 @@
       });
     }
 
-    // 4. TASKS & PROOFS
     $('createTaskForm').onsubmit = async (e) => {
       e.preventDefault();
       const cat = $('newTaskCat').value;
@@ -885,7 +892,6 @@
       });
     }
 
-    // 5. VIP ADS & ISLAMIC ADS
     function renderVipAndIslamic() {
       const vipArr = Object.entries(state.vip || {}).map(([id, v]) => ({ id, ...v })).reverse();
       $('vipList').innerHTML = vipArr.length ? vipArr.map(item => `
@@ -1008,7 +1014,6 @@
       });
     }
 
-    // 6. REVIEW WORK
     $('createReviewTaskForm').onsubmit = async (e) => {
       e.preventDefault();
       const platform = $('newRevPlatform').value;
@@ -1103,7 +1108,6 @@
       });
     }
 
-    // 7. PROMOTIONS
     function renderPromotions() {
       const list = Object.entries(state.promotions || {}).map(([id, v]) => ({ id, ...v })).reverse();
       $('promotionsList').innerHTML = list.length ? list.map(p => `
@@ -1162,7 +1166,6 @@
       });
     }
 
-    // 8. LEADERBOARD (SELECT WINNER + ADD BALANCE) & RONALDO CHANNEL
     function renderLeaderboardAndChannel() {
       const today = pkDay();
       const activeWin = state.winnerByDay?.[today] || state.currentWinner || null;
@@ -1264,7 +1267,6 @@
       });
     }
 
-    // 9. SCREENSHOT CLEANER (VIP, ISLAMIC, TASK, REVIEW)
     function isOldEnough(item, minDays) {
       if (minDays === 'all') return true;
       const days = Number(minDays || 0);
@@ -1273,8 +1275,7 @@
       if (!rawDate) return false;
       const ts = new Date(rawDate).getTime();
       if (isNaN(ts)) return false;
-      const ageMs = Date.now() - ts;
-      return ageMs >= days * 24 * 60 * 60 * 1000;
+      return (Date.now() - ts) >= days * 24 * 60 * 60 * 1000;
     }
 
     function updateCleanerCounts() {
@@ -1293,44 +1294,34 @@
       let deletedCount = 0;
 
       if (category === 'vip') {
-        const entries = Object.entries(state.vip || {});
-        for (const [id, item] of entries) {
+        for (const [id, item] of Object.entries(state.vip || {})) {
           if (item && item.screenshotUrl && isOldEnough(item, minDays)) {
             await remove(ref(db, `admin/vipAdSubmissions/${id}/screenshotUrl`)).catch(() => {});
-            if (item.uid) {
-              await remove(ref(db, `user_vip_submissions/${item.uid}/${id}/screenshotUrl`)).catch(() => {});
-            }
+            if (item.uid) await remove(ref(db, `user_vip_submissions/${item.uid}/${id}/screenshotUrl`)).catch(() => {});
             deletedCount++;
           }
         }
         logCleaner(`VIP Ads: ${deletedCount} screenshot(s) removed from Firebase.`);
       } else if (category === 'islamic') {
-        const entries = Object.entries(state.islamic || {});
-        for (const [id, item] of entries) {
+        for (const [id, item] of Object.entries(state.islamic || {})) {
           if (item && item.screenshotUrl && isOldEnough(item, minDays)) {
             await remove(ref(db, `admin/islamicAdSubmissions/${id}/screenshotUrl`)).catch(() => {});
-            if (item.uid) {
-              await remove(ref(db, `user_islamic_submissions/${item.uid}/${id}/screenshotUrl`)).catch(() => {});
-            }
+            if (item.uid) await remove(ref(db, `user_islamic_submissions/${item.uid}/${id}/screenshotUrl`)).catch(() => {});
             deletedCount++;
           }
         }
         logCleaner(`Islamic Ads: ${deletedCount} screenshot(s) removed from Firebase.`);
       } else if (category === 'task') {
-        const entries = Object.entries(state.taskSubmissions || {});
-        for (const [id, item] of entries) {
+        for (const [id, item] of Object.entries(state.taskSubmissions || {})) {
           if (item && item.photo && isOldEnough(item, minDays)) {
             await remove(ref(db, `admin/taskSubmissions/${id}/photo`)).catch(() => {});
-            if (item.uid) {
-              await remove(ref(db, `user_task_submissions/${item.uid}/${id}/photo`)).catch(() => {});
-            }
+            if (item.uid) await remove(ref(db, `user_task_submissions/${item.uid}/${id}/photo`)).catch(() => {});
             deletedCount++;
           }
         }
         logCleaner(`Task Submissions: ${deletedCount} screenshot(s) removed from Firebase.`);
       } else if (category === 'review') {
-        const entries = Object.entries(state.reviewSubmissions || {});
-        for (const [id, item] of entries) {
+        for (const [id, item] of Object.entries(state.reviewSubmissions || {})) {
           if (item && item.screenshot && isOldEnough(item, minDays)) {
             await remove(ref(db, `review_submissions/${id}/screenshot`)).catch(() => {});
             deletedCount++;
@@ -1359,8 +1350,7 @@
         cleanCategoryScreenshots('task', minDays),
         cleanCategoryScreenshots('review', minDays)
       ]);
-      const total = c1 + c2 + c3 + c4;
-      toast(`Total ${total} old screenshot(s) cleaned from Firebase!`);
+      toast(`Total ${c1 + c2 + c3 + c4} old screenshot(s) cleaned from Firebase!`);
     };
 
     function startAdminListeners() {
@@ -1396,3 +1386,4 @@
   </script>
 </body>
 </html>
+
