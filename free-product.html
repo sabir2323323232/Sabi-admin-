@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sabii - Admin Free Product Orders</title>
+  <title>Sabii - Admin Database Cleaner</title>
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- FontAwesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <script>
@@ -23,8 +20,6 @@
               gold: '#C5A059',
               lightgold: '#E5D3B3',
               darkgold: '#A37F38',
-              accent: '#D4AF37',
-              bg: '#FAF9F6',
             }
           },
           fontFamily: {
@@ -37,111 +32,143 @@
   </script>
 
   <style>
-    body {
-      background-color: #FAF9F6;
-      font-family: 'Montserrat', sans-serif;
-      min-height: 100vh;
-    }
-    .sabii-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(197, 160, 89, 0.25);
-      box-shadow: 0 10px 30px rgba(197, 160, 89, 0.06);
-    }
-    .sabii-gold-text {
-      background: linear-gradient(135deg, #A37F38 0%, #C5A059 50%, #D4AF37 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .sabii-button {
-      background: linear-gradient(135deg, #C5A059 0%, #D4AF37 50%, #A37F38 100%);
-      color: #FFFFFF;
-      transition: all 0.3s ease;
-    }
-    .sabii-button:hover {
-      box-shadow: 0 4px 15px rgba(197, 160, 89, 0.35);
-    }
+    body { background: #FAF9F6; font-family: 'Montserrat', sans-serif; }
+    .sabii-card { background: #FFF; border: 1px solid rgba(197,160,89,0.28); box-shadow: 0 8px 24px rgba(197,160,89,0.07); }
+    .sabii-gold-text { background: linear-gradient(135deg, #A37F38, #C5A059, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   </style>
 </head>
-<body class="flex flex-col min-h-screen text-stone-800">
+<body class="min-h-screen text-stone-800 pb-12">
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
-
-  <!-- Image Modal Viewer -->
-  <div id="image-modal" class="fixed inset-0 z-50 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center hidden p-4" onclick="closeImageModal()">
-    <div class="relative max-w-xl w-full bg-white rounded-3xl p-4 shadow-2xl text-center" onclick="event.stopPropagation()">
-      <button onclick="closeImageModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center font-bold">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <h3 class="font-bold text-sm text-stone-800 mb-3">Product Image</h3>
-      <img id="modal-img" src="" alt="Product Proof" class="max-h-[70vh] w-auto mx-auto rounded-xl border border-sabii-gold/30">
-    </div>
-  </div>
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
   <!-- Header -->
-  <header class="bg-stone-900 border-b-2 border-sabii-gold text-white sticky top-0 z-40 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-sabii-gold/20 border border-sabii-gold flex items-center justify-center text-sabii-lightgold font-brand font-bold text-xl">
-          S
+  <header class="bg-white border-b border-sabii-gold/20 sticky top-0 z-40">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-sabii-darkgold flex items-center justify-center font-bold">
+          <i class="fa-solid fa-broom"></i>
         </div>
         <div>
-          <h1 class="font-brand text-xl font-bold text-sabii-lightgold leading-none">Free Product Orders Control</h1>
-          <span class="text-[9px] text-stone-400 uppercase tracking-widest">Admin Panel</span>
+          <h1 class="font-brand text-xl font-bold sabii-gold-text leading-none">Sabii Admin Cleaner</h1>
+          <p class="text-[9px] text-stone-400 uppercase font-semibold tracking-wider">Firebase Storage Optimizer</p>
         </div>
       </div>
-      <a href="admin-dashboard.html" class="py-2 px-3.5 rounded-xl bg-sabii-gold/20 border border-sabii-gold/40 text-sabii-lightgold hover:bg-sabii-gold hover:text-white transition text-xs font-bold flex items-center gap-2">
-        <i class="fa-solid fa-arrow-left"></i> Dashboard
+      <a href="dashboard.html" class="px-3 py-1.5 rounded-xl border border-sabii-gold/30 text-sabii-darkgold bg-sabii-gold/10 text-xs font-bold hover:bg-sabii-gold hover:text-white transition">
+        <i class="fa-solid fa-arrow-left mr-1"></i> Dashboard
       </a>
     </div>
   </header>
 
-  <!-- Main Area -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-    
-    <div class="sabii-card rounded-3xl p-6 bg-white space-y-4 shadow-sm">
-      <div class="flex items-center justify-between border-b border-sabii-gold/20 pb-3">
-        <h2 class="text-base font-bold font-brand text-stone-800 uppercase tracking-wider flex items-center gap-2">
-          <i class="fa-solid fa-gift text-sabii-gold"></i> User Free Product Requests
-        </h2>
-        <span id="order-count" class="text-[10px] text-sabii-darkgold font-bold bg-sabii-gold/10 px-2.5 py-1 rounded-full border border-sabii-gold/20">Loading...</span>
-      </div>
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-5">
 
-      <!-- Table Container -->
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="border-b border-stone-200 text-stone-400 uppercase text-[10px]">
-              <th class="py-3 px-3">Image</th>
-              <th class="py-3 px-3">User & Email</th>
-              <th class="py-3 px-3">Product Name & ID</th>
-              <th class="py-3 px-3">Details / Price</th>
-              <th class="py-3 px-3">Status</th>
-              <th class="py-3 px-3 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="orders-table-body">
-            <tr>
-              <td colspan="6" class="text-center py-12 text-stone-400 text-xs">
-                <i class="fa-solid fa-spinner fa-spin text-sabii-gold text-xl mb-2"></i>
-                <p>Loading orders...</p>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- Warning Banner -->
+    <div class="rounded-2xl p-4 bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-start gap-3">
+      <i class="fa-solid fa-shield-halved text-amber-600 text-base mt-0.5"></i>
+      <div>
+        <p class="font-bold">Safe Clean Mode On Hai</p>
+        <p class="mt-0.5 text-amber-800">Yeh tool <strong>Pending</strong> requests ko delete nahi karta. Sirf <strong>Approved</strong> aur <strong>Rejected</strong> records (ya purani chats) hi clean hoti hain.</p>
       </div>
     </div>
 
+    <!-- Cleaner Controls Card -->
+    <section class="sabii-card rounded-3xl p-5 space-y-4">
+      <h2 class="text-sm font-bold text-stone-800 flex items-center gap-2">
+        <i class="fa-solid fa-sliders text-sabii-gold"></i> Select Category & Cleanup Rules
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Node Preset -->
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Data Category</label>
+          <select id="preset-node" onchange="syncCustomPath()" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 text-xs bg-white outline-none focus:border-sabii-gold">
+            <option value="admin/withdrawals">Withdrawals (admin/withdrawals)</option>
+            <option value="admin/vipAdsProofs">VIP Ads Proofs (admin/vipAdsProofs)</option>
+            <option value="admin/goldenAdsProofs">Golden Ads Proofs (admin/goldenAdsProofs)</option>
+            <option value="admin/taskProofs">Task Screenshots / Proofs (admin/taskProofs)</option>
+            <option value="brain_game_chat">Brain Game Live Chat (brain_game_chat)</option>
+            <option value="custom">Custom Path...</option>
+          </select>
+        </div>
+
+        <!-- Age Filter -->
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Delete Records Older Than</label>
+          <select id="age-days" class="w-full px-3 py-2.5 rounded-xl border border-sabii-gold/30 text-xs bg-white outline-none focus:border-sabii-gold">
+            <option value="0">All Approved/Rejected (Date Ignore)</option>
+            <option value="1">1 Day se purana</option>
+            <option value="7" selected>7 Days se purana</option>
+            <option value="15">15 Days se purana</option>
+            <option value="30">30 Days se purana</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Editable Firebase Path -->
+      <div>
+        <label class="block text-xs font-semibold text-stone-600 mb-1">Firebase Node Path</label>
+        <input type="text" id="node-path" value="admin/withdrawals" placeholder="e.g., admin/vipAdsProofs"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-sabii-gold/30 text-xs font-mono outline-none focus:border-sabii-gold">
+      </div>
+
+      <!-- Status Checkboxes -->
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-stone-700">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="chk-approved" checked class="accent-amber-600 w-4 h-4">
+          <span>Approved</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="chk-rejected" checked class="accent-red-600 w-4 h-4">
+          <span>Rejected</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer text-stone-500">
+          <input type="checkbox" id="chk-no-status" class="accent-stone-600 w-4 h-4">
+          <span>No Status Field (e.g. Old Chat Messages)</span>
+        </label>
+        <span class="ml-auto text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+          <i class="fa-solid fa-lock mr-1"></i> Pending Always Protected
+        </span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button type="button" onclick="scanRecords()" id="scan-btn"
+          class="flex-1 py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-magnifying-glass"></i> Scan & Count
+        </button>
+        <button type="button" onclick="cleanRecords()" id="clean-btn" disabled
+          class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-trash-can"></i> Clean Matched Data
+        </button>
+      </div>
+    </section>
+
+    <!-- Scan Results Summary -->
+    <section id="result-box" class="hidden sabii-card rounded-3xl p-5 space-y-3">
+      <h3 class="text-sm font-bold text-stone-800">Scan Report</h3>
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="p-3 rounded-2xl bg-stone-50 border border-stone-200">
+          <p class="text-[10px] text-stone-500 font-bold uppercase">Total Scanned</p>
+          <p id="stat-total" class="text-xl font-extrabold text-stone-800 mt-0.5">0</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <p class="text-[10px] text-emerald-700 font-bold uppercase">Safe / Pending</p>
+          <p id="stat-safe" class="text-xl font-extrabold text-emerald-700 mt-0.5">0</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-red-50 border border-red-200">
+          <p class="text-[10px] text-red-700 font-bold uppercase">Will Delete</p>
+          <p id="stat-delete" class="text-xl font-extrabold text-red-700 mt-0.5">0</p>
+        </div>
+      </div>
+      <div id="clean-log" class="text-[11px] font-mono text-stone-600 bg-stone-50 p-3 rounded-xl border border-stone-200 max-h-40 overflow-y-auto"></div>
+    </section>
+
   </main>
 
-  <footer class="p-3 text-center border-t border-stone-100 bg-white text-[10px] text-stone-400 shadow-inner">
-    &copy; Sabii Application. Master Admin Panel.
-  </footer>
-
-  <!-- Firebase Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, onValue, update, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyC0ufsDkglGIXuU8Tj3wg4-yexoI6oxBm4",
@@ -154,115 +181,170 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getDatabase(app);
 
-    window.showToast = function(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const bgColor = type === 'success' ? 'bg-stone-900 border-sabii-gold text-sabii-lightgold' : 'bg-red-900 border-red-500 text-white';
-      toast.className = `p-3.5 rounded-xl border ${bgColor} shadow-xl text-xs font-semibold flex items-center justify-between gap-3`;
-      toast.innerHTML = `<span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 4000);
+    let matchedKeysToDelete = [];
+    let currentScannedPath = "";
+
+    window.syncCustomPath = function() {
+      const val = document.getElementById('preset-node').value;
+      if (val !== 'custom') {
+        document.getElementById('node-path').value = val;
+      }
+      document.getElementById('clean-btn').disabled = true;
+      matchedKeysToDelete = [];
     };
 
-    window.openImageModal = function(url) {
-      document.getElementById('modal-img').src = url;
-      document.getElementById('image-modal').classList.remove('hidden');
+    window.showToast = function(msg, type = 'success') {
+      const c = document.getElementById('toast-container');
+      const d = document.createElement('div');
+      const cls = type === 'success'
+        ? 'bg-stone-900 border-sabii-gold text-sabii-lightgold'
+        : 'bg-red-900 border-red-400 text-white';
+      d.className = `p-3 rounded-xl border ${cls} text-xs font-semibold shadow-lg pointer-events-auto`;
+      d.innerText = msg;
+      c.appendChild(d);
+      setTimeout(() => d.remove(), 3500);
     };
 
-    window.closeImageModal = function() {
-      document.getElementById('image-modal').classList.add('hidden');
-    };
+    function getTimestampMs(item) {
+      const raw = item?.timestamp || item?.createdAt || item?.date || item?.time;
+      if (!raw) return NaN;
+      if (typeof raw === 'number') return raw < 1e12 ? raw * 1000 : raw;
+      return new Date(raw).getTime();
+    }
 
-    const ordersRef = ref(db, 'freeProductOrders');
-    onValue(ordersRef, (snapshot) => {
-      const tbody = document.getElementById('orders-table-body');
-      const countEl = document.getElementById('order-count');
-      tbody.innerHTML = "";
+    window.scanRecords = async function() {
+      const path = document.getElementById('node-path').value.trim().replace(/^\/+|\/+$/g, '');
+      const ageDays = Number(document.getElementById('age-days').value);
+      const delApproved = document.getElementById('chk-approved').checked;
+      const delRejected = document.getElementById('chk-rejected').checked;
+      const delNoStatus = document.getElementById('chk-no-status').checked;
 
-      if (!snapshot.exists()) {
-        countEl.innerText = "0 Orders";
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-12 text-stone-400 text-xs">Koi free product order mojood nahi hai.</td></tr>`;
+      if (!path) {
+        showToast("Node path enter karein!", "error");
         return;
       }
 
-      let count = 0;
-      snapshot.forEach((childSnap) => {
-        count++;
-        const item = childSnap.val();
-        const key = childSnap.key;
-        const uid = item.uid;
+      const scanBtn = document.getElementById('scan-btn');
+      const cleanBtn = document.getElementById('clean-btn');
+      scanBtn.disabled = true;
+      scanBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Scanning...`;
+      matchedKeysToDelete = [];
+      currentScannedPath = path;
 
-        let statusClass = "bg-amber-100 text-amber-800";
-        if (item.status === 'Approved') statusClass = "bg-emerald-100 text-emerald-800";
-        else if (item.status === 'Rejected') statusClass = "bg-red-100 text-red-800";
-
-        const tr = document.createElement('tr');
-        tr.className = "border-b border-stone-100 hover:bg-stone-50 transition";
-        tr.innerHTML = `
-          <td class="py-3 px-3">
-            <img src="${item.image}" alt="Product" class="w-12 h-12 rounded-xl object-cover border border-sabii-gold/35 cursor-pointer hover:scale-105 transition" onclick="openImageModal('${item.image}')">
-          </td>
-          <td class="py-3 px-3">
-            <span class="font-bold text-stone-800 block">${item.name || 'N/A'}</span>
-            <span class="text-[10px] text-stone-500">${item.email || 'N/A'}</span>
-          </td>
-          <td class="py-3 px-3">
-            <span class="font-bold text-stone-800 block">${item.productName || 'N/A'}</span>
-            <span class="text-[10px] text-stone-500">ID: ${item.productId || 'N/A'}</span>
-          </td>
-          <td class="py-3 px-3 font-bold text-sabii-darkgold">${item.details || 'N/A'}</td>
-          <td class="py-3 px-3">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${statusClass}">${item.status || 'Pending'}</span>
-          </td>
-          <td class="py-3 px-3 text-right space-x-1">
-            <button onclick="handleOrderStatus('${key}', '${uid}', 'Approved', '${item.details}')" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold transition">
-              Approve & Deduct
-            </button>
-            <button onclick="handleOrderStatus('${key}', '${uid}', 'Rejected', '')" class="px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold transition">
-              Reject
-            </button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-      countEl.innerText = `${count} Orders`;
-    });
-
-    // Approve / Reject & Balance Deduction Logic
-    window.handleOrderStatus = async function(key, uid, status, detailsText) {
       try {
-        await update(ref(db, `freeProductOrders/${key}`), { status: status });
-        if (uid) {
-          await update(ref(db, `user_free_orders/${uid}/${key}`), { status: status });
+        const snap = await get(ref(db, path));
+        const resultBox = document.getElementById('result-box');
+        const logEl = document.getElementById('clean-log');
+        resultBox.classList.remove('hidden');
+
+        if (!snap.exists()) {
+          document.getElementById('stat-total').innerText = "0";
+          document.getElementById('stat-safe').innerText = "0";
+          document.getElementById('stat-delete').innerText = "0";
+          logEl.innerText = `Path "${path}" khali hai ya mojood nahi hai.`;
+          cleanBtn.disabled = true;
+          return;
         }
 
-        // If Approved, extract numbers from details and deduct from user balance
-        if (status === 'Approved' && uid) {
-          // Extract price numbers from details string (e.g. "Rs 500" -> 500)
-          const matches = detailsText.match(/(\d+)/);
-          const deductAmount = matches ? parseFloat(matches[0]) : 0;
+        const data = snap.val();
+        const keys = Object.keys(data);
+        const now = Date.now();
+        const cutoffMs = ageDays > 0 ? now - ageDays * 86400000 : Infinity;
 
-          if (deductAmount > 0) {
-            const userRef = ref(db, `users/${uid}`);
-            const userSnap = await get(userRef);
-            if (userSnap.exists()) {
-              const currentBal = userSnap.val().balance || 0;
-              const newBal = Math.max(0, currentBal - deductAmount);
-              await update(userRef, { balance: newBal });
-              showToast(`Order approved! Rs ${deductAmount} user ke balance se kaat liye gaye hain.`, "success");
+        let safeCount = 0;
+        const previewLines = [];
+
+        keys.forEach((key) => {
+          const item = data[key];
+          const status = (item?.status || "").toString().trim().toLowerCase();
+
+          // Always protect Pending records
+          if (status === 'pending') {
+            safeCount++;
+            return;
+          }
+
+          const statusMatch =
+            (delApproved && status === 'approved') ||
+            (delRejected && status === 'rejected') ||
+            (delNoStatus && status === '');
+
+          if (!statusMatch) {
+            safeCount++;
+            return;
+          }
+
+          if (ageDays > 0) {
+            const ts = getTimestampMs(item);
+            if (Number.isNaN(ts) || ts > cutoffMs) {
+              safeCount++;
               return;
             }
           }
-        }
 
-        showToast(`Order status successfully ${status.toLowerCase()} kar diya gaya!`, "success");
+          matchedKeysToDelete.push(key);
+          if (previewLines.length < 15) {
+            previewLines.push(`• ${key} [${status || 'no-status'}]`);
+          }
+        });
+
+        document.getElementById('stat-total').innerText = keys.length;
+        document.getElementById('stat-safe').innerText = safeCount;
+        document.getElementById('stat-delete').innerText = matchedKeysToDelete.length;
+
+        if (matchedKeysToDelete.length > 0) {
+          cleanBtn.disabled = false;
+          logEl.innerText = `Delete preview (${matchedKeysToDelete.length} items):\n` + previewLines.join('\n') +
+            (matchedKeysToDelete.length > 15 ? `\n... aur ${matchedKeysToDelete.length - 15} items` : '');
+        } else {
+          cleanBtn.disabled = true;
+          logEl.innerText = "Delete karne ke liye koi matching Approved/Rejected record nahi mila.";
+        }
       } catch (err) {
         console.error(err);
-        showToast("Status update karne me masla aya!", "error");
+        showToast("Scan error: " + err.message, "error");
+      } finally {
+        scanBtn.disabled = false;
+        scanBtn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> Scan & Count`;
       }
     };
+
+    window.cleanRecords = async function() {
+      if (matchedKeysToDelete.length === 0 || !currentScannedPath) return;
+
+      const ok = confirm(`Kya aap waqai ${matchedKeysToDelete.length} records ko "${currentScannedPath}" se permanently delete karna chahte hain? Pending records safe rahenge.`);
+      if (!ok) return;
+
+      const cleanBtn = document.getElementById('clean-btn');
+      cleanBtn.disabled = true;
+      cleanBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Cleaning...`;
+
+      try {
+        const updates = {};
+        matchedKeysToDelete.forEach((key) => {
+          updates[`${currentScannedPath}/${key}`] = null;
+        });
+
+        await update(ref(db), updates);
+        showToast(`${matchedKeysToDelete.length} records successfully clean ho gaye!`, "success");
+        document.getElementById('clean-log').innerText = `Done! ${matchedKeysToDelete.length} records delete ho chuke hain.`;
+        matchedKeysToDelete = [];
+      } catch (err) {
+        console.error(err);
+        showToast("Clean error: " + err.message, "error");
+      } finally {
+        cleanBtn.innerHTML = `<i class="fa-solid fa-trash-can"></i> Clean Matched Data`;
+      }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        showToast("Pehle login karein taake Firebase read/write allow ho.", "error");
+      }
+    });
   </script>
 </body>
 </html>
