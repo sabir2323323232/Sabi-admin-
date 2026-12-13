@@ -88,7 +88,7 @@
       </a>
 
       <div class="flex items-center gap-2">
-        <span class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">Direct Open</span>
+        <span id="authStatusBadge" class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[10px] font-bold">Connecting...</span>
         <a href="dashboard.html" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5">
           <i class="fa-solid fa-arrow-up-right-from-square"></i> Dashboard (New Tab)
         </a>
@@ -103,7 +103,7 @@
     <section class="card p-3 space-y-2">
       <div class="flex items-center justify-between">
         <span class="text-[10px] font-bold uppercase tracking-wider text-stone-600">
-          <i class="fa-solid fa-up-right-from-square gold mr-1"></i> All Earning & Portal Pages (Har Button New Tab Mein Open Hoga — Hang Nahi Hoga)
+          <i class="fa-solid fa-up-right-from-square gold mr-1"></i> All Earning &amp; Portal Pages (Har Button New Tab Mein Open Hoga — Hang Nahi Hoga)
         </span>
       </div>
       <div class="flex items-center gap-2 overflow-x-auto pb-1">
@@ -153,24 +153,24 @@
       <button type="button" data-tab="users" class="tab-btn active"><i class="fa-solid fa-users mr-1"></i>Users (10/Page)</button>
       <button type="button" data-tab="withdrawals" class="tab-btn"><i class="fa-solid fa-money-bill-transfer mr-1"></i>Withdrawals</button>
       <button type="button" data-tab="gmails" class="tab-btn"><i class="fa-solid fa-envelope mr-1"></i>Gmail Selling</button>
-      <button type="button" data-tab="tasks" class="tab-btn"><i class="fa-solid fa-list-check mr-1"></i>Tasks & Proofs</button>
-      <button type="button" data-tab="ads" class="tab-btn"><i class="fa-solid fa-crown mr-1"></i>VIP & Islamic Ads</button>
+      <button type="button" data-tab="tasks" class="tab-btn"><i class="fa-solid fa-list-check mr-1"></i>Tasks &amp; Proofs</button>
+      <button type="button" data-tab="ads" class="tab-btn"><i class="fa-solid fa-crown mr-1"></i>VIP &amp; Islamic Ads</button>
       <button type="button" data-tab="reviews" class="tab-btn"><i class="fa-solid fa-star mr-1"></i>Review Work</button>
       <button type="button" data-tab="promotions" class="tab-btn"><i class="fa-solid fa-bullhorn mr-1"></i>Promotions</button>
-      <button type="button" data-tab="leaderboard" class="tab-btn"><i class="fa-solid fa-trophy mr-1"></i>Leaderboard & Ronaldo</button>
+      <button type="button" data-tab="leaderboard" class="tab-btn"><i class="fa-solid fa-trophy mr-1"></i>Leaderboard &amp; Ronaldo</button>
     </div>
 
     <!-- TAB 1: USERS (10 BY 10) -->
     <section id="tab-users" class="card p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-stone-800">All Users (10 By 10) — Name, Number, Balance, Edit & Block</h2>
+          <h2 class="text-sm sm:text-base font-bold text-stone-800">All Users (10 By 10) — Name, Number, Balance, Edit &amp; Block</h2>
           <p class="text-[11px] muted">Har page par 10 users show honge. Balance edit/add karein, Block/Unblock karein ya 24h ad locks reset karein.</p>
         </div>
         <input type="text" id="userSearchInput" placeholder="Search name, phone, email or UID..." class="inp !w-64">
       </div>
 
-      <div id="usersList" class="space-y-2.5"></div>
+      <div id="usersList" class="space-y-2.5"><p class="text-xs muted text-center py-6">Loading users...</p></div>
 
       <div class="flex items-center justify-between pt-2 border-t border-amber-100">
         <span id="usersPageInfo" class="text-xs font-bold text-stone-600">Page 1 of 1</span>
@@ -210,7 +210,7 @@
     <!-- TAB 4: TASKS & PROOFS -->
     <section id="tab-tasks" class="hidden space-y-4">
       <div class="card p-4 sm:p-5 space-y-3">
-        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Add New Task (Dashboard & Task Code Ke Mutabiq)</h2>
+        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Add New Task (Dashboard &amp; Task Code Ke Mutabiq)</h2>
         <form id="createTaskForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
           <select id="newTaskCat" class="inp">
             <option value="social">Social Task (Rs 0.10)</option>
@@ -292,7 +292,7 @@
     <!-- TAB 8: LEADERBOARD & RONALDO CHANNEL -->
     <section id="tab-leaderboard" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="card p-4 space-y-3">
-        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Today's Leaderboard & Winner</h2>
+        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Today's Leaderboard &amp; Winner</h2>
         <div id="leaderboardList" class="space-y-2 max-h-[450px] overflow-y-auto"></div>
       </div>
       <div class="card p-4 space-y-3">
@@ -305,6 +305,7 @@
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+    import { getAuth, onAuthStateChanged, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
     import {
       getDatabase,
       ref,
@@ -328,6 +329,7 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getDatabase(app);
 
     const USERS_PER_PAGE = 10;
@@ -347,7 +349,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window._adminToast);
-      window._adminToast = setTimeout(() => el.classList.add('hidden'), 4000);
+      window._adminToast = setTimeout(() => el.classList.add('hidden'), 4500);
     }
 
     window.openImgModal = (src, title = 'Proof Screenshot') => {
@@ -375,6 +377,7 @@
     };
 
     let usersPage = 1;
+    let listenersAttached = false;
     let state = {
       users: {},
       withdrawals: {},
@@ -747,7 +750,7 @@
             ${s.photo ? `<button data-view-img="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-image mr-1"></i>View Proof</button>` : ''}
             <button data-ts-app="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve</button>
             <button data-ts-rej="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">Reject</button>
-            <button data-ts-del="${esc(s.id)}" data-ts-uid="${esc(s.uid || '')}" class="px-2 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+            <button data-ts-del="${esc(s.id)}" data-ts-uid="${esc(s.uid || '')}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>
       `).join('') : '<p class="text-xs muted text-center py-4">No task submissions yet.</p>';
@@ -976,7 +979,7 @@
             ${s.screenshot ? `<button data-rev-img="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-image mr-1"></i>Proof</button>` : ''}
             <button data-rev-app="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve</button>
             <button data-rev-rej="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">Reject</button>
-            <button data-rev-del="${esc(s.id)}" class="px-2 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+            <button data-rev-del="${esc(s.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>
       `).join('') : '<p class="text-xs muted text-center py-4">No review submissions.</p>';
@@ -1129,19 +1132,46 @@
       });
     }
 
-    // Direct start without verification
-    onValue(ref(db, 'users'), s => { state.users = s.val() || {}; updateKPIs(); renderUsers(); renderLeaderboardAndChannel(); });
-    onValue(ref(db, 'admin/withdrawals'), s => { state.withdrawals = s.val() || {}; updateKPIs(); renderWithdrawals(); });
-    onValue(ref(db, 'admin/tasks'), s => { state.tasks = s.val() || {}; renderSimpleTasks(); });
-    onValue(ref(db, 'admin/taskSubmissions'), s => { state.taskSubmissions = s.val() || {}; updateKPIs(); renderSimpleTasks(); });
-    onValue(ref(db, 'review_tasks'), s => { state.reviewTasks = s.val() || {}; renderReviewSection(); });
-    onValue(ref(db, 'review_submissions'), s => { state.reviewSubmissions = s.val() || {}; updateKPIs(); renderReviewSection(); });
-    onValue(ref(db, 'admin/promotionOrders'), s => { state.promotions = s.val() || {}; updateKPIs(); renderPromotions(); });
-    onValue(ref(db, 'admin/gmailSubmissions'), s => { state.gmails = s.val() || {}; updateKPIs(); renderGmails(); });
-    onValue(ref(db, 'admin/islamicAdSubmissions'), s => { state.islamic = s.val() || {}; updateKPIs(); renderVipAndIslamic(); });
-    onValue(ref(db, 'admin/vipAdSubmissions'), s => { state.vip = s.val() || {}; updateKPIs(); renderVipAndIslamic(); });
-    onValue(ref(db, 'daily_earnings'), s => { state.dailyEarnings = s.val() || {}; renderLeaderboardAndChannel(); });
-    onValue(ref(db, 'admin/ronaldoChannelSubmissions'), s => { state.channelSubs = s.val() || {}; renderLeaderboardAndChannel(); });
+    function onDbErr(label) {
+      return err => {
+        console.error(label, err);
+        toast(`${label}: ${err?.message || 'Permission / Network error'}`);
+      };
+    }
+
+    function attachListeners() {
+      if (listenersAttached) return;
+      listenersAttached = true;
+
+      onValue(ref(db, 'users'), s => { state.users = s.val() || {}; updateKPIs(); renderUsers(); renderLeaderboardAndChannel(); }, onDbErr('users'));
+      onValue(ref(db, 'admin/withdrawals'), s => { state.withdrawals = s.val() || {}; updateKPIs(); renderWithdrawals(); }, onDbErr('withdrawals'));
+      onValue(ref(db, 'admin/tasks'), s => { state.tasks = s.val() || {}; renderSimpleTasks(); }, onDbErr('tasks'));
+      onValue(ref(db, 'admin/taskSubmissions'), s => { state.taskSubmissions = s.val() || {}; updateKPIs(); renderSimpleTasks(); }, onDbErr('taskSubmissions'));
+      onValue(ref(db, 'review_tasks'), s => { state.reviewTasks = s.val() || {}; renderReviewSection(); }, onDbErr('review_tasks'));
+      onValue(ref(db, 'review_submissions'), s => { state.reviewSubmissions = s.val() || {}; updateKPIs(); renderReviewSection(); }, onDbErr('review_submissions'));
+      onValue(ref(db, 'admin/promotionOrders'), s => { state.promotions = s.val() || {}; updateKPIs(); renderPromotions(); }, onDbErr('promotions'));
+      onValue(ref(db, 'admin/gmailSubmissions'), s => { state.gmails = s.val() || {}; updateKPIs(); renderGmails(); }, onDbErr('gmails'));
+      onValue(ref(db, 'admin/islamicAdSubmissions'), s => { state.islamic = s.val() || {}; updateKPIs(); renderVipAndIslamic(); }, onDbErr('islamic'));
+      onValue(ref(db, 'admin/vipAdSubmissions'), s => { state.vip = s.val() || {}; updateKPIs(); renderVipAndIslamic(); }, onDbErr('vip'));
+      onValue(ref(db, 'daily_earnings'), s => { state.dailyEarnings = s.val() || {}; renderLeaderboardAndChannel(); }, onDbErr('daily_earnings'));
+      onValue(ref(db, 'admin/ronaldoChannelSubmissions'), s => { state.channelSubs = s.val() || {}; renderLeaderboardAndChannel(); }, onDbErr('channelSubs'));
+    }
+
+    onAuthStateChanged(auth, async user => {
+      if (user) {
+        $('authStatusBadge').textContent = 'Connected';
+        $('authStatusBadge').className = 'hidden sm:inline-block px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold';
+        attachListeners();
+      } else {
+        try {
+          await signInAnonymously(auth);
+        } catch (err) {
+          $('authStatusBadge').textContent = 'Auth Off';
+          toast('Anonymous sign-in error (Firebase Auth mein Anonymous enable karein ya rules check karein): ' + err.message);
+          attachListeners();
+        }
+      }
+    });
   </script>
 </body>
 </html>
