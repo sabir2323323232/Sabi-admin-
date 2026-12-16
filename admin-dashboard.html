@@ -155,6 +155,7 @@
       <button type="button" data-tab="gmails" class="tab-btn"><i class="fa-solid fa-envelope mr-1"></i>Gmail Selling</button>
       <button type="button" data-tab="tasks" class="tab-btn"><i class="fa-solid fa-list-check mr-1"></i>Tasks &amp; Proofs</button>
       <button type="button" data-tab="ads" class="tab-btn"><i class="fa-solid fa-crown mr-1"></i>VIP &amp; Islamic Ads</button>
+      <button type="button" data-tab="fbpost" class="tab-btn"><i class="fa-brands fa-facebook mr-1"></i>FB Post &amp; Download Ads</button>
       <button type="button" data-tab="reviews" class="tab-btn"><i class="fa-solid fa-star mr-1"></i>Review Work</button>
       <button type="button" data-tab="promotions" class="tab-btn"><i class="fa-solid fa-bullhorn mr-1"></i>Promotions</button>
       <button type="button" data-tab="leaderboard" class="tab-btn"><i class="fa-solid fa-trophy mr-1"></i>Leaderboard &amp; Ronaldo</button>
@@ -250,7 +251,19 @@
       </div>
     </section>
 
-    <!-- TAB 6: REVIEW WORK -->
+    <!-- TAB 6: FACEBOOK POST WORK & DOWNLOAD ADS SCREENSHOTS -->
+    <section id="tab-fbpost" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Facebook Post Kam (Rs 1.00 — View / Approve / Reject / Delete)</h2>
+        <div id="fbPostList" class="space-y-2.5 max-h-[520px] overflow-y-auto"></div>
+      </div>
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Download Ads Screenshots (View / Approve / Reject / Delete)</h2>
+        <div id="downloadAdsList" class="space-y-2.5 max-h-[520px] overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: REVIEW WORK -->
     <section id="tab-reviews" class="hidden space-y-4">
       <div class="card p-4 sm:p-5 space-y-3">
         <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Add New Review Task (Play Store Rs 6 / Chrome Rs 15 / Custom)</h2>
@@ -280,7 +293,7 @@
       </div>
     </section>
 
-    <!-- TAB 7: PROMOTIONS -->
+    <!-- TAB 8: PROMOTIONS -->
     <section id="tab-promotions" class="hidden card p-4 sm:p-5 space-y-4">
       <div class="border-b border-amber-100 pb-2.5">
         <h2 class="text-sm sm:text-base font-bold text-stone-800">Promotion Orders (View Screenshot / Approve / Reject / Delete)</h2>
@@ -289,7 +302,7 @@
       <div id="promotionsList" class="space-y-2.5"></div>
     </section>
 
-    <!-- TAB 8: LEADERBOARD & RONALDO CHANNEL -->
+    <!-- TAB 9: LEADERBOARD & RONALDO CHANNEL -->
     <section id="tab-leaderboard" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="card p-4 space-y-3">
         <h2 class="text-sm sm:text-base font-bold text-stone-800 border-b border-amber-100 pb-2">Today's Leaderboard &amp; Winner</h2>
@@ -389,6 +402,8 @@
       gmails: {},
       islamic: {},
       vip: {},
+      fbPosts: {},
+      downloadAds: {},
       dailyEarnings: {},
       channelSubs: {}
     };
@@ -403,13 +418,15 @@
       const pendingI = Object.values(state.islamic || {}).filter(x => x?.status === 'Pending').length;
       const pendingV = Object.values(state.vip || {}).filter(x => x?.status === 'Pending').length;
       const pendingR = Object.values(state.reviewSubmissions || {}).filter(x => x?.status === 'pending' || x?.status === 'Pending').length;
+      const pendingF = Object.values(state.fbPosts || {}).filter(x => x?.status === 'Pending').length;
+      const pendingD = Object.values(state.downloadAds || {}).filter(x => x?.status === 'Pending').length;
 
       $('kpiUsers').textContent = String(usersArr.length);
       $('kpiBalance').textContent = money(totalBal);
       $('kpiWithdraws').textContent = String(pendingW);
       $('kpiTasks').textContent = String(pendingT);
       $('kpiGmails').textContent = String(pendingG);
-      $('kpiOther').textContent = String(pendingP + pendingI + pendingV + pendingR);
+      $('kpiOther').textContent = String(pendingP + pendingI + pendingV + pendingR + pendingF + pendingD);
     }
 
     async function creditUserBalance(uid, amount, sourceLabel = 'Admin Approval') {
@@ -922,6 +939,149 @@
       });
     }
 
+    // 5B. FACEBOOK POST WORK & DOWNLOAD ADS SCREENSHOTS
+    function renderFbAndDownloadAds() {
+      const fbArr = Object.entries(state.fbPosts || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('fbPostList').innerHTML = fbArr.length ? fbArr.map(item => {
+        const proofImg = item.screenshotUrl || item.screenshot || item.photo || '';
+        const fbLink = item.postLink || item.fbLink || item.link || '';
+        const reward = Number(item.rewardAmount ?? item.reward ?? 1);
+        return `
+          <div class="p-3 rounded-xl bg-stone-50 border border-blue-200/80 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <b class="text-stone-900">Facebook Post</b> • <span class="text-emerald-700 font-bold">Rs ${esc(reward)}</span>
+                <span class="block text-[10px] muted">User: ${esc(item.userName || item.uid || 'Member')}</span>
+                ${fbLink ? `<a href="${esc(fbLink)}" target="_blank" rel="noopener" class="text-[10px] text-blue-700 underline truncate block">${esc(fbLink)}</a>` : ''}
+                ${item.caption ? `<p class="text-[10px] text-stone-600 mt-0.5">${esc(item.caption)}</p>` : ''}
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (item.status === 'Rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800')}">${esc(item.status || 'Pending')}</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              ${proofImg ? `<button data-fb-img="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-image mr-1"></i>View</button>` : ''}
+              <button data-fb-app="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve (Rs ${esc(reward)})</button>
+              <button data-fb-rej="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">Reject</button>
+              <button data-fb-del="${esc(item.id)}" data-fb-uid="${esc(item.uid || '')}" class="px-2 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('') : '<p class="text-xs muted text-center py-4">No Facebook post submissions.</p>';
+
+      document.querySelectorAll('[data-fb-img]').forEach(b => {
+        b.onclick = () => {
+          const item = state.fbPosts[b.dataset.fbImg];
+          openImgModal(item?.screenshotUrl || item?.screenshot || item?.photo, 'Facebook Post Proof');
+        };
+      });
+      document.querySelectorAll('[data-fb-app]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.fbApp;
+          const item = state.fbPosts[id];
+          if (!item) return;
+          const reward = Number(item.rewardAmount ?? item.reward ?? 1);
+          await update(ref(db, `admin/facebookPostSubmissions/${id}`), { status: 'Approved' });
+          if (item.uid) {
+            await update(ref(db, `user_facebook_submissions/${item.uid}/${id}`), { status: 'Approved' }).catch(() => {});
+            if (!item.rewarded) {
+              await creditUserBalance(item.uid, reward, 'Facebook Post Kam');
+              await update(ref(db, `admin/facebookPostSubmissions/${id}`), { rewarded: true });
+            }
+          }
+          toast(`Facebook post approved & Rs ${reward} credited.`);
+        };
+      });
+      document.querySelectorAll('[data-fb-rej]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.fbRej;
+          const item = state.fbPosts[id];
+          await update(ref(db, `admin/facebookPostSubmissions/${id}`), { status: 'Rejected' });
+          if (item?.uid) await update(ref(db, `user_facebook_submissions/${item.uid}/${id}`), { status: 'Rejected' }).catch(() => {});
+          toast('Facebook post rejected.');
+        };
+      });
+      document.querySelectorAll('[data-fb-del]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.fbDel;
+          const uid = b.dataset.fbUid;
+          await remove(ref(db, `admin/facebookPostSubmissions/${id}`));
+          if (uid) await remove(ref(db, `user_facebook_submissions/${uid}/${id}`)).catch(() => {});
+          toast('Facebook post deleted.');
+        };
+      });
+
+      const dlArr = Object.entries(state.downloadAds || {}).map(([id, v]) => ({ id, ...v })).reverse();
+      $('downloadAdsList').innerHTML = dlArr.length ? dlArr.map(item => {
+        const shots = Array.isArray(item.screenshots) ? item.screenshots : (item.screenshotUrl ? [item.screenshotUrl] : []);
+        const count = Number(item.newsCount || shots.length || 1);
+        const perReward = Number(item.rewardPerValid || 1);
+        const totalAmt = Number(item.approvedAmount ?? (count * perReward));
+        return `
+          <div class="p-3 rounded-xl bg-stone-50 border border-emerald-200/80 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <b class="text-stone-900">${esc(item.actionType || 'Download Ad')}</b> (${count} Screenshot/News) • <span class="text-emerald-700 font-bold">Rs ${esc(totalAmt)}</span>
+                <span class="block text-[10px] muted">User: ${esc(item.userName || item.uid || 'Member')}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (item.status === 'Rejected' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800')}">${esc(item.status || 'Pending')}</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              ${shots.map((src, idx) => `<button data-dl-img="${esc(item.id)}" data-dl-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-image mr-1"></i>Proof #${idx + 1}</button>`).join('')}
+              <button data-dl-app="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Approve (Rs ${esc(totalAmt)})</button>
+              <button data-dl-rej="${esc(item.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">Reject</button>
+              <button data-dl-del="${esc(item.id)}" data-dl-uid="${esc(item.uid || '')}" class="px-2 py-1 rounded-lg bg-stone-200 text-stone-800 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('') : '<p class="text-xs muted text-center py-4">No Download Ads screenshots.</p>';
+
+      document.querySelectorAll('[data-dl-img]').forEach(b => {
+        b.onclick = () => {
+          const item = state.downloadAds[b.dataset.dlImg];
+          const idx = Number(b.dataset.dlIdx || 0);
+          const shots = Array.isArray(item?.screenshots) ? item.screenshots : (item?.screenshotUrl ? [item.screenshotUrl] : []);
+          openImgModal(shots[idx] || '', `Download Ad Proof #${idx + 1}`);
+        };
+      });
+      document.querySelectorAll('[data-dl-app]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.dlApp;
+          const item = state.downloadAds[id];
+          if (!item) return;
+          const shots = Array.isArray(item.screenshots) ? item.screenshots : (item.screenshotUrl ? [item.screenshotUrl] : []);
+          const count = Number(item.newsCount || shots.length || 1);
+          const perReward = Number(item.rewardPerValid || 1);
+          const totalAmt = Number(item.approvedAmount ?? (count * perReward));
+          await update(ref(db, `admin/downloadAdSubmissions/${id}`), { status: 'Approved', approvedAmount: totalAmt });
+          if (item.uid) {
+            await update(ref(db, `user_download_submissions/${item.uid}/${id}`), { status: 'Approved', approvedAmount: totalAmt }).catch(() => {});
+            if (!item.rewarded) {
+              await creditUserBalance(item.uid, totalAmt, `Download Ads (${count} Valid)`);
+              await update(ref(db, `admin/downloadAdSubmissions/${id}`), { rewarded: true });
+            }
+          }
+          toast(`Download Ad approved & Rs ${totalAmt} credited.`);
+        };
+      });
+      document.querySelectorAll('[data-dl-rej]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.dlRej;
+          const item = state.downloadAds[id];
+          await update(ref(db, `admin/downloadAdSubmissions/${id}`), { status: 'Rejected' });
+          if (item?.uid) await update(ref(db, `user_download_submissions/${item.uid}/${id}`), { status: 'Rejected' }).catch(() => {});
+          toast('Download Ad rejected.');
+        };
+      });
+      document.querySelectorAll('[data-dl-del]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.dlDel;
+          const uid = b.dataset.dlUid;
+          await remove(ref(db, `admin/downloadAdSubmissions/${id}`));
+          if (uid) await remove(ref(db, `user_download_submissions/${uid}/${id}`)).catch(() => {});
+          toast('Download Ad deleted.');
+        };
+      });
+    }
+
     // 6. REVIEW WORK
     $('createReviewTaskForm').onsubmit = async (e) => {
       e.preventDefault();
@@ -1153,6 +1313,8 @@
       onValue(ref(db, 'admin/gmailSubmissions'), s => { state.gmails = s.val() || {}; updateKPIs(); renderGmails(); }, onDbErr('gmails'));
       onValue(ref(db, 'admin/islamicAdSubmissions'), s => { state.islamic = s.val() || {}; updateKPIs(); renderVipAndIslamic(); }, onDbErr('islamic'));
       onValue(ref(db, 'admin/vipAdSubmissions'), s => { state.vip = s.val() || {}; updateKPIs(); renderVipAndIslamic(); }, onDbErr('vip'));
+      onValue(ref(db, 'admin/facebookPostSubmissions'), s => { state.fbPosts = s.val() || {}; updateKPIs(); renderFbAndDownloadAds(); }, onDbErr('fbPosts'));
+      onValue(ref(db, 'admin/downloadAdSubmissions'), s => { state.downloadAds = s.val() || {}; updateKPIs(); renderFbAndDownloadAds(); }, onDbErr('downloadAds'));
       onValue(ref(db, 'daily_earnings'), s => { state.dailyEarnings = s.val() || {}; renderLeaderboardAndChannel(); }, onDbErr('daily_earnings'));
       onValue(ref(db, 'admin/ronaldoChannelSubmissions'), s => { state.channelSubs = s.val() || {}; renderLeaderboardAndChannel(); }, onDbErr('channelSubs'));
     }
